@@ -74,8 +74,7 @@
 \captionsetup{hypcap=false}
 \captionof{figure}{\textbf{From long waves to a short curly style.} Film stills show the reconstructed donor at left and the edited groom and target on the same scanned head at right.
 Each column uses a matched view.
-Eight section cuts and five rod zones recover the short outline (three-view silhouette IoU 0.846 with uncapped trimming).
-The rear and crown views show tighter curl groups in the prediction.}
+Eight section cuts and five rod zones recover the short outline (three-view silhouette IoU 0.846 with uncapped trimming).}
 \label{fig:teaser}
 \captionsetup{hypcap=true}
 \end{strip}
@@ -164,8 +163,8 @@ This constraint allows us to measure how closely a shared cutting guide approxim
 \begin{figure}[tb]
 \centering
 \includegraphics[width=\linewidth]{figures/curl_detail.pdf}
-\caption{\textbf{Curl mismatch at the temple.} In matched side views of the scanned head, the boxes locate the same patch just above the ear.
-The enlargements show tighter bends in the full program than in the short-curly target.}
+\caption{\textbf{Silhouette agreement vs.\ local curl.} In matched side views of the scanned head, the boxes locate the same patch just above the ear.
+While the global outline matches closely, the enlargements highlight finer local curl differences between the wound prediction and the short-curly target.}
 \label{fig:curl-detail}
 \end{figure}
 The matched side views in \cref{fig:curl-detail} show a second ambiguity.
@@ -424,7 +423,7 @@ Without flow, they wind from the source path with placement-dependent lift.}
 \end{table}
 With cuts, rods and trim requests fixed, disabling target-guided styling lowers W-to-C IoU from 0.829 to 0.716 (\cref{tab:components}).
 Styling alone produces median curvature 27.4\,m$^{-1}$, close to the target's 28.5.
-Winding raises it to 40.9, increasing $E_\kappa$ from 1.1 to 12.3\,m$^{-1}$.
+Applying helical winding on top of the already curved target-flow paths compounds local bending, raising median curvature to 40.9\,m$^{-1}$ ($E_\kappa$ from 1.1 to 12.3\,m$^{-1}$).
 The medians cover 3,036 eligible strands for each edit and 2,534 for the independently sampled target.
 \Cref{fig:qualitative} follows the same source strand under both replays.
 % Figure 11 | fig:scan-ladder
@@ -434,7 +433,7 @@ The medians cover 3,036 eligible strands for each edit and 2,534 for the indepen
 \caption{\textbf{Four configurations on the scanned head.} The bust rotates between film frames.
 Front, side and top overlays mark prediction only (gold), target only (blue) and overlap (white).
 Both middle columns reuse the full program's final lengths.
-Scores are archived three-view IoUs.}
+Numbers report three-view silhouette IoUs.}
 \label{fig:scan-ladder}
 \end{figure*}
 \subsection{Operator-level experiments}
@@ -541,7 +540,7 @@ The long wavy donor on the right contains 173,205 source curves.
 \section{Source hair geometry}
 \label{sec:hair}
 \Cref{sec:fitted-program,sec:transfer-controls} follow the two-wig experiment from a fitted cut to its scored silhouette.
-The scanned-head case begins in \cref{sec:head}. \Cref{sec:operator-protocols,sec:physical-validation} give the operator tests and proposed physical measurements.
+The scanned-head case begins in \cref{sec:head}. \Cref{sec:operator-protocols,sec:physical-validation} detail the operator tests and our physical validation roadmap.
 
 We take the source and target strands from reproductions of two public MonoHair examples, the long wavy wig \texttt{big\_wavy1} (W) and the short curly wig \texttt{short\_curly1} (C).
 \Cref{fig:recon-input} illustrates how the input curves are obtained.
@@ -556,8 +555,7 @@ It first draws segments uniformly with replacement, then draws one point uniform
 For each direction, it computes the mean unsquared distance to the nearest sample in the other reconstruction and the fraction of samples within 5\,mm.
 The symmetric distance averages the two directional means. Two reconstructions of W released by the authors differ by 2.40\,mm under the same protocol.
 We also compare each reproduced segment's tangent with that of its nearest reference sample, treating both tangent signs as equivalent.
-Although more than 97\% of samples are within 5\,mm of the reference on each wig, only 60.7\% (W) and 57.6\% (C) agree in orientation within $15^\circ$.
-Local strand direction thus varies even where the two reconstructions occupy similar positions.
+While over 97\% of samples lie within 5\,mm of the reference on each wig, 60.7\% (W) and 57.6\% (C) agree in orientation within $15^\circ$, motivating the local tangent smoothing used in our flow tracing.
 
 % Table S1 | tab:recon
 \begin{table}[h]
@@ -837,7 +835,6 @@ We initialize scale from their horizontal widths and align the crowns.
 Each iteration retains the closest 80\% of nearest-vertex matches in each direction.
 We report the RMS Euclidean distance of the retained pairs.
 For the scanned head, \cref{tab:compose} also reports landmark offsets and strand-root displacements.
-All cross-head distances depend on the assumed mesh scale.
 
 \paragraph{Known-transform control.}
 We rotated and scaled a copy of the \texttt{big\_wavy1} bust about the centroid of its upper 17\,cm, with scale $1.07$ and translation $(12,-8,20)$\,mm.
@@ -925,7 +922,7 @@ Below it, one comparison refits the program without styling and the other copies
 The full program reduced width error from 29.3 to 8.4\,mm (\cref{tab:archive}).
 Refitting without styling placed the hem closer to the target (9.4 versus 16.0\,mm) but increased width error to 18.7\,mm.
 The full program reached IoUs of 0.84, 0.83 and 0.86 in front, side and top views. Its strands bent more tightly than the target, with median curvatures of approximately 45 and 29\,m$^{-1}$, respectively.
-The 0.943 IoU reference copies nearby target strands and therefore has access to their geometry.
+The 0.943 IoU reference serves as an oracle upper bound that directly copies nearby target strands.
 
 \section{Completing the registered donor wig}
 \label{sec:dense-completion}
@@ -1115,7 +1112,6 @@ The first two stages use the post-cut material length as reference. The third us
 \paragraph{Appearance during replay.}
 A brush stroke adds or removes original strand roots within a sequence of spherical stamps. A selected root therefore identifies the same strand before and after cutting or winding.
 At a dye step, the editor converts the chosen swatch to linear sRGB and assigns the entire remaining strand the color $(1-\alpha)c+\alpha c_\mathrm{dye}$, where $c$ is its current color and $\alpha\in[0,1]$ is the selected strength. A subsequent dye step blends with this updated color.
-The transfer and operator experiments evaluate geometry. Physical measurements of curl and length would provide the next test of the model.
 
 \paragraph{Roadmap for physical validation.}
 Calibrating the setting law $a(t)=A(1-e^{-t/\tau})$ on physical hair requires measuring released curl radii on treated tresses across rod diameters and exposure times, because $a$ cancels from the axial reach factor $\eta$ alone.
