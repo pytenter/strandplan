@@ -1,0 +1,68 @@
+{
+  "task": "big_wavy1_to_short_curly1",
+  "source_asset": "big_wavy1",
+  "scored_wig_id_zero_based": 136351,
+  "scored_row_zero_based": 3319,
+  "test_sample_size": 4096,
+  "outline_score_used_for_selection": false,
+  "match": "first illustrated strand in method.replay_lock / film_art/lock.json",
+  "source_id_sha256": "d368bf9f1e25c75940f6bae11e558a81748010f7580d6fe1db83fee1d7857e64",
+  "rod_operation": "perm_top",
+  "rod_diameter_mm": 12.0,
+  "rod_pitch_mm": 65.0,
+  "winding": "spiral",
+  "handedness": 1,
+  "exposure_s": 1200.0,
+  "protected_base_mm": 18.0,
+  "eta": 0.8650363190376579,
+  "source_length_mm": 215.89003881490456,
+  "trace_budget_mm": 215.89003881490456,
+  "exit_mm": 88.0,
+  "detected_exit": true,
+  "first_two_exterior_samples_mm": [
+    90.0,
+    92.0
+  ],
+  "uncapped_material_request_mm": 98.9214578156373,
+  "bounded_goal_mm": 98.9214578156373,
+  "section_target_including_margin_mm": 128.9214578156373,
+  "section_cut_sequence": [
+    {
+      "id": "s01_lifted",
+      "type": "cut_lifted",
+      "effective": true,
+      "retained_mm": 173.59489553254227
+    },
+    {
+      "id": "s02_lifted",
+      "type": "cut_lifted",
+      "effective": false,
+      "retained_mm": 173.59489553254227
+    },
+    {
+      "id": "s03_stationary",
+      "type": "cut_lifted",
+      "effective": true,
+      "retained_mm": 164.37318496809522
+    },
+    {
+      "id": "s04_uniform",
+      "type": "cut_length",
+      "effective": false,
+      "retained_mm": 164.37318496809522
+    }
+  ],
+  "post_cut_material_mm": 164.37318496809522,
+  "section_removed_mm": 51.51685384680935,
+  "section_target_excess_mm": 35.45172715245792,
+  "final_trim_removed_mm": 65.45172715245792,
+  "final_material_mm": 98.9214578156373,
+  "capped_trim_removed_mm": 30.0,
+  "capped_final_material_mm": 134.37318496809522,
+  "displayed_arc_mm": {
+    "src64": 215.72667444350833,
+    "regular64": 164.31594541790653,
+    "free64": 102.75392643543488,
+    "capped64": 137.05482079128157
+  }
+}

@@ -1,0 +1,12 @@
+\subsection{Planner implementation details}
+\input{fig/section_parameters}
+\paragraph{Volume and rods.}
+We voxelize target hair at 3\,mm, dilate by two voxels, close the volume and fill holes. Per zone we clip median target curvature $\kappa$ to 0.7--1.4 times the head-wide median. We estimate absolute torsion $q$ as $\kappa$ times the head-wide median torsion-to-curvature ratio. From the implied settled radius $r'$ and pitch $p'$, we round $2ar'$ to the nearest stock diameter (8--32\,mm), rescale $ap'$ by the selected-to-inferred diameter ratio, round to 5\,mm increments and clip to 10--100\,mm.
+
+\paragraph{Guide families and replay.}
+The search proposes uniform, level-plane, oblique-plane, lifted-plane and stationary-point guides. For hanging hair we take the first plane crossing from the positive side. For lifted hair, elevation and overdirection orient the ray relative to the scalp normal. Absolute-length guides commute under a fixed pose. Proportional thinning depends on the prefix left by earlier cuts. Winding groups roots around seeds approximately 9\,mm apart. In the source-path condition, on-base, half-off-base and off-base placements add $36^\circ$, $18^\circ$ and $0^\circ$ of root lift, respectively. Target-guided paths supply their own departure direction.
+
+\paragraph{Following the same strand through the program.}
+The top-zone strand in the main method diagram is donor curve 136351 (zero-based index) in the held-out long-to-short sample. The last point before two exterior samples lies 88.0\,mm along its styling path. With an 18\,mm unwound base, a 12\,mm rod and 65\,mm pitch, the remaining 70\,mm of axial reach uses $70/0.865\approx80.9$\,mm of material. The resulting request is 98.9\,mm and the padded guide target is 128.9\,mm. Two effective section cuts reduce the available 215.9\,mm first to 173.6 and then to 164.4\,mm. Uncapped finishing removes 65.5\,mm, leaving the requested 98.9\,mm. With a 30\,mm cap, the same strand retains 134.4\,mm. The uncapped preview's 64-point displayed arc measures 102.8\,mm after winding, projection and resampling.
+
+Across zones, 100\,mm of fully wound hair spans 85.9--86.5\,mm along the rod axis in the long-to-short program and 91.5--94.4\,mm in the reverse program (\cref{fig:section-parameters}A). The separate numerical example in panel B shows how the finishing reserve changes the guide objective and how a trim cap limits the final correction.

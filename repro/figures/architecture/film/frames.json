@@ -1,0 +1,220 @@
+{
+  "video_sha256": "71acd6213935006e5976f6bfe169f0ae754d5e58a276c285a955873cce42245a",
+  "fps": 26,
+  "frame_origin": 0,
+  "dimensions": [
+    960,
+    544
+  ],
+  "coordinates": "left/top inclusive, right/bottom exclusive",
+  "panels": [
+    {
+      "key": "source",
+      "frame": 164,
+      "crop_ltrb": [
+        99,
+        93,
+        356,
+        433
+      ],
+      "label": "Long wavy source",
+      "seconds": 6.307692,
+      "notes": "Actual video inset marked current; introductory example, scanned-head-side composition versus target frontal portrait."
+    },
+    {
+      "key": "target",
+      "frame": 164,
+      "crop_ltrb": [
+        628,
+        151,
+        884,
+        421
+      ],
+      "label": "Short curly target",
+      "seconds": 6.307692,
+      "notes": "Actual video inset marked target, same source frame as source. Different viewpoint."
+    },
+    {
+      "key": "flow",
+      "frame": 3598,
+      "crop_ltrb": [
+        231,
+        61,
+        490,
+        320
+      ],
+      "label": "Trace the target flow",
+      "seconds": 138.384615,
+      "notes": "Film animation of integration in target directions. The highlighted curve ends at the luminous integration step."
+    },
+    {
+      "key": "exit",
+      "frame": 3736,
+      "crop_ltrb": [
+        242,
+        41,
+        493,
+        292
+      ],
+      "label": "Read the volume exit",
+      "seconds": 143.692308,
+      "notes": "Film schematic of target occupancy: gold path meets a red circled exit."
+    },
+    {
+      "key": "guide",
+      "frame": 4182,
+      "crop_ltrb": [
+        203,
+        76,
+        545,
+        418
+      ],
+      "label": "Fit section guides",
+      "seconds": 160.846154,
+      "notes": "Film animation of the third guide in its eight-cut illustration; oblique plane and red excess are visible."
+    },
+    {
+      "key": "zones",
+      "frame": 2420,
+      "crop_ltrb": [
+        389,
+        45,
+        707,
+        465
+      ],
+      "label": "Five scalp zones",
+      "seconds": 93.076923,
+      "notes": "Coloured scalp-region illustration from the hand-authored salon sequence. This is not a rod-selection output from the four-cut controlled benchmark."
+    },
+    {
+      "key": "cut_input",
+      "frame": 2904,
+      "crop_ltrb": [
+        355,
+        63,
+        778,
+        402
+      ],
+      "label": "Lift the crown section",
+      "seconds": 111.692308,
+      "notes": "The first subsection is lifted from the crown. The wider crop includes the holding hand and the base of the subsection."
+    },
+    {
+      "key": "cut_action",
+      "frame": 2916,
+      "crop_ltrb": [
+        455,
+        76,
+        676,
+        236
+      ],
+      "label": "Cut at the guide",
+      "seconds": 112.153846,
+      "notes": "Magnified scissor blades meet the hair above the holding fingers."
+    },
+    {
+      "key": "cut_output",
+      "frame": 2946,
+      "crop_ltrb": [
+        365,
+        145,
+        754,
+        433
+      ],
+      "label": "Release the crown section",
+      "seconds": 113.307692,
+      "notes": "Same first subsection after release. The wider frontal crop shows the section resting along the forehead."
+    },
+    {
+      "key": "rod_input",
+      "frame": 3190,
+      "crop_ltrb": [
+        213,
+        293,
+        521,
+        517
+      ],
+      "label": "Align straight tips",
+      "seconds": 122.692308,
+      "notes": "Straight distal segments meet a horizontal rod before the illustrated winding."
+    },
+    {
+      "key": "rod_action",
+      "frame": 3347,
+      "crop_ltrb": [
+        276,
+        122,
+        552,
+        324
+      ],
+      "label": "Expose the wound turns",
+      "seconds": 128.730769,
+      "notes": "The rod is partway out. Exposed turns at its left end reveal the winding geometry before the lock relaxes."
+    },
+    {
+      "key": "rod_output",
+      "frame": 3387,
+      "crop_ltrb": [
+        169,
+        73,
+        518,
+        327
+      ],
+      "label": "Release the curl",
+      "seconds": 130.269231,
+      "notes": "After rod withdrawal, the free distal paths open into helices."
+    },
+    {
+      "key": "rods_in",
+      "frame": 3925,
+      "crop_ltrb": [
+        326,
+        99,
+        586,
+        281
+      ],
+      "label": "Rods in place",
+      "seconds": 150.961538,
+      "notes": "docs/paper/fig/p_c.jpg"
+    },
+    {
+      "key": "trim_input",
+      "frame": 3955,
+      "crop_ltrb": [
+        327,
+        98,
+        587,
+        280
+      ],
+      "label": "Released and styled",
+      "seconds": 152.115385,
+      "notes": "docs/paper/fig/p_d.jpg"
+    },
+    {
+      "key": "trim_mark",
+      "frame": 3990,
+      "crop_ltrb": [
+        337,
+        178,
+        597,
+        360
+      ],
+      "label": "Mark excess tips",
+      "seconds": 153.461538,
+      "notes": "docs/paper/fig/p_e.jpg"
+    },
+    {
+      "key": "trim_output",
+      "frame": 4030,
+      "crop_ltrb": [
+        332,
+        104,
+        592,
+        286
+      ],
+      "label": "After final trim",
+      "seconds": 155.0,
+      "notes": "docs/paper/fig/p_f.jpg"
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "video_sha256": "71acd6213935006e5976f6bfe169f0ae754d5e58a276c285a955873cce42245a",
+  "branch_commit": "d9be034468b7050477772d6ad2530c310c3205c8",
+  "frame_rate": 26,
+  "frame_origin": "zero-based",
+  "ltrb": "source pixels, upper-left origin; right and bottom exclusive",
+  "panels": [
+    {
+      "name": "offset",
+      "frame": 1980,
+      "seconds": 76.15384615384616,
+      "ltrb": [
+        197,
+        53,
+        586,
+        454
+      ]
+    },
+    {
+      "name": "align",
+      "frame": 2157,
+      "seconds": 82.96153846153847,
+      "ltrb": [
+        191,
+        65,
+        464,
+        445
+      ]
+    },
+    {
+      "name": "recipient",
+      "frame": 2300,
+      "seconds": 88.46153846153847,
+      "ltrb": [
+        600,
+        153,
+        786,
+        390
+      ]
+    },
+    {
+      "name": "preview",
+      "frame": 4800,
+      "seconds": 184.6153846153846,
+      "ltrb": [
+        237,
+        127,
+        472,
+        424
+      ]
+    },
+    {
+      "name": "add",
+      "frame": 4900,
+      "seconds": 188.46153846153845,
+      "ltrb": [
+        237,
+        127,
+        472,
+        424
+      ]
+    },
+    {
+      "name": "evaluate",
+      "frame": 4935,
+      "seconds": 189.80769230769232,
+      "ltrb": [
+        237,
+        127,
+        472,
+        424
+      ]
+    },
+    {
+      "name": "planner_side",
+      "original": "docs/paper/fig/r_pipeline.jpg",
+      "sha256": "4636256433e38c2c01f92d4b97d341fb9446edd747d1e23090b39c05d7d8fb5e",
+      "ltrb": [
+        480,
+        40,
+        880,
+        392
+      ]
+    },
+    {
+      "name": "planner_rear",
+      "original": "docs/paper/fig/r_pipeline.jpg",
+      "sha256": "4636256433e38c2c01f92d4b97d341fb9446edd747d1e23090b39c05d7d8fb5e",
+      "ltrb": [
+        920,
+        40,
+        1320,
+        392
+      ]
+    },
+    {
+      "name": "planner_top",
+      "original": "docs/paper/fig/r_pipeline.jpg",
+      "sha256": "4636256433e38c2c01f92d4b97d341fb9446edd747d1e23090b39c05d7d8fb5e",
+      "ltrb": [
+        1360,
+        40,
+        1760,
+        392
+      ]
+    },
+    {
+      "name": "target_side",
+      "original": "docs/paper/fig/r_target.jpg",
+      "sha256": "5e071807b2daf2324cb46d926e3474a7649b8007dd6b2dcb5a8078a07cc9ba45",
+      "ltrb": [
+        480,
+        40,
+        880,
+        392
+      ]
+    },
+    {
+      "name": "target_rear",
+      "original": "docs/paper/fig/r_target.jpg",
+      "sha256": "5e071807b2daf2324cb46d926e3474a7649b8007dd6b2dcb5a8078a07cc9ba45",
+      "ltrb": [
+        920,
+        40,
+        1320,
+        392
+      ]
+    },
+    {
+      "name": "target_top",
+      "original": "docs/paper/fig/r_target.jpg",
+      "sha256": "5e071807b2daf2324cb46d926e3474a7649b8007dd6b2dcb5a8078a07cc9ba45",
+      "ltrb": [
+        1360,
+        40,
+        1760,
+        392
+      ]
+    },
+    {
+      "name": "agent_side",
+      "original": "docs/paper/fig/r_opus_cap.jpg",
+      "sha256": "d991fce759f71e374535091c6223a08095e7a2eb50e379af6f267b4d590cb11c",
+      "ltrb": [
+        480,
+        40,
+        880,
+        392
+      ]
+    },
+    {
+      "name": "agent_rear",
+      "original": "docs/paper/fig/r_opus_cap.jpg",
+      "sha256": "d991fce759f71e374535091c6223a08095e7a2eb50e379af6f267b4d590cb11c",
+      "ltrb": [
+        920,
+        40,
+        1320,
+        392
+      ]
+    },
+    {
+      "name": "agent_top",
+      "original": "docs/paper/fig/r_opus_cap.jpg",
+      "sha256": "d991fce759f71e374535091c6223a08095e7a2eb50e379af6f267b4d590cb11c",
+      "ltrb": [
+        1360,
+        40,
+        1760,
+        392
+      ]
+    }
+  ]
+}

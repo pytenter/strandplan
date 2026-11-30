@@ -1,0 +1,12 @@
+{
+  "video_sha256":"71acd6213935006e5976f6bfe169f0ae754d5e58a276c285a955873cce42245a",
+  "width":960,"height":544,"frames_per_second":26,"frame_index_origin":0,
+  "crop_convention":"Pixel bounds [left, top, right, bottom), origin upper left; common window in each column.",
+  "crop_ltrb":{"hair":[30,144,267,432],"front":[290,181,428,332],"side":[459,181,597,332],"top":[627,181,767,332]},
+  "conditions":[
+     {"id":"source","title":"Unedited source","iou":0.452,"frame":4392,"seconds":168.923076923},
+     {"id":"length","title":"Final lengths","iou":0.588,"frame":4446,"seconds":171.0},
+     {"id":"length_rod","title":"Final lengths + rods","iou":0.632,"frame":4494,"seconds":172.846153846},
+     {"id":"full","title":"Full program","iou":0.846,"frame":4548,"seconds":174.923076923}
+  ]
+}

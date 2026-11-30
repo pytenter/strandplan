@@ -17,8 +17,8 @@ from scipy.spatial.distance import cdist
 
 W_TO_C = "big_wavy1_to_short_curly1"
 C_TO_W = "short_curly1_to_big_wavy1"
-INK, MID, GRAY = "#192f41", "#516470", "#b3c1c8"
-TEAL, OCHRE = "#19756d", "#a34426"
+INK, MID, GRAY = "#20363D", "#52666D", "#AAB8BB"
+TEAL, OCHRE, SLATE = "#16736F", "#B45430", "#607682"
 
 
 def common_prefixes(curves, length_mm=100.):
@@ -58,7 +58,7 @@ def outside_budgets(roots, available, tips):
 
 
 def panel_title(fig, x, panel, title):
-    fig.text(x, .97, panel, ha="left", va="top", size=8.8, color=TEAL, weight="bold")
+    fig.text(x, .97, panel, ha="left", va="top", size=8.8, color=INK, weight="bold")
     fig.text(x+.036, .97, title, ha="left", va="top", size=9, color=INK, weight="bold")
 
 
@@ -73,7 +73,7 @@ def draw(work, output):
     for x, letter, title in zip(lefts, ("a","b","c"), ("Equal arc length","Material reach","Finishing budget")):
         panel_title(fig,x,letter,title)
     for x in (.329, .657):
-        fig.add_artist(Line2D([x,x], [.05,.97], transform=fig.transFigure, color="#d6dfe1", lw=.62))
+        fig.add_artist(Line2D([x,x], [.05,.97], transform=fig.transFigure, color="#D2DCDC", lw=.62))
 
     a = fig.add_axes([.005, .242, .312, .52])
     prefixes, reach = common_prefixes(data[C_TO_W]["src64"])
@@ -131,7 +131,7 @@ def draw(work, output):
     c.tick_params(labelsize=6.6,color=GRAY,labelcolor=MID,length=2,pad=2)
     c.grid(axis="y", color="#e0e6e7", linewidth=.55,zorder=0)
     c.axvline(30,color=MID,ls=(0,(3,2)),lw=.8)
-    for tag, color, ls, label in [(W_TO_C,TEAL,"-","Long to short"),(C_TO_W,OCHRE,"--","Short to long")]:
+    for tag, color, ls, label in [(W_TO_C,INK,"-","Long to short"),(C_TO_W,SLATE,"--","Short to long")]:
         residual = np.maximum(0,1000*(data[tag]["keep"] - data[tag]["goal"]))
         t = np.linspace(0,130,521)
         y = 100*(residual[:,None] > t).mean(axis=0)

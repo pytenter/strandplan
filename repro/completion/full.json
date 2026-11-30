@@ -1,0 +1,17 @@
+{
+  "total_strands": 173205,
+  "retained_strands": 145304,
+  "added_strands": 27901,
+  "total_points": 14366757,
+  "retained_points_unchanged": true,
+  "source_neighbor_gap_mm": {
+    "median": 1.1353877782821655,
+    "p95": 15.014326095581055,
+    "max": 82.6983871459961
+  },
+  "method": "exact existing fitted curves plus spatially interpolated deformation of omitted source fragments",
+  "contact_limitations": "original fitted roots preserved; newly included fragments are not new scalp roots; no physical collision proof",
+  "fitted_points": 10252980,
+  "added_points": 4113777,
+  "serialized_sha256": "d1387ba311e5ea9fa7ee81acc56e8dbcb70bd9087def4bbcfc12610896a84e0c"
+}

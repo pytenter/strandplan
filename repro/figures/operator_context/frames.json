@@ -1,0 +1,11 @@
+{
+  "video_sha256": "71acd6213935006e5976f6bfe169f0ae754d5e58a276c285a955873cce42245a",
+  "fps": 26,
+  "frame_origin": 0,
+  "dimensions": [960,544],
+  "coordinates": "left/top inclusive, right/bottom exclusive",
+  "panels": [
+    {"key":"surplus","frame":3841,"crop_ltrb":[226,35,555,461],"description":"The film marks the excess distal length in red around a wireframe volume."},
+    {"key":"detached","frame":3865,"crop_ltrb":[226,35,555,461],"description":"At the same magnification and camera, red distal lengths separate from the retained groom."}
+  ]
+}

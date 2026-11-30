@@ -1,0 +1,71 @@
+{
+  "video_sha256": "71acd6213935006e5976f6bfe169f0ae754d5e58a276c285a955873cce42245a",
+  "video_wh": [
+    960,
+    544
+  ],
+  "crop_coordinates": "left,top,right,bottom in source pixels, upper-left origin, right/bottom exclusive",
+  "role": "illustrative frames from the project film; scenes depict upstream MonoHair processing",
+  "frames": [
+    {
+      "time_sec": 33,
+      "crop_ltrb": [
+        193,
+        87,
+        421,
+        383
+      ],
+      "crop_file": "image.png",
+      "heading": "Image orientations",
+      "detail": "Local line directions"
+    },
+    {
+      "time_sec": 51,
+      "crop_ltrb": [
+        321,
+        87,
+        617,
+        471
+      ],
+      "crop_file": "outer.png",
+      "heading": "Exterior field",
+      "detail": "Multi-view agreement"
+    },
+    {
+      "time_sec": 57,
+      "crop_ltrb": [
+        210,
+        69,
+        506,
+        453
+      ],
+      "crop_file": "inside.png",
+      "heading": "Interior field",
+      "detail": "Inferred directions"
+    },
+    {
+      "time_sec": 69,
+      "crop_ltrb": [
+        262,
+        65,
+        558,
+        449
+      ],
+      "crop_file": "trace.png",
+      "heading": "Strand growth",
+      "detail": "Trace a field line"
+    },
+    {
+      "time_sec": 71,
+      "crop_ltrb": [
+        276,
+        60,
+        580,
+        454
+      ],
+      "crop_file": "wig.png",
+      "heading": "Source wig",
+      "detail": "173,205 curves"
+    }
+  ]
+}

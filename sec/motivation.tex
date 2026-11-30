@@ -1,13 +1,16 @@
 \section{Motivation}
 \label{sec:motivation}
 
-\input{fig/overview}
 
-\paragraph{Endpoint position underdetermines cut length.}
-A hemline constrains where the strand tips should lie. A cut specifies how much arc length to retain. Three 100\,mm segments from the short curly wig illustrate the difference. Measured along the straight line from root to tip, they span 70, 81 and 93\,mm (\cref{fig:motivation}a). A planner therefore needs an estimate of the path to the desired tip and of the material that winding consumes along it.
+\input{fig/curl_detail}
+The matched side views in \cref{fig:curl-detail} show a second ambiguity. The edited wig approaches the target outline but retains tighter bends above the ear. We therefore evaluate both silhouette overlap and strand curvature.
 
-\paragraph{Source length bounds which tips are reachable.}
-A strand of length $L_i$ rooted at $r_i$ can reach a target tip $t$ only if $\lVert t-r_i\rVert\leq L_i$. In the short-to-long transfer, 314 of 4,096 target tips fall outside the reach of every sampled source root, even allowing arbitrary bending and ignoring collisions (\cref{fig:motivation}b). Every sampled target tip in the reverse transfer passes this test. Passing establishes only a necessary condition, since several tips may depend on the same root. We enforce the available length separately at each source root.
+\paragraph{Endpoints underdetermine material length.}
+Three 100\,mm segments from the short curly wig span straight-line root-to-tip distances of 70, 81 and 93\,mm (\cref{fig:motivation}a). To convert a desired tip position into a cut, we need the path to that tip and the length consumed by winding along it.
 
-\paragraph{An unrestricted final trim can mask section-cut error.}
-After fitting the section cuts, we measure how much excess material each strand still carries relative to its requested length. Trimming more than 30\,mm would be necessary for 31.2\% of the long-to-short strands and 4.4\% in the reverse direction (\cref{fig:motivation}c). A per-strand trim can remove even a large excess in one step, whereas an overcut is irreversible. We therefore penalize overcutting during fitting and compare the same section cuts under capped and uncapped final trims.
+\input{fig/method}
+\paragraph{Source length bounds reach.}
+A strand rooted at $r_i$ with length $L_i$ can reach tip $t$ only if $\lVert t-r_i\rVert\leq L_i$. In the short-to-long transfer, 314 of 4,096 target tips exceed this bound at every sampled source root, even under arbitrary bending. All sampled target tips pass in the reverse direction (\cref{fig:motivation}b). Several tips can depend on one root, so this test gives a necessary condition. During fitting we enforce the available length at each source root.
+
+\paragraph{A final trim can conceal excess length.}
+After fitting the section cuts, 31.2\% of long-to-short strands and 4.4\% of short-to-long strands need more than 30\,mm of trimming to meet their requested lengths (\cref{fig:motivation}c). We penalize irreversible overcutting during fitting and replay each plan under capped and uncapped trims.

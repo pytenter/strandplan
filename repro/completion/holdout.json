@@ -1,0 +1,31 @@
+{
+  "seed": 20261129,
+  "training_curves": 130774,
+  "test_curves": 14530,
+  "test_points": 1031107,
+  "source_support_mm": {
+    "median": 0.3686327338218689,
+    "p95": 0.8904436230659485,
+    "max": 6.8798956871032715
+  },
+  "errors": {
+    "affine_only": {
+      "vertex_median_mm": 3.070410182513204,
+      "vertex_p95_mm": 10.937924152645119,
+      "vertex_mean_mm": 3.996058340936571,
+      "curve_balanced_mean_mm": 5.982078254321382
+    },
+    "affine_plus_nearest_residual": {
+      "vertex_median_mm": 0.2940270759248069,
+      "vertex_p95_mm": 5.439284914961899,
+      "vertex_mean_mm": 1.159686495480483,
+      "curve_balanced_mean_mm": 1.6525812553765318
+    },
+    "affine_plus_residual": {
+      "vertex_median_mm": 0.34046557545661926,
+      "vertex_p95_mm": 4.453009605407715,
+      "vertex_mean_mm": 1.0335748195648193,
+      "curve_balanced_mean_mm": 1.5056712961061776
+    }
+  }
+}

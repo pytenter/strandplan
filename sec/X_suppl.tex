@@ -1,3 +1,4 @@
+\input{fig/reconstructed_input}
 \input{sec/4_hair}
 For context, the same protocol gives a symmetric distance of 2.40\,mm between two reconstructions of W released by the MonoHair authors.
 
@@ -23,25 +24,31 @@ C & 143,516 & 1.62 & 98.7 / 99.0 & 2.1\\
 \label{fig:supp-views}
 \end{figure*}
 
+\input{fig/scored_design}
 \section{A fitted cut-and-perm program}
-\Cref{fig:supp-views} shows both transfer directions. For W-to-C, the planner fits four section cuts. The first selects back strands with root heights of 459.2--508.0\,mm and cuts them against an oblique plane at $28.6^\circ$ elevation and $79.9^\circ$ overdirection. The second cuts the front section against a different plane at $60.2^\circ$ elevation and $57.4^\circ$ overdirection. The third uses a single stationary guide point across the head. The fourth sets a retained length of 190.5\,mm for right-side roots at heights of 396.0--438.7\,mm. A cut shortens a selected strand only if it reaches the guide. All guide positions and normals are expressed in the source-centered, $Z$-up working frame.
+\Cref{fig:supp-views} shows both transfer directions. \Cref{fig:scored-design} traces the intermediate geometry in the long-to-short case. For W-to-C, the planner fits four section cuts. The first selects back strands with root heights of 459.2--508.0\,mm and cuts them against an oblique plane at $28.6^\circ$ elevation and $79.9^\circ$ overdirection. The second cuts the front section against a different plane at $60.2^\circ$ elevation and $57.4^\circ$ overdirection. The third uses a single stationary guide point across the head. The fourth sets a retained length of 190.5\,mm for right-side roots at heights of 396.0--438.7\,mm. A cut shortens a selected strand only if it reaches the guide. All guide positions and normals are expressed in the source-centered, $Z$-up working frame.
 
 The program assigns spiral rods in five zones. Rod diameter and pitch are 12 and 65\,mm for the fringe and top, 14 and 75\,mm for the left and back, and 18 and 95\,mm for the right. All zones use on-base placement, with opposite winding handedness in the left zone. Target-guided styling supplies the paths, and the full program computes a final trim length for each strand without imposing a trim cap. The separate finishing control below imposes a 30\,mm cap on both per-strand and shared-guide trims. The source package includes the section cuts and input hashes.
 
-\section{Additional transfer controls}
-Both direct baselines register the target bust to the source and project its roots onto the source scalp. At each source root, the local-length baseline takes the 95th percentile of strand lengths among the 384 nearest projected target roots, then smooths these estimates over the source scalp at a 12\,mm scale. It clips the source strand to this length or its original tip, whichever comes first. The second baseline also estimates a departure direction. Among the 32 nearest target roots, it averages unit vectors from the root to the 20\,mm arc-length point for strands longer than 30\,mm, then smooths the directions over the scalp. For each clipped strand with a valid target direction, it rotates the whole strand about its root by up to $35^\circ$, turning its root-to-10\,mm chord toward that direction. Shorter strands use their root-to-tip chord. Both baselines omit post-edit head projection.
+\input{sec/planner_details}
 
-
-\input{sec/new_constraints}
 \begin{figure*}[t]
 \centering
 \includegraphics[width=.87\textwidth]{figures/view_masks.pdf}
 \caption{\textbf{Silhouette agreement by view.} Overlays compare 4,096 edited source strands with 4,096 separately sampled target strands in the registered source frame. Teal denotes target-only pixels, amber prediction-only pixels and slate their intersection. We use the same orthographic projections and 2\,mm grid for scoring. Each row is scaled for display after scoring.}
 \label{fig:viewmasks}
 \end{figure*}
+
+\section{Additional transfer controls}
+Both direct baselines register the target bust to the source and project its roots onto the source scalp. At each source root, the local-length baseline takes the 95th percentile of strand lengths among the 384 nearest projected target roots, then smooths these estimates over the source scalp at a 12\,mm scale. It clips the source strand to this length or its original tip, whichever comes first. The second baseline also estimates a departure direction. Among the 32 nearest target roots, it averages unit vectors from the root to the 20\,mm arc-length point for strands longer than 30\,mm, then smooths the directions over the scalp. For each clipped strand with a valid target direction, it rotates the whole strand about its root by up to $35^\circ$, turning its root-to-10\,mm chord toward that direction. Shorter strands use their root-to-tip chord. Both baselines omit post-edit head projection.
+
+
+\input{fig/scored_temple}
+\input{sec/new_constraints}
+
 \subsection{Silhouette error by view}
 \label{sec:viewmasks}
-\Cref{fig:viewmasks} shows the binary masks used to compute the mean three-view IoU. For W-to-C, overlap is lowest from the side (0.786). Missing target hair and excess predicted hair occur in different parts of that view, even though the two silhouettes occupy similar areas. For C-to-W, the target extends well below the predicted hem in both front and side views. The top view largely hides this vertical discrepancy and yields an IoU of 0.660.
+\Cref{fig:scored-temple} compares the matched long-to-short replays at the temple. For the example strand in the main paper, we consider treated strands at least 60\,mm long in both edits, then select the pair nearest the two condition medians after scaling each curvature deviation by its interquartile range. \Cref{fig:viewmasks} shows the binary masks used to compute the mean three-view IoU. For W-to-C, overlap is lowest from the side (0.786). Missing target hair and excess predicted hair occur in different parts of that view, even though the two silhouettes occupy similar areas. For C-to-W, the target extends well below the predicted hem in both front and side views. The top view largely hides this vertical discrepancy and yields an IoU of 0.660.
 
 \input{sec/5_head}
 \input{sec/6_compose}
@@ -65,11 +72,23 @@ Nose / crown / back & 6 / 7 / 15 & 22 / 10 / 5 & 3 / 18 / 22\\
 \end{table}
 
 \input{sec/archived_transfer}
+\input{sec/completion}
 \input{sec/8_agent}
 \input{sec/new_agent}
 
+\section{Operator protocols}
+\paragraph{Cut targets.}
+The 8\,mm scalp filter retains 145,304 wavy and 124,227 curly strands with at least two vertices. Per wig, 768 strands fit the guides and 3,072 disjoint strands test them across four targets. Three known programs specify a 75\,mm uniform cut, an oblique plane plus a 52\,mm azimuth-sector cut, and a stationary guide plus a 64\,mm back cut. The fourth target varies smoothly with root azimuth $\phi_i$ (radians), retaining $\min(L_i,78+25\cos(2\phi_i)+10\sin(3\phi_i))$ in mm. We fit up to five cuts. The uniform baseline searches a 1\,mm grid with the same asymmetric loss.
+
+\paragraph{Straight-strand winding probe.}
+We wind straight 60, 120 and 240\,mm strands on a 20\,mm rod of 30\,mm pitch, protecting 18\,mm at the root and blending over 12\,mm. A straight, 64-sample preview axis uses zero lift and no head or clump displacement. On the 120\,mm strand the predicted axial reach is 61.95\,mm at 1, 60, 300 and 1,200\,s in the nominal helix model. The preview attains this reach, but radial displacement near the base increases arc length by 3.48\% at 1,200\,s (3.68\% with 256 samples) and 92.61\% at 60\,s. At 1\,s the implied radius exceeds 7\,m. The 1\,mm-edge rest-curve integrator conserves length throughout and recovers the input at zero exposure.
+
+\paragraph{Arc length and silhouette under two curl models.}
+We compare a centered helix with a length-preserving integrator on 4,096 source roots per direction. Both use the same 63 path directions, edges of length $\ell_i/63$ after cutting, rod, handedness, 1,200\,s exposure, head projection and 30\,mm trim cap. We disable clump displacement and radius variation. The helix follows the styled axis. The integrator turns each local frame toward the rod's curvature and torsion and can depart from that axis.
+Before projection and trimming, the integrator preserves length to numerical precision and reproduces the styled axis at zero exposure. After 1\,s, median treated-tip displacement is 0.29\,mm (W-to-C) and 0.03\,mm (C-to-W).
+
 \section{Scope and physical validation}
-The editor can blend a chosen color into selected strands in linear RGB. This appearance edit leaves the geometry used for fitting and evaluation intact.
+Brush strokes select strands by the locations of their roots. During replay, a dye operation blends the chosen color with each selected strand's current color in linear RGB. Color can therefore change after cutting or winding while the geometry scored in the transfer experiments stays fixed. The planning experiments specify geometry targets only.
 
 All archived agent runs used the same scanned-head W-to-C transfer. We therefore compare each run with the planner on that head at the same trim budget. The bidirectional wig experiments use different geometry, strand samples and cut-fitting settings and have their own reference scores.
 

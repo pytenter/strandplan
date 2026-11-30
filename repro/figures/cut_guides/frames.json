@@ -1,0 +1,13 @@
+{
+  "video_sha256":"71acd6213935006e5976f6bfe169f0ae754d5e58a276c285a955873cce42245a",
+  "dimensions":[960,544],
+  "clock":"26 fps, zero-based presentation frames. Exact time is frame / 26 in seconds.",
+  "crop_convention":"[left,top,right,bottom] in original pixels, top-left origin, right and bottom exclusive",
+  "panels":[
+    {"frame":2496,"crop":[159,67,550,446],"file":"source.png","stage":"Source strand","length_mm":580},
+    {"frame":2561,"crop":[159,67,550,446],"file":"first.png","stage":"First guide","length_mm":355},
+    {"frame":2644,"crop":[159,67,550,446],"file":"second.png","stage":"Second guide","length_mm":263},
+    {"frame":2719,"crop":[159,67,550,446],"file":"retained.png","stage":"Retained strand","length_mm":263},
+    {"frame":4286,"crop":[708,132,910,260],"file":"penalty.png","stage":"Asymmetric fitting loss"}
+  ]
+}

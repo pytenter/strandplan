@@ -1,5 +1,6 @@
 """Render the matched edits, one paired strand, and the reverse-task tip-depth curves."""
 import argparse
+import json
 from pathlib import Path
 
 import matplotlib
@@ -130,6 +131,12 @@ def main(work,output):
                     for border in detail.spines.values():
                         border.set_color(color)
                         border.set_linewidth(.65)
+            metrics = json.loads((Path(__file__).resolve().parents[1] / "transfer" / (tag + ".json")).read_text())["metrics"]
+            for x, key in zip(starts[1:3], ("style_trim", "full")):
+                score = metrics[key]
+                label = f"IoU {score['standard']['mean']:.3f}   |   Hem {score['hem_mm']:.1f} mm"
+                fig.text(x+width/2, (.508, .025)[row], label, ha="center", va="center",
+                         color=INK, fontsize=6.4)
             fig.text(.021,y0+tall*.52,("Long to short","Short to long")[row],
                      ha="center",va="center",rotation=90,fontsize=8.5,
                      weight="bold",color=INK)

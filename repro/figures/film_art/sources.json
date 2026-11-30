@@ -1,0 +1,188 @@
+{
+  "repository_commit": "d9be034468b7050477772d6ad2530c310c3205c8",
+  "video_sha256": "71acd6213935006e5976f6bfe169f0ae754d5e58a276c285a955873cce42245a",
+  "video_fps": 26,
+  "crops": "source pixels, top-left origin, exclusive right and bottom",
+  "tiles": [
+    {
+      "tile": "donor",
+      "pixel_crop_ltrb": [
+        905,
+        0,
+        1315,
+        480
+      ],
+      "original_size": [
+        1760,
+        480
+      ],
+      "repository_path": "docs/paper/fig/r_source.jpg",
+      "original_sha256": "04ca09382a5f15396ac78013684dce267c8ee55ae6ee88401b9e21e1ebcbfd91"
+    },
+    {
+      "tile": "lift",
+      "pixel_crop_ltrb": [
+        95,
+        0,
+        415,
+        177
+      ],
+      "original_size": [
+        634,
+        495
+      ],
+      "repository_path": "docs/paper/fig/p_b.jpg",
+      "original_sha256": "adef5c0da2feed2d2912a0099bd0638842c4bbcbc4acc6aba458a0723c9b4cd2"
+    },
+    {
+      "tile": "wind",
+      "pixel_crop_ltrb": [
+        145,
+        0,
+        462,
+        175
+      ],
+      "original_size": [
+        634,
+        495
+      ],
+      "repository_path": "docs/paper/fig/p_c.jpg",
+      "original_sha256": "31db0b6cfb1270fbf61c56185ca20ca22ffee35a094d495dcc1310a3cfbb6b4b"
+    },
+    {
+      "tile": "release",
+      "pixel_crop_ltrb": [
+        147,
+        0,
+        458,
+        172
+      ],
+      "original_size": [
+        634,
+        495
+      ],
+      "repository_path": "docs/paper/fig/p_d.jpg",
+      "original_sha256": "cd9f49b56b83732ec8b68ef4be22a126fea8961253e8999796de96c1064ad005"
+    },
+    {
+      "tile": "mark",
+      "pixel_crop_ltrb": [
+        141,
+        151,
+        446,
+        320
+      ],
+      "original_size": [
+        634,
+        495
+      ],
+      "repository_path": "docs/paper/fig/p_e.jpg",
+      "original_sha256": "76238f4add583ba2c21454314cc4c3db5220849bc03c6a8aba92aa5cb701d3ca"
+    },
+    {
+      "tile": "edit_rear",
+      "pixel_crop_ltrb": [
+        880,
+        18,
+        1320,
+        458
+      ],
+      "original_size": [
+        1760,
+        480
+      ],
+      "repository_path": "docs/paper/fig/r_pipeline.jpg",
+      "original_sha256": "4636256433e38c2c01f92d4b97d341fb9446edd747d1e23090b39c05d7d8fb5e"
+    },
+    {
+      "tile": "target_rear",
+      "pixel_crop_ltrb": [
+        880,
+        18,
+        1320,
+        458
+      ],
+      "original_size": [
+        1760,
+        480
+      ],
+      "repository_path": "docs/paper/fig/r_target.jpg",
+      "original_sha256": "5e071807b2daf2324cb46d926e3474a7649b8007dd6b2dcb5a8078a07cc9ba45"
+    },
+    {
+      "tile": "edit_top",
+      "pixel_crop_ltrb": [
+        1322,
+        0,
+        1758,
+        436
+      ],
+      "original_size": [
+        1760,
+        480
+      ],
+      "repository_path": "docs/paper/fig/r_pipeline.jpg",
+      "original_sha256": "4636256433e38c2c01f92d4b97d341fb9446edd747d1e23090b39c05d7d8fb5e"
+    },
+    {
+      "tile": "target_top",
+      "pixel_crop_ltrb": [
+        1322,
+        0,
+        1758,
+        436
+      ],
+      "original_size": [
+        1760,
+        480
+      ],
+      "repository_path": "docs/paper/fig/r_target.jpg",
+      "original_sha256": "5e071807b2daf2324cb46d926e3474a7649b8007dd6b2dcb5a8078a07cc9ba45"
+    },
+    {
+      "tile": "flow",
+      "pixel_crop_ltrb": [
+        219,
+        71,
+        507,
+        374
+      ],
+      "original_size": [
+        960,
+        544
+      ],
+      "video_frame_index": 3575,
+      "seconds": 137.5
+    },
+    {
+      "tile": "exit",
+      "pixel_crop_ltrb": [
+        232,
+        65,
+        520,
+        368
+      ],
+      "original_size": [
+        960,
+        544
+      ],
+      "video_frame_index": 3692,
+      "seconds": 142.0
+    },
+    {
+      "tile": "plane",
+      "pixel_crop_ltrb": [
+        212,
+        132,
+        500,
+        435
+      ],
+      "original_size": [
+        960,
+        544
+      ],
+      "video_frame_index": 2650,
+      "seconds": 101.92307692307692
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "video_sha256": "71acd6213935006e5976f6bfe169f0ae754d5e58a276c285a955873cce42245a",
+  "fps": 26,
+  "indexing": "zero-based presentation frame",
+  "video_size": [
+    960,
+    544
+  ],
+  "crop_convention": "left, top, right, bottom; exclusive right and bottom edges",
+  "panels": [
+    {
+      "id": "image",
+      "label": "2D orientation",
+      "frame": 762,
+      "seconds": 29.307692307692307,
+      "crop_ltrb": [
+        177,
+        97,
+        425,
+        333
+      ]
+    },
+    {
+      "id": "plane",
+      "label": "Candidate tangents",
+      "frame": 962,
+      "seconds": 37.0,
+      "crop_ltrb": [
+        278,
+        172,
+        542,
+        423
+      ]
+    },
+    {
+      "id": "multi",
+      "label": "Multi-view estimate",
+      "frame": 1283,
+      "seconds": 49.34615384615385,
+      "crop_ltrb": [
+        387,
+        61,
+        693,
+        352
+      ]
+    },
+    {
+      "id": "inside",
+      "label": "Interior directions",
+      "frame": 1531,
+      "seconds": 58.88461538461539,
+      "crop_ltrb": [
+        231,
+        81,
+        483,
+        320
+      ]
+    },
+    {
+      "id": "trace",
+      "label": "Trace to the tip",
+      "frame": 1778,
+      "seconds": 68.38461538461539,
+      "crop_ltrb": [
+        219,
+        44,
+        616,
+        421
+      ]
+    },
+    {
+      "id": "curve",
+      "label": "Local curvature",
+      "frame": 471,
+      "seconds": 18.115384615384617,
+      "crop_ltrb": [
+        209,
+        75,
+        493,
+        345
+      ]
+    }
+  ]
+}

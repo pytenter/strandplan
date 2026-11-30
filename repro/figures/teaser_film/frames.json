@@ -1,0 +1,120 @@
+{
+  "video": "175896869baf86894aba4613bce7747f.mp4",
+  "video_sha256": "71acd6213935006e5976f6bfe169f0ae754d5e58a276c285a955873cce42245a",
+  "fps": 26,
+  "pixel_size": [
+    960,
+    544
+  ],
+  "coordinates": "Zero-based frame number, coordinates left/top inclusive, right/bottom exclusive",
+  "panels": [
+    {
+      "key": "donor",
+      "frame": 1960,
+      "seconds": 75.38462,
+      "crop_ltrb": [
+        369,
+        24,
+        719,
+        498
+      ],
+      "note": "Reconstructed long wavy donor before scan-head registration. Independent camera."
+    },
+    {
+      "key": "pred_front",
+      "frame": 4720,
+      "seconds": 181.53846,
+      "crop_ltrb": [
+        202,
+        76,
+        358,
+        240
+      ],
+      "note": "Archived scan-head comparison, original plate. Identical local crop between rows."
+    },
+    {
+      "key": "target_front",
+      "frame": 4720,
+      "seconds": 181.53846,
+      "crop_ltrb": [
+        202,
+        273,
+        358,
+        437
+      ],
+      "note": "Archived scan-head comparison, original plate. Identical local crop between rows."
+    },
+    {
+      "key": "pred_profile",
+      "frame": 4720,
+      "seconds": 181.53846,
+      "crop_ltrb": [
+        365,
+        76,
+        521,
+        240
+      ],
+      "note": "Archived scan-head comparison, original plate. Identical local crop between rows."
+    },
+    {
+      "key": "target_profile",
+      "frame": 4720,
+      "seconds": 181.53846,
+      "crop_ltrb": [
+        365,
+        273,
+        521,
+        437
+      ],
+      "note": "Archived scan-head comparison, original plate. Identical local crop between rows."
+    },
+    {
+      "key": "pred_rear",
+      "frame": 4720,
+      "seconds": 181.53846,
+      "crop_ltrb": [
+        528,
+        76,
+        684,
+        240
+      ],
+      "note": "Archived scan-head comparison, original plate. Identical local crop between rows."
+    },
+    {
+      "key": "target_rear",
+      "frame": 4720,
+      "seconds": 181.53846,
+      "crop_ltrb": [
+        528,
+        273,
+        684,
+        437
+      ],
+      "note": "Archived scan-head comparison, original plate. Identical local crop between rows."
+    },
+    {
+      "key": "pred_crown",
+      "frame": 4720,
+      "seconds": 181.53846,
+      "crop_ltrb": [
+        690,
+        76,
+        846,
+        240
+      ],
+      "note": "Archived scan-head comparison, original plate. Identical local crop between rows."
+    },
+    {
+      "key": "target_crown",
+      "frame": 4720,
+      "seconds": 181.53846,
+      "crop_ltrb": [
+        690,
+        273,
+        846,
+        437
+      ],
+      "note": "Archived scan-head comparison, original plate. Identical local crop between rows."
+    }
+  ]
+}

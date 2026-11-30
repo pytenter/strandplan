@@ -1,0 +1,78 @@
+{
+  "fps": 26,
+  "origin": 0,
+  "historical_frames": {
+    "film_art": [
+      3575,
+      3692,
+      2650
+    ],
+    "film_operations": [
+      2900,
+      2917,
+      2950,
+      3341,
+      3352,
+      3388
+    ],
+    "film_reconstruction": [
+      858,
+      1326,
+      1482,
+      1794,
+      1846
+    ]
+  },
+  "new_frames": {
+    "film_inputs": [
+      762,
+      962,
+      1283,
+      1531,
+      1778,
+      471
+    ],
+    "cut_guides": [
+      2496,
+      2561,
+      2644,
+      2719,
+      4286
+    ],
+    "scan_ladder": [
+      4392,
+      4446,
+      4494,
+      4548
+    ],
+    "fragment_transfer": [
+      1980,
+      2157,
+      2300
+    ],
+    "agent_gallery": [
+      4800,
+      4900,
+      4935
+    ]
+  },
+  "new_film_crops": {
+    "film_inputs": 6,
+    "cut_guides": 5,
+    "scan_ladder": 16,
+    "fragment_transfer": 3,
+    "agent_gallery": 3
+  },
+  "shared_indices": [],
+  "excluded_archived_stills_in_supp_gallery": [
+    "planner_side",
+    "planner_rear",
+    "planner_top",
+    "target_side",
+    "target_rear",
+    "target_top",
+    "agent_side",
+    "agent_rear",
+    "agent_top"
+  ]
+}

@@ -28,6 +28,7 @@ def render(transfer_dir, baseline_path, dest):
         ("length_transfer", "Local target lengths", "--"),
         ("root_turn", "Local lengths + root rotation", "--"),
         ("regular_cut", "Fitted section cuts", "--"),
+        ("style_trim", "Matched edit without rods", "Uncapped"),
         ("capped", r"\methodlabel", r"30\,mm"),
         ("full", r"\methodlabel", "Uncapped"),
     )
@@ -57,7 +58,7 @@ def render(transfer_dir, baseline_path, dest):
         ("regular_cut", "Cuts only", (0, 0, 0)),
         ("cut_trim", "Cuts + trim", (0, 0, 1)),
         ("cut_perm_trim", "No flow", (1, 0, 1)),
-        ("style_trim", "No rods", (0, 1, 1)),
+        ("style_trim", "No winding", (0, 1, 1)),
         ("no_trim", "No trim", (1, 1, 0)),
         ("full", r"\methodlabel", (1, 1, 1)),
     )

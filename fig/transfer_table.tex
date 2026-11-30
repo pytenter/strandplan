@@ -1,0 +1,17 @@
+\input{tables/main_rows}
+\begin{table*}[!b]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrrrr@{}}
+\toprule
+\multicolumn{2}{l}{} & \multicolumn{4}{c}{Long wavy $\rightarrow$ short curly} & \multicolumn{4}{c}{Short curly $\rightarrow$ long wavy}\\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}
+Method & Final trim cap & IoU $\uparrow$ & Hem $\downarrow$ & Width $\downarrow$ & $E_\kappa\downarrow$ & IoU $\uparrow$ & Hem $\downarrow$ & Width $\downarrow$ & $E_\kappa\downarrow$ \\
+\midrule
+\mainresultrows
+\bottomrule
+\end{tabular*}
+\caption{\textbf{Bidirectional restyling of two reconstructed wigs.} Hem and width are eight-sector mean absolute errors (mm). $E_\kappa$ measures the difference in median curvature (m$^{-1}$). The \methodname{} rows vary the trim budget. The matched no-winding edit keeps the uncapped program's rod-conditioned lengths. Bold marks column bests.}
+\label{tab:wigtransfer}
+\end{table*}

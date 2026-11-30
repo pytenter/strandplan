@@ -147,66 +147,64 @@ def render(g, v, f, camera, zone=None):
     return Image.fromarray(image)
 
 
-def main(work,data,output):
-    config = work/"big_wavy1/design.json"
-    state = load_asset(config,data)
-    geometry = np.load(work/(TAG+".npz"))
-    info = json.loads((Path(__file__).resolve().parents[1]/"transfer"/(TAG+".json")).read_text())
-    center = geometry["center"]
-    mesh = state.bust_v - center
-    face = state.bust_f
-    full = Camera(.575, .108, bust_cut=-.444)
-    cropped = Camera(.346, .116)
-    # Both target and result use the same orthographic camera and identical crop.
-    # The left pair retains a common scale so shortening is visible directly.
-    setup = [
-        ("src64", full, None), ("regular64", full, geometry["zone"]),
-        ("target64", cropped, None), ("free64", cropped, None)
+def main(work, data, output):
+    state = load_asset(work / "big_wavy1/design.json", data)
+    info = json.loads((Path(__file__).resolve().parents[1] / "transfer" / (TAG + ".json")).read_text())
+    assert info["limits"]["fitted_cuts"] == 4 and info["limits"]["perm_zones"] == 5
+    long_view = Camera(.575, .108, bust_cut=-.444)
+    short_view = Camera(.346, .116)
+    ink, muted = "#23343a", "#47585b"
+    colors = ["#42667b", "#42667b", "#a25b32", "#187572", "#526a7a"]
+    # The scored target sample is used for this display only.
+    panels = [
+        ("src64", "Source wig", "Long wavy", None),
+        ("regular64", "Section cuts", "Five planned rod zones", None),
+        ("free64", "Full edit", "With rod winding", "full"),
+        ("style_trim64", "Same edit, no rods", "Without rod winding", "style_trim"),
+        ("target64", "Target wig", "Held-out strands", None),
     ]
-    views = [render(geometry[name] - center, mesh, face, cam, zone) for name, cam, zone in setup]
-    slots = [(.005, .165), (.176, .165), (.359, .210), (.569, .210)]
-    # Fractions of the camera image, with a wider crop around the source waves.
-    crops = [(.187, .000, .839, .995), (.187, .000, .839, .995),
-             (.057, .005, .982, .995), (.057, .005, .982, .995)]
-    fig = plt.figure(figsize=(7.1, 2.06), facecolor="white")
-    ink, teal, ochre = "#23343a", "#267875", "#9a623b"
-    labels = ["(a) Source wig", "(b) Four cuts", "(c) Target", "(d) Prediction"]
-    descriptions = ["Long waves", "Five rod zones", "Short curls", "Styled and trimmed"]
-    # A registered screen-space window at the temple, in both full-size views.
+    with np.load(work / (TAG + ".npz"), allow_pickle=False) as geometry:
+        center = geometry["center"]
+        mesh = state.bust_v - center
+        views = [render(geometry[key] - center, mesh, state.bust_f,
+                        long_view if i < 2 else short_view, geometry["zone"] if i == 1 else None)
+                 for i, (key, *_) in enumerate(panels)]
+
+    fig = plt.figure(figsize=(7.1, 2.05), facecolor="white")
+    # Each group uses a fixed physical scale. The third to fifth panels also
+    # share the exact crop window at the temple.
+    slots = [(0.003,.155), (.162,.155), (.325,.217), (.548,.217), (.771,.217)]
     region = (.601, .449, .902, .627)
-    for j, (view, (x, width), crop) in enumerate(zip(views, slots, crops)):
-        image_bounds = tuple(int(round(f * RES)) for f in crop)
-        photo = view.crop(image_bounds)
-        ax = fig.add_axes([x, .180, width, .807])
-        ax.imshow(photo, interpolation="lanczos")
+    region_px = tuple(round(x*RES) for x in region)
+    for i, ((key, heading, note, metric), (x,w), image) in enumerate(zip(panels, slots, views)):
+        full = i < 2
+        crop = (.187, 0, .839, .995) if full else (.057, .005, .982, .995)
+        bounds = tuple(round(t*RES) for t in crop)
+        ax = fig.add_axes([x, .265 if full else .303, w, .625 if full else .595])
+        ax.imshow(image.crop(bounds), interpolation="lanczos")
         ax.set_axis_off()
-        if j >= 2:
-            left, top, right, bottom = (f * RES for f in region)
-            marker = Rectangle((left-image_bounds[0], top-image_bounds[1]), right-left, bottom-top,
-                               linewidth=.72, edgecolor=teal if j == 2 else ochre,
-                               facecolor="none", joinstyle="miter")
-            ax.add_patch(marker)
-        fig.text(x+width/2, .128, labels[j], fontsize=8.7, ha="center", va="center", weight="bold", color=ink)
-        fig.text(x+width/2, .048, descriptions[j], fontsize=7.5, ha="center", va="center", color="#47585b")
-    # Same physical window, pulled directly from the two renders (no strand matching).
-    x, width = .807, .186
-    region_pixels = tuple(int(round(f * RES)) for f in region)
-    for index, (y, label, accent) in enumerate([(.568, "Target", teal), (.188, "Prediction", ochre)]):
-        detail = views[2+index].crop(region_pixels)
-        ax = fig.add_axes([x, y, width, .337])
-        ax.imshow(detail, interpolation="lanczos")
-        ax.tick_params(left=False, bottom=False, labelleft=False, labelbottom=False)
-        for edge in ax.spines.values():
-            edge.set_edgecolor(accent)
-            edge.set_linewidth(.76)
-        ax.text(.025, .93, label, size=6.5, va="top", ha="left", color=accent,
-                transform=ax.transAxes, bbox=dict(facecolor="white", alpha=.93, edgecolor="none", pad=1.2))
-    fig.text(x+width/2, .128, "(e) Temple detail", fontsize=8.7, ha="center", va="center", weight="bold", color=ink)
-    fig.text(x+width/2, .048, "Matched crops", fontsize=7.5, ha="center", va="center", color="#47585b")
-    limits=info["limits"]
-    assert limits["fitted_cuts"]==4 and limits["perm_zones"]==5
-    output.parent.mkdir(parents=True,exist_ok=True)
-    fig.savefig(output,dpi=DPI,metadata={"Creator":"Hair restyling study"})
+        fig.text(x+w/2, .947, heading, ha="center", va="center", fontsize=8.1,
+                 weight="bold", color=ink)
+        if full:
+            fig.text(x+w/2, .196, note, ha="center", va="center", fontsize=7.1, color=muted)
+            continue
+        left, top, right, bottom = region_px
+        ax.add_patch(Rectangle((left-bounds[0], top-bounds[1]), right-left, bottom-top,
+                               linewidth=.82, edgecolor=colors[i], facecolor="none"))
+        detail_width = .121
+        detail = fig.add_axes([x+(w-detail_width)/2, .099, detail_width, .196])
+        detail.imshow(image.crop(region_px), interpolation="lanczos", aspect="equal")
+        detail.set_xticks([])
+        detail.set_yticks([])
+        for edge in detail.spines.values():
+            edge.set_edgecolor(colors[i])
+            edge.set_linewidth(.75)
+        detail_text = ("Mean IoU %.3f" % info["metrics"][metric]["standard"]["mean"]) if metric else note
+        fig.text(x+w/2, .043, detail_text, ha="center", va="center", fontsize=7.3, color=colors[i])
+    fig.add_artist(plt.Line2D([.320, .320], [.079, .917], transform=fig.transFigure,
+                              color="#c8d0d1", lw=.65))
+    output.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(output, dpi=DPI, metadata={"Creator": "StrandPlan"})
     plt.close(fig)
 
 
