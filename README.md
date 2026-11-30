@@ -29,7 +29,7 @@
 
 当前四张双栏图的可编辑 SVG 分别为 `figures/modular_method.svg`、`figures/operator_context.svg`、`figures/winding_film.svg` 和 `figures/trim_diagnostic.svg`。各目录的 README 提供独立重建命令，含视频截图的目录附有可重解的帧号和裁框。
 
-图 S4 对比两种迁移方向的五区卷杠，并用一个解析算例说明预留 30 mm 对剪切损失的影响。正文中压缩的规定剪法和卷绕探针参数保存在补充材料的 Operator protocols 一节。
+补充材料中，图 S4 展示两种迁移方向的五区卷杠。表 S2 从同一批留出发丝逐根统计分区剪后的材料余量，区分已经剪短、30 mm 内可修齐和超出末剪预算三种情况。表 S3 比较造型与修剪引导，表 S4 检查轮廓 IoU 对像素大小和形态学处理的敏感性，图 S5 给出对应的三视图。表 S10 在固定发束上对照卷绕模型的轴向可达距离和弧长误差。附录最后列出了待开展的发片标定与整顶假发验证。
 
 可编辑 SVG 和供排版的 PDF 在 `figures/modular_method.*`。模块颜色、分组、箭头和字样都在 `repro/figures/architecture/draw.py` 中设置。基础数据、照片来源和独立重绘命令在同目录的 `README.md`。
 
@@ -68,7 +68,11 @@ python repro/run.py --data ./public_data --out ./rerun
 
 总入口重算上述 CPU 实验、公开资产上的两种直接基线及归档分数统计。`rerun/baselines.json` 含两种直接基线的数值，`rerun/tables/` 含两张表的数据行，`rerun/figures/` 含本次视频图版和双向迁移数据图。输入哈希、种子、运行时版本、原始分数和说明在各实验子目录。`repro/source/` 收录实验用到的项目源码与两份资产描述，复现计算无需访问私有代码仓库。与原作者重建的对比及全密度头模移植案例来自此前的项目记录，本次复现入口从现成的发丝几何开始。
 
-实验重算后，可将 `rerun/tables/{main_rows,ablation_rows}.tex` 和 `rerun/agent/table_rows.tex` 中生成的数据行复制到 `main.tex` 对应表格，分别是正文表 1、表 2 和补充表 S7。
+实验重算后，可将 `rerun/tables/{main_rows,ablation_rows}.tex` 和 `rerun/agent/table_rows.tex` 中生成的数据行复制到 `main.tex` 对应表格，分别是正文表 1、表 2 和补充表 S9。表 S2 的计数和长度误差保存在 [trim_budget.json](repro/transfer/trim_budget.json)。已有几何缓存时，可单独运行下列命令重算。
+
+```sh
+python repro/transfer/trim_budget.py --work rerun/geometry --output rerun/transfer/trim_budget.json
+```
 
 ## 数据、代码与投稿
 
