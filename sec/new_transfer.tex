@@ -1,0 +1,55 @@
+\subsection{Bidirectional transfer}
+\label{sec:wigtransfer}
+\input{tables/main_rows}
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrrrr@{}}
+\toprule
+\multicolumn{2}{l}{} & \multicolumn{4}{c}{Long wavy $\rightarrow$ short curly} & \multicolumn{4}{c}{Short curly $\rightarrow$ long wavy}\\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}
+Method & Final trim cap & IoU $\uparrow$ & Hem $\downarrow$ & Width $\downarrow$ & $E_\kappa\downarrow$ & IoU $\uparrow$ & Hem $\downarrow$ & Width $\downarrow$ & $E_\kappa\downarrow$ \\
+\midrule
+\mainresultrows
+\bottomrule
+\end{tabular*}
+\caption{\textbf{Bidirectional restyling of two reconstructed wigs.} Each direction compares 4,096 source strands with 4,096 target strands held out from target-field construction. Hem and width are mean absolute errors across eight sectors (mm). $E_\kappa$ is the absolute difference in median curvature (m$^{-1}$). The two \methodname{} rows differ only in the final trim cap. Bold marks the best reported value in each column.}
+\label{tab:wigtransfer}
+\end{table*}
+
+\paragraph{Data and splits.}
+We transfer in both directions between the long wavy wig (W, \texttt{big\_wavy1}) and the short curly wig (C, \texttt{short\_curly1}) reconstructed from public MonoHair examples~\cite{wu2024monohair}. We retain polylines with at least two vertices whose root lies within 8\,mm of the scalp. In each direction, 4,608 target strands define the target fields and occupied volume, and a disjoint set of 4,096 target strands serves as the reference. We fit at most four section cuts on 512 source strands and score the edit on the remaining 4,096. This source holdout applies only to the section cuts. Rod selection uses all source roots, and the planner evaluates the target fields at each scored root to obtain its styling path and final trim.
+
+\paragraph{Metrics.}
+We represent each curve by 64 points and report silhouette intersection-over-union (IoU) averaged over front, side and top orthographic views. We rasterize each mask at 2\,mm per pixel, then apply two iterations of dilation and three of closing. Within each of eight azimuth sectors, the hem is the 10th percentile of height and width is the 97th percentile of distance from the head axis. We average the absolute prediction errors across sectors. For each curve with at least 24\,mm of sampled arc length, we estimate median curvature over its distal two-thirds after smoothing. $E_\kappa$ is the absolute difference between the medians of these per-strand estimates for the prediction and reference. It requires no correspondence between their strands.
+
+\paragraph{Baselines and variants.}
+The unedited source measures the initial discrepancy. \emph{Local target lengths} clips each source curve to the smoothed 95th percentile of lengths at its 384 nearest registered target roots, retaining the whole curve when it is shorter. \emph{Local lengths + root rotation} also rotates the retained curve about its root by up to $35^\circ$ toward the local target departure direction, preserving its intrinsic bends. Both baselines share the planner's target sample and evaluation split and omit head-surface projection. \emph{Fitted section cuts} applies the coarse cuts with their finishing margin. The full program adds target-guided styling, rod winding and a final trim, either uncapped or limited to 30\,mm per strand. The supplement details the orientation estimate.
+
+\paragraph{Long wavy to short curly.}
+With uncapped trimming, \methodname{} improves mean IoU from 0.752 for local target lengths to 0.829 and reduces hem error from 28.7 to 18.2\,mm (\cref{tab:wigtransfer}). Capping the trim gives the smaller width error (8.4 versus 8.6\,mm). Adding root rotation to the length baseline improves hem alignment but increases width error and lowers IoU to 0.723. The uncapped edit captures the shorter outline, although one lock extends farther across the temple than in the target (\cref{fig:teaser}).
+
+\paragraph{Short curly to long wavy.}
+The smallest hem error among the programs in \cref{tab:wigtransfer} is 118.0\,mm. The uncapped edit overlaps the target from above (0.660 IoU) more closely than from the front (0.372) or side (0.391). Its tips fall well short of the target hem. Measured below the center of the source scalp's bounding box, the 90th percentile of tip depth is 88\,mm for the edit and 339\,mm for the target (\cref{fig:qualitative}, bottom). Removing the trim cap lowers mean IoU from 0.480 to 0.474. The planner flags 92.7\% of the 4,608 source strands as potentially too short along their chosen paths, compared with 58.2\% in the forward direction. This includes traces that reach the strand tip before detecting an exit from the target volume. Halving the pixel size to 1\,mm and doubling the dilation and closing iterations gives uncapped IoUs of 0.827 (W-to-C) and 0.471 (C-to-W). The supplement shows the three scoring masks in each direction.
+
+\input{fig/qualitative}
+\subsection{Ablation of the editing operations}
+\label{sec:ablation}
+\input{tables/ablation_rows}
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lccc@{\hspace{5pt}}rr@{\hspace{5pt}}rr@{}}
+\toprule
+& \multicolumn{3}{c}{After cutting} & \multicolumn{2}{c}{W $\to$ C} & \multicolumn{2}{c}{C $\to$ W}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+Variant & Rod & Flow & Trim & IoU $\uparrow$ & $E_\kappa\downarrow$ & IoU $\uparrow$ & $E_\kappa\downarrow$\\
+\midrule
+\ablationrows
+\bottomrule
+\end{tabular}
+\caption{\textbf{Matched component ablations.} All variants use the same fitted section cuts and evaluation split. A check mark enables the indicated operation. All enabled trims use the full program's uncapped length requests. With flow, rods wind around the styled path without extra root lift. Without flow, they wind from the source path with placement-dependent lift.}
+\label{tab:components}
+\end{table}
+Target-guided styling and rod winding both change strand curvature. With the same cuts, rods and trim requests, disabling target-guided styling lowers W-to-C IoU from 0.829 to 0.716 (\cref{tab:components}). Keeping the styling but removing the rods raises IoU to 0.866 and reduces $E_\kappa$ from 12.3 to 1.1\,m$^{-1}$. The styled strands already have median curvature 27.4\,m$^{-1}$, close to the target's 28.5\,m$^{-1}$. Winding the strands around rods raises their median curvature to 40.9\,m$^{-1}$. These medians cover 3,036 eligible predicted strands in each variant and 2,534 eligible target strands. \Cref{fig:qualitative} follows one source strand through both edits. The target strands are sampled independently, so the target comparison uses median curvature across strands.

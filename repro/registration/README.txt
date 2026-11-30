@@ -1,0 +1,7 @@
+Same-mesh transform control
+===========================
+Use Python with NumPy, SciPy and the planner version of hair_ops on the module search path. The exact code revision and numerical library versions used are in results.json. Starting from the paper directory, run:
+
+    PYTHONPATH=/path/to/planner python repro/registration/registration_control.py /path/to/assets/big_wavy1/bust_long_tsfm.obj
+
+To avoid importing a different editable installation of hair_ops, verify that hair_ops.compose.__file__ resolves into the planner checkout (f176ccbb435a6845f9b78901d035aa7b8a0d278d). The mesh SHA-256 is in results.json. The target is the unmodified wig bust. Coordinates are metres, Y up, +Z forward. Rotate about +Y and scale around the mean of the upper 17 cm of the fixed bust, then translate into a synthetic moving frame. All poses share the same coordinate-noise array (seed 2026). register() receives the perturbed moving mesh, fixed mesh and triangle indices. It estimates the transformation back to the original frame without using the known vertex correspondences. We evaluate that transform on the clean upper-head positions and score displacement from the corresponding original vertices in millimetres. The estimator's own trimmed-surface residual instead compares the observed surfaces. A single pose set and Gaussian perturbation of the same mesh test transform recovery under controlled conditions.

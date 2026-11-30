@@ -1,0 +1,281 @@
+{
+  "commit": "f176ccbb435a6845f9b78901d035aa7b8a0d278d",
+  "runs": {
+    "big_wavy1": {
+      "source_ids_sha256": "d368bf9f1e25c75940f6bae11e558a81748010f7580d6fe1db83fee1d7857e64",
+      "target_ids_sha256": "d141645b9656596f322d84729d6c395bd197dbed2d3f3916a9c51c95db1e73f1",
+      "n_source": 4096,
+      "nominal_seconds": 1200,
+      "trim_cap_mm": 30,
+      "reference_cached_capped": {
+        "mean_abs_length_mm": 5.016523390637159,
+        "p95_abs_length_mm": 16.748534593571314,
+        "max_abs_length_mm": 50.963866337561754,
+        "iou": {
+          "front": 0.7641109298531811,
+          "side": 0.7283761489512137,
+          "top": 0.8573837367419092
+        },
+        "mean_iou": 0.783290271848768,
+        "evaluated_vertices_in_sdf_grid": 252211,
+        "total_nonroot_vertices": 258048,
+        "negative_sdf_vertices": 14
+      },
+      "baseline_axis": {
+        "mean_abs_length_mm": 1.942669361424217e-14,
+        "p95_abs_length_mm": 5.551115123125783e-14,
+        "max_abs_length_mm": 2.220446049250313e-13
+      },
+      "sensitivity": {
+        "0": {
+          "mean_abs_length_mm": 1.942669361424217e-14,
+          "p95_abs_length_mm": 5.551115123125783e-14,
+          "max_abs_length_mm": 2.220446049250313e-13,
+          "n_eligible": 2828,
+          "max_offset_mm": 0.0,
+          "eligible_tip_shift_mm_p50": 0.0
+        },
+        "1": {
+          "mean_abs_length_mm": 5.004524059159062e-14,
+          "p95_abs_length_mm": 1.6653345369377348e-13,
+          "max_abs_length_mm": 3.885780586188048e-13,
+          "n_eligible": 2828,
+          "max_offset_mm": 2.401221360773893,
+          "eligible_tip_shift_mm_p50": 0.28717289368000254
+        },
+        "60": {
+          "mean_abs_length_mm": 5.027902168503281e-14,
+          "p95_abs_length_mm": 1.6653345369377348e-13,
+          "max_abs_length_mm": 3.608224830031759e-13,
+          "n_eligible": 2828,
+          "max_offset_mm": 131.40345015622765,
+          "eligible_tip_shift_mm_p50": 16.69855506753226
+        }
+      },
+      "controlled": {
+        "centered": {
+          "curvature_p50_inv_m": 40.07808094404325,
+          "curvature_eligible_n": 3063,
+          "pre": {
+            "mean_abs_length_mm": 5.309613550543149,
+            "p95_abs_length_mm": 18.83537663920447,
+            "max_abs_length_mm": 86.18493473313139
+          },
+          "post_trim_unprojected": {
+            "mean_abs_length_mm": 5.221476400082339,
+            "p95_abs_length_mm": 17.967784077332738,
+            "max_abs_length_mm": 51.401822485634405,
+            "iou": {
+              "front": 0.7575757575757576,
+              "side": 0.7260541908761433,
+              "top": 0.84429859665973
+            },
+            "mean_iou": 0.7759761817038769,
+            "evaluated_vertices_in_sdf_grid": 253791,
+            "total_nonroot_vertices": 258048,
+            "negative_sdf_vertices": 3378
+          },
+          "post_projection_pretrim": {
+            "mean_abs_length_mm": 5.337074513977793,
+            "p95_abs_length_mm": 19.916120814036862,
+            "max_abs_length_mm": 88.6422131732017
+          },
+          "post_projection_and_trim": {
+            "mean_abs_length_mm": 5.235036381612321,
+            "p95_abs_length_mm": 18.389957001439875,
+            "max_abs_length_mm": 53.180099436511306,
+            "iou": {
+              "front": 0.7550075112669004,
+              "side": 0.7275548913668237,
+              "top": 0.84429859665973
+            },
+            "mean_iou": 0.7756203330978181,
+            "evaluated_vertices_in_sdf_grid": 253791,
+            "total_nonroot_vertices": 258048,
+            "negative_sdf_vertices": 22
+          }
+        },
+        "integrated": {
+          "curvature_p50_inv_m": 29.604380149949364,
+          "curvature_eligible_n": 3063,
+          "pre": {
+            "mean_abs_length_mm": 4.5776194537428947e-14,
+            "p95_abs_length_mm": 1.3877787807814457e-13,
+            "max_abs_length_mm": 3.0531133177191805e-13
+          },
+          "post_trim_unprojected": {
+            "mean_abs_length_mm": 0.05853690287138598,
+            "p95_abs_length_mm": 0.29204281699598406,
+            "max_abs_length_mm": 2.163522768684367,
+            "iou": {
+              "front": 0.4787876426818341,
+              "side": 0.506371276966575,
+              "top": 0.43138702093925974
+            },
+            "mean_iou": 0.4721819801958896,
+            "evaluated_vertices_in_sdf_grid": 246097,
+            "total_nonroot_vertices": 258048,
+            "negative_sdf_vertices": 2169
+          },
+          "post_projection_pretrim": {
+            "mean_abs_length_mm": 0.3445601577045926,
+            "p95_abs_length_mm": 2.3022872660764593,
+            "max_abs_length_mm": 9.390417589700938
+          },
+          "post_projection_and_trim": {
+            "mean_abs_length_mm": 0.29684452941116074,
+            "p95_abs_length_mm": 1.7298414936084452,
+            "max_abs_length_mm": 10.95576258251693,
+            "iou": {
+              "front": 0.4787876426818341,
+              "side": 0.506371276966575,
+              "top": 0.43138702093925974
+            },
+            "mean_iou": 0.4721819801958896,
+            "evaluated_vertices_in_sdf_grid": 246097,
+            "total_nonroot_vertices": 258048,
+            "negative_sdf_vertices": 22
+          }
+        }
+      }
+    },
+    "short_curly1": {
+      "source_ids_sha256": "071bc62aeaab84b8b9301f805bf9f9ce2e789e3d7771942ec6c243d18aa19ae8",
+      "target_ids_sha256": "955b3dd7bcbae94f6442b866139d78c7ff7b9bcc550b1503a24f13e791d7435f",
+      "n_source": 4096,
+      "nominal_seconds": 1200,
+      "trim_cap_mm": 30,
+      "reference_cached_capped": {
+        "mean_abs_length_mm": 2.7458306543377873,
+        "p95_abs_length_mm": 9.418069180030038,
+        "max_abs_length_mm": 25.395160911150573,
+        "iou": {
+          "front": 0.37822878228782286,
+          "side": 0.39731332445842915,
+          "top": 0.6655506397225875
+        },
+        "mean_iou": 0.4803642488229465,
+        "evaluated_vertices_in_sdf_grid": 247354,
+        "total_nonroot_vertices": 258048,
+        "negative_sdf_vertices": 9
+      },
+      "baseline_axis": {
+        "mean_abs_length_mm": 2.2718382347690284e-14,
+        "p95_abs_length_mm": 5.551115123125783e-14,
+        "max_abs_length_mm": 1.6653345369377348e-13
+      },
+      "sensitivity": {
+        "0": {
+          "mean_abs_length_mm": 2.2718382347690284e-14,
+          "p95_abs_length_mm": 5.551115123125783e-14,
+          "max_abs_length_mm": 1.6653345369377348e-13,
+          "n_eligible": 2344,
+          "max_offset_mm": 0.0,
+          "eligible_tip_shift_mm_p50": 0.0
+        },
+        "1": {
+          "mean_abs_length_mm": 7.212412009513911e-14,
+          "p95_abs_length_mm": 2.636779683484747e-13,
+          "max_abs_length_mm": 6.245004513516506e-13,
+          "n_eligible": 2344,
+          "max_offset_mm": 1.8279691584805466,
+          "eligible_tip_shift_mm_p50": 0.030875172473669298
+        },
+        "60": {
+          "mean_abs_length_mm": 7.404010862182834e-14,
+          "p95_abs_length_mm": 2.498001805406602e-13,
+          "max_abs_length_mm": 6.38378239159465e-13,
+          "n_eligible": 2344,
+          "max_offset_mm": 106.43008112851732,
+          "eligible_tip_shift_mm_p50": 1.7951629703289615
+        }
+      },
+      "controlled": {
+        "centered": {
+          "curvature_p50_inv_m": 23.860844683630866,
+          "curvature_eligible_n": 2680,
+          "pre": {
+            "mean_abs_length_mm": 2.1112199455810945,
+            "p95_abs_length_mm": 9.342024092737576,
+            "max_abs_length_mm": 35.41748883615995
+          },
+          "post_trim_unprojected": {
+            "mean_abs_length_mm": 2.038080047979098,
+            "p95_abs_length_mm": 8.978532321330349,
+            "max_abs_length_mm": 35.41748883615995,
+            "iou": {
+              "front": 0.38501244914070565,
+              "side": 0.41932673459015996,
+              "top": 0.6753541301925832
+            },
+            "mean_iou": 0.49323110464114955,
+            "evaluated_vertices_in_sdf_grid": 248361,
+            "total_nonroot_vertices": 258048,
+            "negative_sdf_vertices": 4359
+          },
+          "post_projection_pretrim": {
+            "mean_abs_length_mm": 2.3267383223171727,
+            "p95_abs_length_mm": 10.012147363071461,
+            "max_abs_length_mm": 36.53409468839991
+          },
+          "post_projection_and_trim": {
+            "mean_abs_length_mm": 2.250153531026655,
+            "p95_abs_length_mm": 9.384212358830531,
+            "max_abs_length_mm": 36.53409468839991,
+            "iou": {
+              "front": 0.38501244914070565,
+              "side": 0.4194477384380823,
+              "top": 0.6753939201018622
+            },
+            "mean_iou": 0.4932847025602167,
+            "evaluated_vertices_in_sdf_grid": 248361,
+            "total_nonroot_vertices": 258048,
+            "negative_sdf_vertices": 9
+          }
+        },
+        "integrated": {
+          "curvature_p50_inv_m": 18.130612141976428,
+          "curvature_eligible_n": 2680,
+          "pre": {
+            "mean_abs_length_mm": 6.734854833851937e-14,
+            "p95_abs_length_mm": 2.3765711620882257e-13,
+            "max_abs_length_mm": 6.106226635438361e-13
+          },
+          "post_trim_unprojected": {
+            "mean_abs_length_mm": 0.0075273079802063774,
+            "p95_abs_length_mm": 0.01813722973078441,
+            "max_abs_length_mm": 1.3479693530454029,
+            "iou": {
+              "front": 0.3316462301069658,
+              "side": 0.31803705848291836,
+              "top": 0.5617520622748925
+            },
+            "mean_iou": 0.4038117836215922,
+            "evaluated_vertices_in_sdf_grid": 244486,
+            "total_nonroot_vertices": 258048,
+            "negative_sdf_vertices": 3347
+          },
+          "post_projection_pretrim": {
+            "mean_abs_length_mm": 0.3548516144729096,
+            "p95_abs_length_mm": 2.097710832211448,
+            "max_abs_length_mm": 13.264095297264008
+          },
+          "post_projection_and_trim": {
+            "mean_abs_length_mm": 0.3518318354047491,
+            "p95_abs_length_mm": 2.057702891480811,
+            "max_abs_length_mm": 13.264095297264008,
+            "iou": {
+              "front": 0.3316462301069658,
+              "side": 0.31803705848291836,
+              "top": 0.5617520622748925
+            },
+            "mean_iou": 0.4038117836215922,
+            "evaluated_vertices_in_sdf_grid": 244486,
+            "total_nonroot_vertices": 258048,
+            "negative_sdf_vertices": 9
+          }
+        }
+      }
+    }
+  }
+}

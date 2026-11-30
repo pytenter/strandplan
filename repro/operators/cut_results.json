@@ -1,0 +1,847 @@
+{
+  "commit": "f176ccbb435a6845f9b78901d035aa7b8a0d278d",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "python": "3.12.15",
+  "wigs": {
+    "big_wavy1": {
+      "fit": 768,
+      "test": 3072,
+      "split_seed": 20261121,
+      "valid_before_distance_filter": 173205,
+      "eligible_after_filter": 145304,
+      "root_distance_max_mm": 8,
+      "root_distance_method": "native first vertex to closest point on 10-nearest-centroid scalp triangles",
+      "options": {
+        "max_steps": 5,
+        "tol_mm": 2.0,
+        "over_weight": 25.0,
+        "min_gain_mm": 0.5,
+        "min_keep_length_mm": 20.0,
+        "margin_mm": 0.0,
+        "families": [
+          "uniform",
+          "level",
+          "stationary",
+          "plane",
+          "lifted"
+        ],
+        "hypotheses": 48,
+        "exact_checks": 3,
+        "min_section_strands": 12,
+        "polish": true,
+        "refit_rounds": 2,
+        "rounds": 3,
+        "seed": 7
+      },
+      "original_ids_sha256": {
+        "eligible": "288e02030a7a187dc639e10d4b463cef10921a3de1ff091254444934bd9eced2",
+        "train": "adf8d34f0f530bd2c504692d32874be5d041eee3f3c9f17fcb0f1682ce899fe0",
+        "test": "87b4df189f955c063dc2cfe5d9077aa76456959ec2dc95c32a8610538b387a9c"
+      },
+      "inputs": {
+        "asset_config": "621a32d8c2251d2776afd70807b1e82513148256b18a3b317a624f989eb466d5",
+        "hair": "8eb42eeaafaeb53a4c2e8448a1aa6eeb96b7582de6a5a79a769c5814666b1e23",
+        "bust": "b0ba110df14ee2909134396d14f881f065a4b4fe38eb9e9d3e3a18f18e72f1b4",
+        "scalp": "82ae2475b1f86412676b11e3a6079a32369b7962e25c73f45c4395933c63f355"
+      },
+      "rows": [
+        {
+          "case": "uniform",
+          "truth": [
+            {
+              "id": "u1",
+              "type": "cut_length",
+              "length_mm": 75
+            }
+          ],
+          "found": [
+            {
+              "id": "s01_uniform",
+              "type": "cut_length",
+              "length_mm": 75.0,
+              "min_keep_length_mm": 20.0
+            }
+          ],
+          "baseline": [
+            {
+              "id": "baseline",
+              "type": "cut_length",
+              "length_mm": 75
+            }
+          ],
+          "fit_seconds": 0.8584587499935878,
+          "target_changed_percent": 50.5859375,
+          "train": {
+            "mae_mm": 2.188270542778185e-11,
+            "p95_abs_mm": 8.326672684688674e-14,
+            "overcut_gt_2mm_percent": 0.0,
+            "within_2mm_percent": 100.0,
+            "changed_fraction": 0.5325520833333334
+          },
+          "untouched": {
+            "mae_mm": 92.40197085050623,
+            "p95_abs_mm": 384.5191504963823,
+            "overcut_gt_2mm_percent": 0.0,
+            "within_2mm_percent": 49.93489583333333,
+            "changed_fraction": 0.0
+          },
+          "one_uniform": {
+            "mae_mm": 0.0,
+            "p95_abs_mm": 0.0,
+            "overcut_gt_2mm_percent": 0.0,
+            "within_2mm_percent": 100.0,
+            "changed_fraction": 0.505859375
+          },
+          "planned": {
+            "mae_mm": 0.0,
+            "p95_abs_mm": 0.0,
+            "overcut_gt_2mm_percent": 0.0,
+            "within_2mm_percent": 100.0,
+            "changed_fraction": 0.505859375
+          },
+          "execution_forward_max_diff_mm": 2.462323400731492e-08
+        },
+        {
+          "case": "sectional",
+          "truth": [
+            {
+              "id": "s1",
+              "type": "cut_plane",
+              "guide": {
+                "type": "plane",
+                "point_mm": [
+                  0,
+                  0,
+                  420
+                ],
+                "normal": [
+                  0.22,
+                  -0.15,
+                  1.0
+                ]
+              }
+            },
+            {
+              "id": "s2",
+              "type": "cut_length",
+              "length_mm": 52,
+              "selection": {
+                "azimuth_deg": [
+                  37.0,
+                  196.0
+                ]
+              }
+            }
+          ],
+          "found": [
+            {
+              "id": "s01_plane",
+              "type": "cut_plane",
+              "guide": {
+                "type": "plane",
+                "point_mm": [
+                  86.283,
+                  -58.83,
+                  392.193
+                ],
+                "normal": [
+                  0.212593,
+                  -0.144951,
+                  0.96633
+                ]
+              },
+              "min_keep_length_mm": 20.0
+            },
+            {
+              "id": "s02_uniform",
+              "type": "cut_length",
+              "length_mm": 52.0,
+              "min_keep_length_mm": 20.0,
+              "selection": {
+                "azimuth_deg": [
+                  37.1,
+                  195.4
+                ]
+              }
+            }
+          ],
+          "baseline": [
+            {
+              "id": "baseline",
+              "type": "cut_length",
+              "length_mm": 143
+            }
+          ],
+          "fit_seconds": 2.077504624998255,
+          "target_changed_percent": 49.96744791666667,
+          "train": {
+            "mae_mm": 7.205887187903763e-05,
+            "p95_abs_mm": 0.0003259230577618011,
+            "overcut_gt_2mm_percent": 0.0,
+            "within_2mm_percent": 100.0,
+            "changed_fraction": 0.5091145833333334
+          },
+          "untouched": {
+            "mae_mm": 93.81696240971102,
+            "p95_abs_mm": 403.91161839615904,
+            "overcut_gt_2mm_percent": 0.0,
+            "within_2mm_percent": 50.87890625,
+            "changed_fraction": 0.0
+          },
+          "one_uniform": {
+            "mae_mm": 34.34684938864851,
+            "p95_abs_mm": 94.76312140360268,
+            "overcut_gt_2mm_percent": 4.98046875,
+            "within_2mm_percent": 49.73958333333333,
+            "changed_fraction": 0.380859375
+          },
+          "planned": {
+            "mae_mm": 6.394885921500812e-05,
+            "p95_abs_mm": 0.00031623664685162534,
+            "overcut_gt_2mm_percent": 0.0,
+            "within_2mm_percent": 100.0,
+            "changed_fraction": 0.4996744791666667
+          },
+          "execution_forward_max_diff_mm": 1.9431553588411532e-08
+        },
+        {
+          "case": "stationary",
+          "truth": [
+            {
+              "id": "g1",
+              "type": "cut_lifted",
+              "guide": {
+                "type": "stationary",
+                "point_mm": [
+                  0,
+                  -25,
+                  490
+                ]
+              }
+            },
+            {
+              "id": "g2",
+              "type": "cut_length",
+              "length_mm": 64,
+              "selection": {
+                "regions": [
+                  "back"
+                ]
+              }
+            }
+          ],
+          "found": [
+            {
+              "id": "s01_stationary",
+              "type": "cut_lifted",
+              "guide": {
+                "type": "stationary",
+                "point_mm": [
+                  -0.0,
+                  -25.0,
+                  490.0
+                ]
+              },
+              "min_keep_length_mm": 20.0
+            },
+            {
+              "id": "s02_uniform",
+              "type": "cut_length",
+              "length_mm": 64.0,
+              "min_keep_length_mm": 20.0,
+              "selection": {
+                "regions": [
+                  "back"
+                ]
+              }
+            }
+          ],
+          "baseline": [
+            {
+              "id": "baseline",
+              "type": "cut_length",
+              "length_mm": 111
+            }
+          ],
+          "fit_seconds": 1.5485055000026478,
+          "target_changed_percent": 49.73958333333333,
+          "train": {
+            "mae_mm": 4.624742067892614e-11,
+            "p95_abs_mm": 8.326672684688674e-14,
+            "overcut_gt_2mm_percent": 0.0,
+            "within_2mm_percent": 100.0,
+            "changed_fraction": 0.5052083333333334
+          },
+          "untouched": {
+            "mae_mm": 91.18710398818082,
+            "p95_abs_mm": 400.0987025353001,
+            "overcut_gt_2mm_percent": 0.0,
+            "within_2mm_percent": 50.813802083333336,
+            "changed_fraction": 0.0
+          },
+          "one_uniform": {
+            "mae_mm": 16.945708360318854,
+            "p95_abs_mm": 67.18287594538603,
+            "overcut_gt_2mm_percent": 4.4921875,
+            "within_2mm_percent": 51.139322916666664,
+            "changed_fraction": 0.4332682291666667
+          },
+          "planned": {
+            "mae_mm": 0.0,
+            "p95_abs_mm": 0.0,
+            "overcut_gt_2mm_percent": 0.0,
+            "within_2mm_percent": 100.0,
+            "changed_fraction": 0.4973958333333333
+          },
+          "execution_forward_max_diff_mm": 6.483069636686878e-08
+        },
+        {
+          "case": "smooth_map",
+          "truth": null,
+          "found": [
+            {
+              "id": "s01_lifted",
+              "type": "cut_lifted",
+              "elevation_deg": 2.963,
+              "overdirection_deg": -74.794,
+              "guide": {
+                "type": "plane",
+                "point_mm": [
+                  -81.128,
+                  -38.705,
+                  21.306
+                ],
+                "normal": [
+                  -0.878212,
+                  -0.418985,
+                  0.230641
+                ]
+              },
+              "min_keep_length_mm": 20.0,
+              "selection": {
+                "azimuth_deg": [
+                  83.5,
+                  250.2
+                ],
+                "root_height_mm": [
+                  485.8,
+                  507.0
+                ]
+              }
+            },
+            {
+              "id": "s02_stationary",
+              "type": "cut_lifted",
+              "guide": {
+                "type": "stationary",
+                "point_mm": [
+                  -12.792,
+                  70.189,
+                  465.214
+                ]
+              },
+              "min_keep_length_mm": 20.0,
+              "selection": {
+                "regions": [
+                  "back"
+                ]
+              }
+            },
+            {
+              "id": "s03_stationary",
+              "type": "cut_lifted",
+              "guide": {
+                "type": "stationary",
+                "point_mm": [
+                  -10.018,
+                  -95.114,
+                  423.128
+                ]
+              },
+              "min_keep_length_mm": 20.0,
+              "selection": {
+                "azimuth_deg": [
+                  199.6,
+                  325.9
+                ]
+              }
+            },
+            {
+              "id": "s04_uniform",
+              "type": "cut_length",
+              "length_mm": 104.129,
+              "min_keep_length_mm": 20.0
+            },
+            {
+              "id": "s05_uniform",
+              "type": "cut_length",
+              "length_mm": 45.885,
+              "min_keep_length_mm": 20.0,
+              "selection": {
+                "azimuth_deg": [
+                  79.2,
+                  100.0
+                ],
+                "root_height_mm": [
+                  400.2,
+                  503.0
+                ]
+              }
+            }
+          ],
+          "baseline": [
+            {
+              "id": "baseline",
+              "type": "cut_length",
+              "length_mm": 98
+            }
+          ],
+          "fit_seconds": 3.649599333999504,
+          "target_changed_percent": 50.68359375,
+          "train": {
+            "mae_mm": 3.2846603131274805,
+            "p95_abs_mm": 13.787498657441292,
+            "overcut_gt_2mm_percent": 2.864583333333333,
+            "within_2mm_percent": 60.677083333333336,
+            "changed_fraction": 0.5169270833333334
+          },
+          "untouched": {
+            "mae_mm": 93.50560554183159,
+            "p95_abs_mm": 392.38019002828105,
+            "overcut_gt_2mm_percent": 0.0,
+            "within_2mm_percent": 49.54427083333333,
+            "changed_fraction": 0.0
+          },
+          "one_uniform": {
+            "mae_mm": 12.86181386559016,
+            "p95_abs_mm": 50.26103345992856,
+            "overcut_gt_2mm_percent": 6.998697916666667,
+            "within_2mm_percent": 52.180989583333336,
+            "changed_fraction": 0.4573567708333333
+          },
+          "planned": {
+            "mae_mm": 3.585107517083681,
+            "p95_abs_mm": 16.15732373991064,
+            "overcut_gt_2mm_percent": 2.864583333333333,
+            "within_2mm_percent": 60.904947916666664,
+            "changed_fraction": 0.4931640625
+          },
+          "execution_forward_max_diff_mm": 3.190191166790868e-08
+        }
+      ]
+    },
+    "short_curly1": {
+      "fit": 768,
+      "test": 3072,
+      "split_seed": 20261121,
+      "valid_before_distance_filter": 143516,
+      "eligible_after_filter": 124227,
+      "root_distance_max_mm": 8,
+      "root_distance_method": "native first vertex to closest point on 10-nearest-centroid scalp triangles",
+      "options": {
+        "max_steps": 5,
+        "tol_mm": 2.0,
+        "over_weight": 25.0,
+        "min_gain_mm": 0.5,
+        "min_keep_length_mm": 20.0,
+        "margin_mm": 0.0,
+        "families": [
+          "uniform",
+          "level",
+          "stationary",
+          "plane",
+          "lifted"
+        ],
+        "hypotheses": 48,
+        "exact_checks": 3,
+        "min_section_strands": 12,
+        "polish": true,
+        "refit_rounds": 2,
+        "rounds": 3,
+        "seed": 7
+      },
+      "original_ids_sha256": {
+        "eligible": "6578791400419e3fa5b106c1a8e6f872833e35ebc00063aefc6882bfa307b445",
+        "train": "efaae3e2fb59dbda9280f462d05872f96eff6ed2b0795765f87df8de86e24855",
+        "test": "2700059a790548ca52d2c23334b73e97a4bea5bcc344e22bb401731ebe3fb972"
+      },
+      "inputs": {
+        "asset_config": "1ef65c8c03bd478912ea7030e5f25b050c537bddd4d4922d80b2d80735af66bf",
+        "hair": "9ade121ccf9e9be32602a553777ad128d6b2b22f17dbe3305b680338de71a66a",
+        "bust": "8e72a5705d597e9094a0fe2fb1eb3090beeeeff8c05a0cf235fb99088d715a97",
+        "scalp": "f94a75e737e56e7d109b1e39ae0374bbcf06fcbc7bc4410190f92f41907f2277"
+      },
+      "rows": [
+        {
+          "case": "uniform",
+          "truth": [
+            {
+              "id": "u1",
+              "type": "cut_length",
+              "length_mm": 75
+            }
+          ],
+          "found": [
+            {
+              "id": "s01_uniform",
+              "type": "cut_length",
+              "length_mm": 75.0,
+              "min_keep_length_mm": 20.0
+            }
+          ],
+          "baseline": [
+            {
+              "id": "baseline",
+              "type": "cut_length",
+              "length_mm": 75
+            }
+          ],
+          "fit_seconds": 0.5088587920035934,
+          "target_changed_percent": 31.34765625,
+          "train": {
+            "mae_mm": 4.2058840495999096e-11,
+            "p95_abs_mm": 6.938893903907228e-14,
+            "overcut_gt_2mm_percent": 0.0,
+            "within_2mm_percent": 100.0,
+            "changed_fraction": 0.3294270833333333
+          },
+          "untouched": {
+            "mae_mm": 18.99759168138094,
+            "p95_abs_mm": 107.21108836739985,
+            "overcut_gt_2mm_percent": 0.0,
+            "within_2mm_percent": 69.3359375,
+            "changed_fraction": 0.0
+          },
+          "one_uniform": {
+            "mae_mm": 0.0,
+            "p95_abs_mm": 0.0,
+            "overcut_gt_2mm_percent": 0.0,
+            "within_2mm_percent": 100.0,
+            "changed_fraction": 0.3134765625
+          },
+          "planned": {
+            "mae_mm": 0.0,
+            "p95_abs_mm": 0.0,
+            "overcut_gt_2mm_percent": 0.0,
+            "within_2mm_percent": 100.0,
+            "changed_fraction": 0.3134765625
+          },
+          "execution_forward_max_diff_mm": 7.038623850430525e-08
+        },
+        {
+          "case": "sectional",
+          "truth": [
+            {
+              "id": "s1",
+              "type": "cut_plane",
+              "guide": {
+                "type": "plane",
+                "point_mm": [
+                  0,
+                  0,
+                  590
+                ],
+                "normal": [
+                  0.22,
+                  -0.15,
+                  1.0
+                ]
+              }
+            },
+            {
+              "id": "s2",
+              "type": "cut_length",
+              "length_mm": 52,
+              "selection": {
+                "azimuth_deg": [
+                  37.0,
+                  196.0
+                ]
+              }
+            }
+          ],
+          "found": [
+            {
+              "id": "s01_plane",
+              "type": "cut_plane",
+              "guide": {
+                "type": "plane",
+                "point_mm": [
+                  121.207,
+                  -82.641,
+                  550.938
+                ],
+                "normal": [
+                  0.212593,
+                  -0.144951,
+                  0.96633
+                ]
+              },
+              "min_keep_length_mm": 20.0
+            },
+            {
+              "id": "s02_uniform",
+              "type": "cut_length",
+              "length_mm": 52.0,
+              "min_keep_length_mm": 20.0,
+              "selection": {
+                "azimuth_deg": [
+                  37.0,
+                  193.4
+                ]
+              }
+            }
+          ],
+          "baseline": [
+            {
+              "id": "baseline",
+              "type": "cut_length",
+              "length_mm": 255
+            }
+          ],
+          "fit_seconds": 1.3032693330023903,
+          "target_changed_percent": 24.4140625,
+          "train": {
+            "mae_mm": 1.923930374256271e-05,
+            "p95_abs_mm": 0.00015064424661488657,
+            "overcut_gt_2mm_percent": 0.0,
+            "within_2mm_percent": 100.0,
+            "changed_fraction": 0.2708333333333333
+          },
+          "untouched": {
+            "mae_mm": 13.912772530579057,
+            "p95_abs_mm": 83.05683663723606,
+            "overcut_gt_2mm_percent": 0.0,
+            "within_2mm_percent": 76.30208333333334,
+            "changed_fraction": 0.0
+          },
+          "one_uniform": {
+            "mae_mm": 13.213776435511788,
+            "p95_abs_mm": 82.74774017447133,
+            "overcut_gt_2mm_percent": 0.5208333333333333,
+            "within_2mm_percent": 75.91145833333334,
+            "changed_fraction": 0.018880208333333332
+          },
+          "planned": {
+            "mae_mm": 0.03656579347116006,
+            "p95_abs_mm": 0.0001676117344870733,
+            "overcut_gt_2mm_percent": 0.0,
+            "within_2mm_percent": 99.8046875,
+            "changed_fraction": 0.24251302083333334
+          },
+          "execution_forward_max_diff_mm": 1.6952494963362597e-08
+        },
+        {
+          "case": "stationary",
+          "truth": [
+            {
+              "id": "g1",
+              "type": "cut_lifted",
+              "guide": {
+                "type": "stationary",
+                "point_mm": [
+                  0,
+                  -25,
+                  660
+                ]
+              }
+            },
+            {
+              "id": "g2",
+              "type": "cut_length",
+              "length_mm": 64,
+              "selection": {
+                "regions": [
+                  "back"
+                ]
+              }
+            }
+          ],
+          "found": [
+            {
+              "id": "s01_stationary",
+              "type": "cut_lifted",
+              "guide": {
+                "type": "stationary",
+                "point_mm": [
+                  -0.0,
+                  -25.0,
+                  660.0
+                ]
+              },
+              "min_keep_length_mm": 20.0
+            },
+            {
+              "id": "s02_uniform",
+              "type": "cut_length",
+              "length_mm": 64.0,
+              "min_keep_length_mm": 20.0,
+              "selection": {
+                "regions": [
+                  "back"
+                ]
+              }
+            }
+          ],
+          "baseline": [
+            {
+              "id": "baseline",
+              "type": "cut_length",
+              "length_mm": 131
+            }
+          ],
+          "fit_seconds": 0.7864618749954388,
+          "target_changed_percent": 28.190104166666668,
+          "train": {
+            "mae_mm": 4.363218047860144e-10,
+            "p95_abs_mm": 5.551115123125783e-14,
+            "overcut_gt_2mm_percent": 0.0,
+            "within_2mm_percent": 100.0,
+            "changed_fraction": 0.3033854166666667
+          },
+          "untouched": {
+            "mae_mm": 18.635685361615945,
+            "p95_abs_mm": 109.26477816486265,
+            "overcut_gt_2mm_percent": 0.0,
+            "within_2mm_percent": 72.4609375,
+            "changed_fraction": 0.0
+          },
+          "one_uniform": {
+            "mae_mm": 11.754169074499726,
+            "p95_abs_mm": 67.00000000000006,
+            "overcut_gt_2mm_percent": 1.171875,
+            "within_2mm_percent": 71.94010416666666,
+            "changed_fraction": 0.12272135416666667
+          },
+          "planned": {
+            "mae_mm": 0.0,
+            "p95_abs_mm": 0.0,
+            "overcut_gt_2mm_percent": 0.0,
+            "within_2mm_percent": 100.0,
+            "changed_fraction": 0.2819010416666667
+          },
+          "execution_forward_max_diff_mm": 1.1048101322685966e-07
+        },
+        {
+          "case": "smooth_map",
+          "truth": null,
+          "found": [
+            {
+              "id": "s01_stationary",
+              "type": "cut_lifted",
+              "guide": {
+                "type": "stationary",
+                "point_mm": [
+                  -20.277,
+                  -27.334,
+                  562.056
+                ]
+              },
+              "min_keep_length_mm": 20.0,
+              "selection": {
+                "azimuth_deg": [
+                  195.4,
+                  351.4
+                ]
+              }
+            },
+            {
+              "id": "s02_stationary",
+              "type": "cut_lifted",
+              "guide": {
+                "type": "stationary",
+                "point_mm": [
+                  -9.85,
+                  70.418,
+                  511.899
+                ]
+              },
+              "min_keep_length_mm": 20.0,
+              "selection": {
+                "azimuth_deg": [
+                  30.9,
+                  252.9
+                ]
+              }
+            },
+            {
+              "id": "s03_stationary",
+              "type": "cut_lifted",
+              "guide": {
+                "type": "stationary",
+                "point_mm": [
+                  -16.365,
+                  147.367,
+                  613.073
+                ]
+              },
+              "min_keep_length_mm": 20.0,
+              "selection": {
+                "azimuth_deg": [
+                  36.1,
+                  269.1
+                ]
+              }
+            },
+            {
+              "id": "s04_uniform",
+              "type": "cut_length",
+              "length_mm": 106.091,
+              "min_keep_length_mm": 20.0
+            },
+            {
+              "id": "s05_uniform",
+              "type": "cut_length",
+              "length_mm": 69.667,
+              "min_keep_length_mm": 20.0,
+              "selection": {
+                "regions": [
+                  "front"
+                ]
+              }
+            }
+          ],
+          "baseline": [
+            {
+              "id": "baseline",
+              "type": "cut_length",
+              "length_mm": 101
+            }
+          ],
+          "fit_seconds": 1.8876336670000455,
+          "target_changed_percent": 29.850260416666668,
+          "train": {
+            "mae_mm": 1.4072530962197993,
+            "p95_abs_mm": 8.055910396692193,
+            "overcut_gt_2mm_percent": 1.171875,
+            "within_2mm_percent": 77.60416666666666,
+            "changed_fraction": 0.3046875
+          },
+          "untouched": {
+            "mae_mm": 18.371063831311886,
+            "p95_abs_mm": 110.01966612303572,
+            "overcut_gt_2mm_percent": 0.0,
+            "within_2mm_percent": 71.15885416666666,
+            "changed_fraction": 0.0
+          },
+          "one_uniform": {
+            "mae_mm": 6.628937872220425,
+            "p95_abs_mm": 36.5863809887727,
+            "overcut_gt_2mm_percent": 4.39453125,
+            "within_2mm_percent": 72.16796875,
+            "changed_fraction": 0.21321614583333334
+          },
+          "planned": {
+            "mae_mm": 1.3390559237858286,
+            "p95_abs_mm": 8.167871952298551,
+            "overcut_gt_2mm_percent": 1.3997395833333335,
+            "within_2mm_percent": 80.40364583333334,
+            "changed_fraction": 0.2770182291666667
+          },
+          "execution_forward_max_diff_mm": 7.818121150471313e-09
+        }
+      ]
+    }
+  }
+}

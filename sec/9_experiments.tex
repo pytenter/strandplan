@@ -1,0 +1,13 @@
+\section{Experiments}
+\label{sec:experiments}
+We evaluate both transfer directions on the same pair of reconstructed wigs. We first measure how closely each edit matches its target, then vary styling, rod winding and trimming on the same source strands to determine which operations account for the match. Separate tests measure retained-length error on held-out roots and arc-length conservation under winding.
+
+\input{sec/new_transfer}
+\input{sec/new_operators}
+\input{sec/new_material}
+
+\paragraph{Sharing a trim guide within a section.}
+We fix the section cuts, omit rod winding and cap the final trim at 30\,mm. On a separate split of 3,072 test strands per direction, replacing per-strand trims with five fitted section guides changes W-to-C IoU from 0.778 to 0.775 when each segment follows the target flow. Under rigid root rotation, the same change moves IoU from 0.577 to 0.583. For this pair, the choice of styling rule has a larger effect on the silhouette than sharing trim guides. The supplement reports the fitting split and reverse-direction scores.
+
+\paragraph{Full-resolution case.}
+An archived W-to-C experiment transfers the wavy wig to a separately scanned head before editing. On 145,304 source strands, the uncapped planner reaches 0.846 IoU with eight section cuts and five rod zones. The highest recorded agent score on that task is 0.919, achieved with target-guided styling and an unrestricted per-strand trim alone. The case illustrates how a high overlap score can be attained without a section cut or perm. The supplement reports the archived protocol, trim budgets and scores for all agent conditions.

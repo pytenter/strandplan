@@ -1,0 +1,156 @@
+[
+  {
+    "cap_mm": 30,
+    "model": "haiku",
+    "tools": "rod",
+    "runs": 3,
+    "iou_mean": "0.702",
+    "iou_min": "0.685",
+    "iou_max": "0.714",
+    "iou_values": [
+      "0.708",
+      "0.714",
+      "0.685"
+    ],
+    "mean_hem_error_mm": "21.6",
+    "mean_width_error_mm": "8.3",
+    "reference_iou": "0.789",
+    "above_reference": 0
+  },
+  {
+    "cap_mm": 30,
+    "model": "haiku",
+    "tools": "view",
+    "runs": 3,
+    "iou_mean": "0.742",
+    "iou_min": "0.715",
+    "iou_max": "0.765",
+    "iou_values": [
+      "0.747",
+      "0.715",
+      "0.765"
+    ],
+    "mean_hem_error_mm": "19.2",
+    "mean_width_error_mm": "7.2",
+    "reference_iou": "0.789",
+    "above_reference": 0
+  },
+  {
+    "cap_mm": 30,
+    "model": "sonnet",
+    "tools": "rod",
+    "runs": 2,
+    "iou_mean": "0.751",
+    "iou_min": "0.75",
+    "iou_max": "0.751",
+    "iou_values": [
+      "0.751",
+      "0.75"
+    ],
+    "mean_hem_error_mm": "19.2",
+    "mean_width_error_mm": "8.7",
+    "reference_iou": "0.789",
+    "above_reference": 0
+  },
+  {
+    "cap_mm": 30,
+    "model": "sonnet",
+    "tools": "view",
+    "runs": 2,
+    "iou_mean": "0.750",
+    "iou_min": "0.75",
+    "iou_max": "0.75",
+    "iou_values": [
+      "0.75",
+      "0.75"
+    ],
+    "mean_hem_error_mm": "22.7",
+    "mean_width_error_mm": "8.6",
+    "reference_iou": "0.789",
+    "above_reference": 0
+  },
+  {
+    "cap_mm": 30,
+    "model": "opus",
+    "tools": "rod",
+    "runs": 2,
+    "iou_mean": "0.803",
+    "iou_min": "0.802",
+    "iou_max": "0.803",
+    "iou_values": [
+      "0.803",
+      "0.802"
+    ],
+    "mean_hem_error_mm": "15.8",
+    "mean_width_error_mm": "8.1",
+    "reference_iou": "0.789",
+    "above_reference": 2
+  },
+  {
+    "cap_mm": 30,
+    "model": "opus",
+    "tools": "view",
+    "runs": 2,
+    "iou_mean": "0.798",
+    "iou_min": "0.785",
+    "iou_max": "0.81",
+    "iou_values": [
+      "0.81",
+      "0.785"
+    ],
+    "mean_hem_error_mm": "15.3",
+    "mean_width_error_mm": "7.7",
+    "reference_iou": "0.789",
+    "above_reference": 1
+  },
+  {
+    "cap_mm": null,
+    "model": "haiku",
+    "tools": "rod",
+    "runs": 3,
+    "iou_mean": "0.860",
+    "iou_min": "0.849",
+    "iou_max": "0.867",
+    "iou_values": [
+      "0.867",
+      "0.864",
+      "0.849"
+    ],
+    "mean_hem_error_mm": "17.0",
+    "mean_width_error_mm": "10.1",
+    "reference_iou": "0.846",
+    "above_reference": 3
+  },
+  {
+    "cap_mm": null,
+    "model": "opus",
+    "tools": "rod",
+    "runs": 1,
+    "iou_mean": "0.869",
+    "iou_min": "0.869",
+    "iou_max": "0.869",
+    "iou_values": [
+      "0.869"
+    ],
+    "mean_hem_error_mm": "17.2",
+    "mean_width_error_mm": "10.0",
+    "reference_iou": "0.846",
+    "above_reference": 1
+  },
+  {
+    "cap_mm": null,
+    "model": "opus",
+    "tools": "view",
+    "runs": 1,
+    "iou_mean": "0.919",
+    "iou_min": "0.919",
+    "iou_max": "0.919",
+    "iou_values": [
+      "0.919"
+    ],
+    "mean_hem_error_mm": "16.2",
+    "mean_width_error_mm": "7.3",
+    "reference_iou": "0.846",
+    "above_reference": 1
+  }
+]

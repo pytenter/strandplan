@@ -1,0 +1,516 @@
+{
+  "source": "short_curly1",
+  "target": "big_wavy1",
+  "n_source_fit": 512,
+  "n_source_score": 4096,
+  "n_target_design": 4608,
+  "n_target_score": 4096,
+  "plan": {
+    "schema_version": "1.0",
+    "asset_id": "short_curly1",
+    "units": "mm",
+    "coordinate_system": "blender_z_up_centered_v1",
+    "operations": [
+      {
+        "id": "s01_lifted",
+        "type": "cut_lifted",
+        "elevation_deg": 19.498,
+        "overdirection_deg": -72.906,
+        "guide": {
+          "type": "plane",
+          "point_mm": [
+            -21.069,
+            12.568,
+            606.321
+          ],
+          "normal": [
+            -0.034721,
+            0.020711,
+            0.999182
+          ]
+        },
+        "min_keep_length_mm": 20.0
+      },
+      {
+        "id": "s02_lifted",
+        "type": "cut_lifted",
+        "elevation_deg": 61.538,
+        "overdirection_deg": 57.343,
+        "guide": {
+          "type": "plane",
+          "point_mm": [
+            -39.96,
+            219.364,
+            152.234
+          ],
+          "normal": [
+            -0.148006,
+            0.812502,
+            0.563857
+          ]
+        },
+        "min_keep_length_mm": 20.0
+      },
+      {
+        "id": "s03_lifted",
+        "type": "cut_lifted",
+        "elevation_deg": 58.207,
+        "overdirection_deg": 60.107,
+        "guide": {
+          "type": "plane",
+          "point_mm": [
+            -248.373,
+            134.931,
+            331.048
+          ],
+          "normal": [
+            -0.570577,
+            0.30997,
+            0.760501
+          ]
+        },
+        "min_keep_length_mm": 20.0,
+        "selection": {
+          "regions": [
+            "back",
+            "left",
+            "right"
+          ]
+        }
+      },
+      {
+        "id": "perm_fringe",
+        "type": "perm",
+        "selection": {
+          "azimuth_deg": [
+            220.0,
+            320.0
+          ],
+          "root_height_mm": [
+            544,
+            659
+          ]
+        },
+        "rod_diameter_mm": 12.0,
+        "wrap": "spiral",
+        "pitch_mm": 100.0,
+        "handedness": 1,
+        "direction": "inward",
+        "time_s": 1200.0,
+        "root_protect_mm": 18.0,
+        "transition_mm": 12.0,
+        "zone": {
+          "start_fraction": 0.0,
+          "end_fraction": 1.0
+        },
+        "base_placement": "on_base"
+      },
+      {
+        "id": "perm_top",
+        "type": "perm",
+        "selection": {
+          "root_height_mm": [
+            591,
+            659
+          ],
+          "azimuth_deg": [
+            320.0,
+            220.0
+          ]
+        },
+        "rod_diameter_mm": 14.0,
+        "wrap": "spiral",
+        "pitch_mm": 100.0,
+        "handedness": 1,
+        "direction": "inward",
+        "time_s": 1200.0,
+        "root_protect_mm": 18.0,
+        "transition_mm": 12.0,
+        "zone": {
+          "start_fraction": 0.0,
+          "end_fraction": 1.0
+        },
+        "base_placement": "half_off_base"
+      },
+      {
+        "id": "perm_left",
+        "type": "perm",
+        "selection": {
+          "regions": [
+            "left"
+          ],
+          "root_height_mm": [
+            -200,
+            591
+          ],
+          "azimuth_deg": [
+            320.0,
+            220.0
+          ]
+        },
+        "rod_diameter_mm": 14.0,
+        "wrap": "spiral",
+        "pitch_mm": 100.0,
+        "handedness": -1,
+        "direction": "inward",
+        "time_s": 1200.0,
+        "root_protect_mm": 18.0,
+        "transition_mm": 12.0,
+        "zone": {
+          "start_fraction": 0.0,
+          "end_fraction": 1.0
+        },
+        "base_placement": "half_off_base"
+      },
+      {
+        "id": "perm_right",
+        "type": "perm",
+        "selection": {
+          "regions": [
+            "right"
+          ],
+          "root_height_mm": [
+            -200,
+            591
+          ],
+          "azimuth_deg": [
+            320.0,
+            220.0
+          ]
+        },
+        "rod_diameter_mm": 10.0,
+        "wrap": "spiral",
+        "pitch_mm": 90.0,
+        "handedness": 1,
+        "direction": "inward",
+        "time_s": 1200.0,
+        "root_protect_mm": 18.0,
+        "transition_mm": 12.0,
+        "zone": {
+          "start_fraction": 0.0,
+          "end_fraction": 1.0
+        },
+        "base_placement": "on_base"
+      },
+      {
+        "id": "perm_back",
+        "type": "perm",
+        "selection": {
+          "regions": [
+            "back"
+          ],
+          "root_height_mm": [
+            -200,
+            591
+          ],
+          "azimuth_deg": [
+            320.0,
+            220.0
+          ]
+        },
+        "rod_diameter_mm": 10.0,
+        "wrap": "spiral",
+        "pitch_mm": 90.0,
+        "handedness": 1,
+        "direction": "inward",
+        "time_s": 1200.0,
+        "root_protect_mm": 18.0,
+        "transition_mm": 12.0,
+        "zone": {
+          "start_fraction": 0.0,
+          "end_fraction": 1.0
+        },
+        "base_placement": "half_off_base"
+      },
+      {
+        "id": "dry_trim",
+        "type": "cut_length",
+        "length_map": "length_goal.npz",
+        "min_keep_length_mm": 1.0
+      }
+    ]
+  },
+  "registration": {
+    "scale": 1.1562807687193069,
+    "rotation_deg": 18.37231618247199,
+    "translation_m": [
+      -0.059764696164579446,
+      -0.3405200559875936,
+      0.6333319506390073
+    ],
+    "icp_rmse_m": 9.539924507204555e-09
+  },
+  "target_to_source": [
+    [
+      1.1546514473940304,
+      0.041164824075539425,
+      -0.04550503708176282,
+      -0.059764696164579446
+    ],
+    [
+      -0.024970068155618155,
+      1.098487426714514,
+      0.3601209312946698,
+      -0.3405200559875936
+    ],
+    [
+      0.05605128756136211,
+      -0.3586307944377704,
+      1.0978285032525605,
+      0.6333319506390073
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "remaining_trim": {
+    "mean_mm": 4.363196552552228,
+    "fraction_above_30mm": 0.044189453125
+  },
+  "limits": {
+    "max_cuts": 4,
+    "fitted_cuts": 3,
+    "perm_zones": 5
+  },
+  "source_id_sha256": "071bc62aeaab84b8b9301f805bf9f9ce2e789e3d7771942ec6c243d18aa19ae8",
+  "metrics": {
+    "source": {
+      "standard": {
+        "mean": 0.4515228822245308,
+        "front": 0.34769057529508757,
+        "side": 0.33907226921662376,
+        "top": 0.667805802161881
+      },
+      "thin": {
+        "mean": 0.45693046104464236,
+        "front": 0.3564255319148936,
+        "side": 0.3420160483890637,
+        "top": 0.6723498028299698
+      },
+      "fine": {
+        "mean": 0.4508916640355734,
+        "front": 0.34835740439381613,
+        "side": 0.33812262210647137,
+        "top": 0.6661949656064327
+      },
+      "hem_mm": 125.34962770585963,
+      "width_mm": 22.946912977791428,
+      "curvature_p50_inv_m": 25.134533153471494,
+      "curvature_n": 2684
+    },
+    "regular_cut": {
+      "standard": {
+        "mean": 0.445998985815973,
+        "front": 0.3421407170577708,
+        "side": 0.32930110617942643,
+        "top": 0.666555134210722
+      },
+      "thin": {
+        "mean": 0.4511655197038788,
+        "front": 0.35038297872340424,
+        "side": 0.3319411879640485,
+        "top": 0.6711723924241837
+      },
+      "fine": {
+        "mean": 0.4454019944813403,
+        "front": 0.34270748576078114,
+        "side": 0.3284211139934128,
+        "top": 0.665077383689827
+      },
+      "hem_mm": 126.46521450343859,
+      "width_mm": 22.938954280185154,
+      "curvature_p50_inv_m": 25.205409357736908,
+      "curvature_n": 2679
+    },
+    "cut_trim": {
+      "standard": {
+        "mean": 0.437761959273866,
+        "front": 0.3265766219126794,
+        "side": 0.3196942135439453,
+        "top": 0.6670150423649733
+      },
+      "thin": {
+        "mean": 0.4429087675834891,
+        "front": 0.3338232474918525,
+        "side": 0.32257985438678205,
+        "top": 0.6723232008718328
+      },
+      "fine": {
+        "mean": 0.4369627534101785,
+        "front": 0.3267875689876382,
+        "side": 0.3188442181716274,
+        "top": 0.6652564730712698
+      },
+      "hem_mm": 129.06730949306336,
+      "width_mm": 22.360354901418127,
+      "curvature_p50_inv_m": 24.7395378693395,
+      "curvature_n": 2659
+    },
+    "cut_perm_trim": {
+      "standard": {
+        "mean": 0.4437112912990373,
+        "front": 0.3250493485984998,
+        "side": 0.30267235571524814,
+        "top": 0.7034121695833638
+      },
+      "thin": {
+        "mean": 0.4448181264469831,
+        "front": 0.32574397929796733,
+        "side": 0.30154755943438966,
+        "top": 0.7071628406085924
+      },
+      "fine": {
+        "mean": 0.4428656308043489,
+        "front": 0.32393107785686476,
+        "side": 0.30190407903123007,
+        "top": 0.7027617355249519
+      },
+      "hem_mm": 134.67108140201333,
+      "width_mm": 23.035947923997934,
+      "curvature_p50_inv_m": 27.482473228811834,
+      "curvature_n": 2662
+    },
+    "style_trim": {
+      "standard": {
+        "mean": 0.4897410055993892,
+        "front": 0.3822028317418505,
+        "side": 0.41964372864812105,
+        "top": 0.6673764564081961
+      },
+      "thin": {
+        "mean": 0.48097868219396567,
+        "front": 0.375345928395546,
+        "side": 0.407436156174804,
+        "top": 0.6601539620115472
+      },
+      "fine": {
+        "mean": 0.48569577968194516,
+        "front": 0.37773810948794945,
+        "side": 0.4145150121185141,
+        "top": 0.664834217439372
+      },
+      "hem_mm": 118.18268221152745,
+      "width_mm": 22.578180771776225,
+      "curvature_p50_inv_m": 13.061200885219037,
+      "curvature_n": 2664
+    },
+    "no_trim": {
+      "standard": {
+        "mean": 0.48921515383545805,
+        "front": 0.3883652579304753,
+        "side": 0.409115048520253,
+        "top": 0.6701651550556458
+      },
+      "thin": {
+        "mean": 0.4818419971507432,
+        "front": 0.3817971213453742,
+        "side": 0.39803911529797253,
+        "top": 0.665689754808883
+      },
+      "fine": {
+        "mean": 0.48573039847679306,
+        "front": 0.384313765690591,
+        "side": 0.40574372277421566,
+        "top": 0.6671337069655725
+      },
+      "hem_mm": 117.24739039429774,
+      "width_mm": 19.189434893301065,
+      "curvature_p50_inv_m": 23.2327159552729,
+      "curvature_n": 2683
+    },
+    "capped": {
+      "standard": {
+        "mean": 0.4803642488229465,
+        "front": 0.37822878228782286,
+        "side": 0.39731332445842915,
+        "top": 0.6655506397225875
+      },
+      "thin": {
+        "mean": 0.4749290430675146,
+        "front": 0.3730555495955543,
+        "side": 0.38889744379427166,
+        "top": 0.6628341358127179
+      },
+      "fine": {
+        "mean": 0.47724905090101233,
+        "front": 0.37451296038060866,
+        "side": 0.39397638399018553,
+        "top": 0.6632578083322429
+      },
+      "hem_mm": 118.04160757195326,
+      "width_mm": 19.844688260136078,
+      "curvature_p50_inv_m": 23.250713672988212,
+      "curvature_n": 2679
+    },
+    "full": {
+      "standard": {
+        "mean": 0.4742899970633861,
+        "front": 0.37235987002437043,
+        "side": 0.39092034066920633,
+        "top": 0.6595897804965815
+      },
+      "thin": {
+        "mean": 0.46900771421852533,
+        "front": 0.3684844055628399,
+        "side": 0.38151359975296567,
+        "top": 0.6570251373397703
+      },
+      "fine": {
+        "mean": 0.470910655468908,
+        "front": 0.3684786237000899,
+        "side": 0.38727747886241354,
+        "top": 0.6569758638442204
+      },
+      "hem_mm": 120.32550770011929,
+      "width_mm": 20.751866250610963,
+      "curvature_p50_inv_m": 23.351521459788312,
+      "curvature_n": 2664
+    }
+  },
+  "target_metrics": {
+    "standard": {
+      "mean": 1.0,
+      "front": 1.0,
+      "side": 1.0,
+      "top": 1.0
+    },
+    "thin": {
+      "mean": 1.0,
+      "front": 1.0,
+      "side": 1.0,
+      "top": 1.0
+    },
+    "fine": {
+      "mean": 1.0,
+      "front": 1.0,
+      "side": 1.0,
+      "top": 1.0
+    },
+    "hem_mm": 0.0,
+    "width_mm": 0.0,
+    "curvature_p50_inv_m": 16.913015267294334,
+    "curvature_n": 3131
+  },
+  "planning_lengths": {
+    "exit_mm": {
+      "p10": 3.1157333952959507,
+      "p50": 41.275069988964994,
+      "p90": 131.06047531790296
+    },
+    "wanted_mm": {
+      "p10": 3.1157333952959507,
+      "p50": 41.389501313067846,
+      "p90": 133.0879557154185
+    },
+    "too_short_fraction": 0.9270833333333334,
+    "rule": "cut where the styled path leaves the target's hair volume, plus the length the curl takes up"
+  },
+  "runtime": {
+    "python": "3.12.15",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1"
+  }
+}

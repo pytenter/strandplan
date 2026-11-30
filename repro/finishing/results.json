@@ -1,0 +1,160 @@
+{
+  "big_wavy1_to_short_curly1": {
+    "fit": 1024,
+    "evaluation": 3072,
+    "guide_lengths_mm": {
+      "0": 160.0,
+      "1": 86.0,
+      "2": 104.0,
+      "3": 114.0,
+      "4": 96.0
+    },
+    "target": {
+      "iou": 1.0,
+      "views": {
+        "front": 1.0,
+        "side": 1.0,
+        "top": 1.0
+      },
+      "curvature_inv_m": 28.401508777369422,
+      "eligible_curves": 1892
+    },
+    "rows": [
+      {
+        "styling": "rigid",
+        "trim": "individual",
+        "iou": 0.5772883311661091,
+        "views": {
+          "front": 0.5871431237171114,
+          "side": 0.5945278358350751,
+          "top": 0.5501940339461409
+        },
+        "curvature_inv_m": 16.539467929577263,
+        "eligible_curves": 2294,
+        "mean_trim_mm": 10.832645991706844,
+        "mean_abs_error_to_individual_mm": 0.0
+      },
+      {
+        "styling": "rigid",
+        "trim": "section",
+        "iou": 0.5833965751454802,
+        "views": {
+          "front": 0.574185428611383,
+          "side": 0.6154563297350344,
+          "top": 0.5605479670900232
+        },
+        "curvature_inv_m": 16.46399191692359,
+        "eligible_curves": 2298,
+        "mean_trim_mm": 11.61957925784228,
+        "mean_abs_error_to_individual_mm": 3.0990080158842663
+      },
+      {
+        "styling": "flow",
+        "trim": "individual",
+        "iou": 0.7777142560805711,
+        "views": {
+          "front": 0.7508574992204553,
+          "side": 0.7219354472743774,
+          "top": 0.8603498217468806
+        },
+        "curvature_inv_m": 26.952750755887003,
+        "eligible_curves": 2294,
+        "mean_trim_mm": 10.832645991706844,
+        "mean_abs_error_to_individual_mm": 0.0
+      },
+      {
+        "styling": "flow",
+        "trim": "section",
+        "iou": 0.7754473603683762,
+        "views": {
+          "front": 0.7475764354958986,
+          "side": 0.7177875905797102,
+          "top": 0.8609780550295199
+        },
+        "curvature_inv_m": 27.087368215973328,
+        "eligible_curves": 2298,
+        "mean_trim_mm": 11.61957925784228,
+        "mean_abs_error_to_individual_mm": 3.0990080158842663
+      }
+    ]
+  },
+  "short_curly1_to_big_wavy1": {
+    "fit": 1024,
+    "evaluation": 3072,
+    "guide_lengths_mm": {
+      "0": 318.0,
+      "1": 170.0,
+      "2": 182.0,
+      "3": 208.0,
+      "4": 178.0
+    },
+    "target": {
+      "iou": 1.0,
+      "views": {
+        "front": 1.0,
+        "side": 1.0,
+        "top": 1.0
+      },
+      "curvature_inv_m": 16.72814282567564,
+      "eligible_curves": 2341
+    },
+    "rows": [
+      {
+        "styling": "rigid",
+        "trim": "individual",
+        "iou": 0.4281279356493095,
+        "views": {
+          "front": 0.32878409508875855,
+          "side": 0.32768596954126744,
+          "top": 0.6279137423179024
+        },
+        "curvature_inv_m": 24.951894013872945,
+        "eligible_curves": 1994,
+        "mean_trim_mm": 1.656561640220043,
+        "mean_abs_error_to_individual_mm": 0.0
+      },
+      {
+        "styling": "rigid",
+        "trim": "section",
+        "iou": 0.4292071087188227,
+        "views": {
+          "front": 0.32877560098245884,
+          "side": 0.3313605363541787,
+          "top": 0.6274851888198306
+        },
+        "curvature_inv_m": 25.135726540565177,
+        "eligible_curves": 2000,
+        "mean_trim_mm": 0.7354543470103219,
+        "mean_abs_error_to_individual_mm": 1.4405569218681684
+      },
+      {
+        "styling": "flow",
+        "trim": "individual",
+        "iou": 0.4938183671690475,
+        "views": {
+          "front": 0.3965611468449153,
+          "side": 0.4235468624296058,
+          "top": 0.6613470922326213
+        },
+        "curvature_inv_m": 12.976191884737318,
+        "eligible_curves": 1994,
+        "mean_trim_mm": 1.656561640220043,
+        "mean_abs_error_to_individual_mm": 0.0
+      },
+      {
+        "styling": "flow",
+        "trim": "section",
+        "iou": 0.49301752311032715,
+        "views": {
+          "front": 0.3968137203388049,
+          "side": 0.4180874536154849,
+          "top": 0.6641513953766918
+        },
+        "curvature_inv_m": 12.90132048014859,
+        "eligible_curves": 2000,
+        "mean_trim_mm": 0.7354543470103219,
+        "mean_abs_error_to_individual_mm": 1.4405569218681684
+      }
+    ]
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "planner_commit": "f176ccbb435a6845f9b78901d035aa7b8a0d278d",
+  "mesh_sha256": "b0ba110df14ee2909134396d14f881f065a4b4fe38eb9e9d3e3a18f18e72f1b4",
+  "vertices": 17908,
+  "faces": 35291,
+  "evaluation_vertices": 5219,
+  "scale": 1.07,
+  "translation_mm": [
+    12.0,
+    -8.0,
+    20.0
+  ],
+  "seed": 2026,
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "trials": [
+    {
+      "yaw_deg": -25,
+      "per_axis_noise_mm": 0.0,
+      "before_rms_mm": 44.38875392487317,
+      "transform_rms_mm": 3.541257383757391e-12,
+      "transform_p95_mm": 4.778899533715119e-12,
+      "trimmed_surface_residual_mm": 3.3761357865650494e-12
+    },
+    {
+      "yaw_deg": -25,
+      "per_axis_noise_mm": 1.0,
+      "before_rms_mm": 44.38875392487317,
+      "transform_rms_mm": 0.2164024478112353,
+      "transform_p95_mm": 0.28110997576975394,
+      "trimmed_surface_residual_mm": 1.4972597833715386
+    },
+    {
+      "yaw_deg": 0,
+      "per_axis_noise_mm": 0.0,
+      "before_rms_mm": 25.545124444265,
+      "transform_rms_mm": 2.0509328199816955e-13,
+      "transform_p95_mm": 2.9440102338409947e-13,
+      "trimmed_surface_residual_mm": 1.9114967517923658e-13
+    },
+    {
+      "yaw_deg": 0,
+      "per_axis_noise_mm": 1.0,
+      "before_rms_mm": 25.545124444265,
+      "transform_rms_mm": 0.15088431540785074,
+      "transform_p95_mm": 0.19868787960178172,
+      "trimmed_surface_residual_mm": 1.4924960722293894
+    },
+    {
+      "yaw_deg": 25,
+      "per_axis_noise_mm": 0.0,
+      "before_rms_mm": 44.388753924873164,
+      "transform_rms_mm": 4.359278349863888e-12,
+      "transform_p95_mm": 6.033722459634783e-12,
+      "trimmed_surface_residual_mm": 4.11968358404897e-12
+    },
+    {
+      "yaw_deg": 25,
+      "per_axis_noise_mm": 1.0,
+      "before_rms_mm": 44.388753924873164,
+      "transform_rms_mm": 0.07411690973323509,
+      "transform_p95_mm": 0.09666191013840333,
+      "trimmed_surface_residual_mm": 1.488903350615299
+    },
+    {
+      "yaw_deg": 45,
+      "per_axis_noise_mm": 0.0,
+      "before_rms_mm": 69.08097622276732,
+      "transform_rms_mm": 1.3331421476136366e-13,
+      "transform_p95_mm": 2.2570079093579266e-13,
+      "trimmed_surface_residual_mm": 1.1723387563398942e-13
+    },
+    {
+      "yaw_deg": 45,
+      "per_axis_noise_mm": 1.0,
+      "before_rms_mm": 69.08097622276732,
+      "transform_rms_mm": 0.062265984473317444,
+      "transform_p95_mm": 0.08215881448960625,
+      "trimmed_surface_residual_mm": 1.4876041354827227
+    }
+  ]
+}

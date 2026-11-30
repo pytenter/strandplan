@@ -1,0 +1,13 @@
+\section{Motivation}
+\label{sec:motivation}
+
+\input{fig/overview}
+
+\paragraph{Endpoint position underdetermines cut length.}
+A hemline constrains where the strand tips should lie. A cut specifies how much arc length to retain. Three 100\,mm segments from the short curly wig illustrate the difference. Measured along the straight line from root to tip, they span 70, 81 and 93\,mm (\cref{fig:motivation}a). A planner therefore needs an estimate of the path to the desired tip and of the material that winding consumes along it.
+
+\paragraph{Source length bounds which tips are reachable.}
+A strand of length $L_i$ rooted at $r_i$ can reach a target tip $t$ only if $\lVert t-r_i\rVert\leq L_i$. In the short-to-long transfer, 314 of 4,096 target tips fall outside the reach of every sampled source root, even allowing arbitrary bending and ignoring collisions (\cref{fig:motivation}b). Every sampled target tip in the reverse transfer passes this test. Passing establishes only a necessary condition, since several tips may depend on the same root. We enforce the available length separately at each source root.
+
+\paragraph{An unrestricted final trim can mask section-cut error.}
+After fitting the section cuts, we measure how much excess material each strand still carries relative to its requested length. Trimming more than 30\,mm would be necessary for 31.2\% of the long-to-short strands and 4.4\% in the reverse direction (\cref{fig:motivation}c). A per-strand trim can remove even a large excess in one step, whereas an overcut is irreversible. We therefore penalize overcutting during fitting and compare the same section cuts under capped and uncapped final trims.

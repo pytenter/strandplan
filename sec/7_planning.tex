@@ -1,0 +1,64 @@
+\section{Method}
+\label{sec:planning}
+
+\input{fig/method}
+
+\paragraph{Problem and overview.}
+\methodname{} takes a source and a target hairstyle, each represented by root-to-tip polylines, a scalp surface and a bust mesh in metres. The planner fixes each source root $r_i$ and caps the requested length at the original arc length $L_i$. As shown in \cref{fig:overview}, we trace a styling path from each source root and estimate the material length $g_i$ it would require after winding. We fit shared section cuts to these requests. The forward preview replays the cuts, winds strands around the styling paths and trims the tips (\cref{fig:method}). This step requires both the shared tool settings and the per-strand paths and trim lengths.
+
+\subsection{Inferring material length from target geometry}
+\label{sec:method-target}
+We register the target bust to the source by a similarity transform and project target roots onto the source scalp (supplementary material). At each source root, the 32 nearest projected roots supply median estimates of curvature and absolute torsion. For the length-transfer baseline we take the 95th percentile of lengths among the 384 nearest roots. We smooth all three quantities over the scalp ($\sigma=12$\mm).
+
+\paragraph{Tracing a styling path.}
+We sample target strands every 2\mm and smooth them along arc length ($\sigma=10$\mm) to estimate local direction, averaging up to 12 nearby unit tangents with Gaussian weights ($\sigma=6$\mm). From each source root, the trace advances in 2\mm steps along a normalized blend of the previous heading (0.35) and the local flow direction (0.65). Where tangent support is weak, the trace gradually turns downward. Near the head, we project samples outward toward a 2\mm clearance. Following this path can introduce or remove bends even before winding.
+
+\paragraph{Inferring rod diameter and pitch.}
+We model the settled curl as a helix. At exposure time $t$, its curvature and torsion equal those of the rod helix multiplied by a setting fraction
+\begin{equation}
+ a=0.85(1-e^{-t/(600\,\mathrm{s})}).
+ \label{eq:setting}
+\end{equation}
+We use illustrative constants and fix $t=1200$\,s for both transfers. For rod radius $r=d/2$, pitch $p$ and reduced pitch $b=p/(2\pi)$, the settled radius and pitch are $r'=r/a$ and $p'=p/a$ for $a>0$. The axial distance per unit of fully wound material is
+\begin{equation}
+ \eta=\frac{p'}{\sqrt{(2\pi r')^2+p'^2}}
+     =\frac{b}{\sqrt{r^2+b^2}}.
+ \label{eq:curl}
+\end{equation}
+For the long-to-short fringe (12\,mm rod, 65\,mm pitch), 100\,mm of wound hair spans about 87\,mm along the axis. The common scale factor cancels, so this ratio is independent of exposure.
+
+We invert this geometry in five scalp zones. We clip the zone's median target curvature $\kappa$ to 0.7--1.4 times the head-wide median and estimate its absolute torsion $q$ by multiplying $\kappa$ by the head-wide median torsion-to-curvature ratio. The settled radius and pitch are $r'=\kappa/(\kappa^2+q^2)$ and $p'=2\pi q/(\kappa^2+q^2)$. We round the inferred rod diameter $2ar'$ to the nearest stock size (8--32\mm). We rescale the required pitch $ap'$ in proportion to the selected diameter, round to 5\mm increments and clip to 10--100\mm.
+
+\paragraph{From path to material length.}
+We voxelize the target at 3\mm, dilate by two voxels, apply morphological closing and fill holes. For root $i$, the trace has budget $R_i=\min(L_i,360\mm)$. After the first 15\mm, two consecutive samples outside the target volume mark an exit. We take the trace distance $s_i$ immediately before that pair, or $R_i$ if no exit is detected. To convert this distance to material length, we leave the first $s_0=18\mm$ unwound and use the selected rod's ratio $\eta_i$ thereafter ($\eta_i=1$ without a rod). The requested material length is
+\begin{align}
+ u_i &= \min(s_i,s_0)+\max(0,s_i-s_0)/\eta_i, \nonumber\\
+ g_i &= \min\{L_i,\max(2\mm,\min(u_i,R_i))\}.
+ \label{eq:reference}
+\end{align}
+Here $u_i$ is the estimated material requirement before applying the tracing and source-length limits.
+
+\subsection{Fitting section cuts to the length requests}
+\label{sec:method-cuts}
+A section cut selects roots by scalp region, azimuth and height, then assigns each selected strand a retained length $c_{ki}$ for cut $k$. A uniform cut sets that length directly. A hanging cut follows the strand to its first crossing of a guide plane from the positive side. A lifted cut intersects the plane with a ray from the root, oriented by elevation and overdirection relative to the scalp normal. A stationary guide sets the length to the Euclidean distance between the root and a shared guide point.
+
+We set $c_{ki}=+\infty$ for unselected strands, unreachable guides and cuts below the protected length (default 20\mm). Each cut can only shorten the surviving prefix. For $K$ cuts in a fixed pose, the retained material length is therefore
+\begin{equation}
+ \ell_i=\min\{L_i,c_{1i},\ldots,c_{Ki}\}.
+ \label{eq:cut}
+\end{equation}
+This order independence assumes absolute cut lengths and a fixed pose across cuts. Proportional thinning depends on the length left by previous cuts.
+
+\paragraph{Loss and search.}
+We reserve 30\,mm for the final trim and fit section cuts to $h_i=\min(L_i,g_i+30\,\mathrm{mm})$. Let $e_i=\ell_i-h_i$ be the signed length error. Since a later trim can remove only excess length, we penalize an overcut 25 times as heavily as an equal excess in the loss
+\begin{equation}
+ E=\sum_i \left[\max(e_i,0)^2+25\min(e_i,0)^2\right].
+ \label{eq:loss}
+\end{equation}
+The solver proposes uniform, level-plane, oblique-plane, lifted-plane and stationary-guide cuts from small samples of strands. It refines promising guides using Nelder--Mead~\cite{nelder1965simplex}, adjusts section boundaries and prunes cuts with little effect on the loss. We fit at most four cuts on 512 source strands per transfer. The supplement gives a fitted program.
+
+\subsection{Replaying the editing program}
+\label{sec:method-preview}
+After the section cuts, target-guided styling sets the axis of each surviving strand. For strands assigned a rod with more than 33\,mm remaining, winding adds a helix about that axis, starting 18\mm from the root and reaching full amplitude over the next 12\mm. We group nearby roots around seeds spaced approximately 9\mm apart. Without styling, we wind around the smoothed source path and apply $36^\circ$, $18^\circ$ or $0^\circ$ of root lift for on-base, half-off-base or off-base placement, respectively. Styled paths set their own departure direction and receive no additional lift. Before trimming, we project samples near the head outward.
+
+The uncapped trim retains $\min(\ell_i,g_i)$ in the strand's material coordinate. With a 30\,mm cap, it retains at least $\ell_i-30\,\mathrm{mm}$. Winding, projection and resampling can change the arc length of the displayed polyline, so we measure this length separately. We compare the preview with a rest-shape editor that integrates local frame rotations at fixed edge lengths in \cref{sec:exp-operators}.

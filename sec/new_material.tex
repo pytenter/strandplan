@@ -1,0 +1,11 @@
+\paragraph{Arc length and silhouette under two curl models.}
+We compare the centered helix with a length-preserving rest-curve integrator on the same 4,096 evaluated source roots in each direction (\cref{fig:length-control}). We construct a common axis from the directions of 63 sampled path segments, assigning each edge length $\ell_i/63$ for post-cut length $\ell_i$. Both models receive the same rod, handedness and 1,200\,s exposure. We disable clump displacement and radius variation, then apply the same head projection and 30\,mm trim cap. The centered helix follows the styled axis. The integrator blends local changes in frame orientation toward the rod's curvature and torsion, so its output can turn away from the axis.
+
+Before projection and trimming, the integrator preserves every strand's length to numerical precision. At zero exposure it reproduces the styled axis. At 1\,s, treated tips move a median of 0.29\,mm in W-to-C and 0.03\,mm in C-to-W. After projection and trimming at 1,200\,s, switching from the centered helix to the integrator reduces mean absolute error in requested final length from 5.24 to 0.30\,mm in W-to-C and from 2.25 to 0.35\,mm in C-to-W. Mean silhouette IoU falls from 0.776 to 0.472 and from 0.493 to 0.404, respectively. On these transfers, conserving length alone does not keep the curls aligned with the target hairstyle.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.96\linewidth]{repro/material/material.pdf}
+\caption{\textbf{Arc-length error versus silhouette overlap.} Each line connects the centered helix (filled) and local frame integration (open) on one transfer. The path directions, rods and capped trim requests are shared within each pair.}
+\label{fig:length-control}
+\end{figure}

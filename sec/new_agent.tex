@@ -1,0 +1,19 @@
+\subsection{Agent choices under a trim budget}
+\label{sec:exp-agent}
+We analyzed 19 recorded final scores for the same W-to-C transfer on the scanned head. Sixteen come from finalized session summaries and three from early uncapped Haiku runs transcribed in the project log. The records identify model aliases but omit immutable model versions and counts of unsuccessful sessions. Under the 30\,mm cap, three of 14 runs exceeded the deterministic planner's IoU of 0.789 (\cref{tab:agents}). All three were Opus runs. Its four capped scores were 0.803, 0.802, 0.810 and 0.785. The tool comparison changes both rod suggestions and access to rendered views, precluding a separate estimate for either change.
+
+\input{repro/agent/table_rows}
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Model & Tools & $n$ & IoU & Hem & Width \\
+\midrule
+\archivedagentrows
+\bottomrule
+\end{tabular}
+\caption{Mean final scores of $n$ archived sessions on one W-to-C transfer. Hem and width are mean absolute sector errors in mm. The tool condition provides either per-zone rod suggestions (\emph{rod}) or four-view rendering (\emph{view}). Model names are the archived aliases.}
+\label{tab:agents}
+\end{table}
+
+The highest-scoring run reached 0.919 IoU with a single uncapped trim and no section cut or perm. It trimmed 35\% of the strands, removing about 168\,mm on average from those it trimmed. Target-guided styling could replace the source wave with the target flow, and the final trim could set each strand's length independently. A single recorded operation could thus encode many distinct length decisions. With only one transfer and one to three recorded runs per condition, the scores show how an agent can improve silhouette overlap under this objective. They cannot establish a model ranking across hairstyles.

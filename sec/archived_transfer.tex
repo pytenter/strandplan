@@ -1,0 +1,25 @@
+\section{Full-resolution restyling on the scanned head}
+\label{sec:exp-plan}
+In the archived W-to-C experiment, the planner operated on all 145{,}304 source strands retained after attachment. It selected eight section cuts and rods with diameters of 12--20\,mm across five zones, then previewed target-guided styling and a final per-strand trim. The front, side and top masks used 2\,mm pixels, two dilation steps and three closing iterations. In each of eight azimuth sectors, the hem and width metrics compared the 10th percentile of height and the 97th percentile of radial distance, respectively. Each reported error is the mean absolute difference across sectors.
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Geometry & IoU & Hem (mm) & Width (mm)\\
+\midrule
+Source & .452 & 74.1 & 29.3\\
+Final lengths & .588 & 30.7 & 19.8\\
+Final lengths + perm & .632 & 20.0 & 28.6\\
+\methodlabel & .846 & 16.0 & 8.4\\
+\midrule
+Refitted without styling & .758 & 9.4 & 18.7\\
+Target-strand transfer & .943 & 15.8 & 3.5\\
+\bottomrule
+\end{tabular}
+\caption{Archived W-to-C transfer on the scanned head. The two rows above \methodname{} reuse its final retained lengths. Below it, one comparison refits the program without styling and the other copies target strands.}
+\label{tab:archive}
+\end{table}
+
+The full program reduced width error from 29.3 to 8.4\,mm (\cref{tab:archive}). The refit without styling yielded a smaller hem error (9.4 versus 16.0\,mm). Even at a mean silhouette IoU of 0.846, the full program produced tighter bends than the target, with median curvatures of approximately 45 and 29\,m$^{-1}$, respectively. The 0.943 IoU reference copies nearby target strands and therefore has access to their geometry.
+

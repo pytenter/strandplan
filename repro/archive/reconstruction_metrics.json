@@ -1,0 +1,81 @@
+{
+  "big_wavy1_baseline_authors_full_vs_full1": {
+    "ours": {
+      "strands": 173205,
+      "points": 14366757
+    },
+    "authors_full": {
+      "strands": 172801,
+      "points": 13950870
+    },
+    "authors_full1": {
+      "strands": 203279,
+      "points": 18183168
+    },
+    "authors_full1_vs_authors_full": {
+      "chamfer_mm": 2.3953121265911816,
+      "ours_to_ref_mm": 2.8157824442424024,
+      "ref_to_ours_mm": 1.9748418089399609,
+      "ours_within_5mm": 0.8918833333333334,
+      "ref_within_5mm": 0.9739133333333333,
+      "orientation_abs_cos_mean": 0.8822074640004669,
+      "orientation_within_15deg": 0.44017666666666666
+    },
+    "ours_vs_authors_full": {
+      "chamfer_mm": 1.821372158588548,
+      "ours_to_ref_mm": 1.8362678095519007,
+      "ref_to_ours_mm": 1.8064765076251956,
+      "ours_within_5mm": 0.9754166666666667,
+      "ref_within_5mm": 0.97916,
+      "orientation_abs_cos_mean": 0.9337036456699177,
+      "orientation_within_15deg": 0.6070866666666667
+    },
+    "ours_vs_authors_full1": {
+      "chamfer_mm": 2.3884155135243925,
+      "ours_to_ref_mm": 2.0014089445774927,
+      "ref_to_ours_mm": 2.775422082471292,
+      "ours_within_5mm": 0.97171,
+      "ref_within_5mm": 0.8933,
+      "orientation_abs_cos_mean": 0.9114334057086644,
+      "orientation_within_15deg": 0.4824733333333333
+    }
+  },
+  "big_wavy1_compare_with_authors": {
+    "ours": {
+      "strands": 173205,
+      "points": 14366757
+    },
+    "authors": {
+      "strands": 172801,
+      "points": 13950870
+    },
+    "ours_vs_authors": {
+      "chamfer_mm": 1.821372158588548,
+      "ours_to_ref_mm": 1.8362678095519007,
+      "ref_to_ours_mm": 1.8064765076251956,
+      "ours_within_5mm": 0.9754166666666667,
+      "ref_within_5mm": 0.97916,
+      "orientation_abs_cos_mean": 0.9337036456699177,
+      "orientation_within_15deg": 0.6070866666666667
+    }
+  },
+  "short_curly1_compare_with_authors": {
+    "ours": {
+      "strands": 143516,
+      "points": 5452678
+    },
+    "authors": {
+      "strands": 145707,
+      "points": 5372256
+    },
+    "ours_vs_authors": {
+      "chamfer_mm": 1.624674520283501,
+      "ours_to_ref_mm": 1.6328526627466378,
+      "ref_to_ours_mm": 1.6164963778203643,
+      "ours_within_5mm": 0.9870366666666667,
+      "ref_within_5mm": 0.9900366666666667,
+      "orientation_abs_cos_mean": 0.8905167103884356,
+      "orientation_within_15deg": 0.57621
+    }
+  }
+}
