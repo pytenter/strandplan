@@ -518,9 +518,6 @@ The long wavy donor on the right contains 173,205 source curves.
 \end{strip}
 \section{Source hair geometry}
 \label{sec:hair}
-\Cref{sec:fitted-program,sec:transfer-controls} follow the two-wig experiment from a fitted cut to its scored silhouette.
-The scanned-head case begins in \cref{sec:head}. \Cref{sec:operator-protocols,sec:physical-validation} give the operator tests and proposed physical measurements.
-
 We take the source and target strands from reproductions of two public MonoHair examples, the long wavy wig \texttt{big\_wavy1} (W) and the short curly wig \texttt{short\_curly1} (C).
 \Cref{fig:recon-input} illustrates how the input curves are obtained.
 Each reproduction starts from the authors' calibrated views and coarse geometry.
@@ -532,10 +529,10 @@ This distinction matters for restyling because both the number and positions of 
 To compare our reconstructions with the authors' releases, the archived evaluation samples up to 300,000 points per reconstruction (\cref{tab:recon}).
 It first draws segments uniformly with replacement, then draws one point uniformly along each selected segment.
 For each direction, it computes the mean unsquared distance to the nearest sample in the other reconstruction and the fraction of samples within 5\,mm.
-The symmetric distance averages the two directional means. Two reconstructions of W released by the authors differ by 2.40\,mm under the same protocol.
-We also compare each reproduced segment's tangent with that of its nearest reference sample, treating both tangent signs as equivalent.
-Although more than 97\% of samples are within 5\,mm of the reference on each wig, only 60.7\% (W) and 57.6\% (C) agree in orientation within $15^\circ$.
-Local strand direction thus varies even where the two reconstructions occupy similar positions.
+The symmetric distance averages the two directional means.
+These comparisons assess geometric agreement between reconstructions.
+The position of each physical fiber remains unknown. \space
+For context, the same protocol gives a symmetric distance of 2.40\,mm between two reconstructions of W released by the MonoHair authors.
 
 % Table S1 | tab:recon
 \begin{table}[h]
@@ -577,7 +574,6 @@ At right, lifted rays meet one fitted guide plane, seen edge-on.}
 \label{fig:scored-design}
 \end{figure*}
 \section{A fitted cut-and-perm program}
-\label{sec:fitted-program}
 \Cref{fig:supp-views} shows both transfer directions.
 \Cref{fig:scored-design} traces the intermediate geometry in the long-to-short case.
 For W-to-C, the planner fits four section cuts.
@@ -593,11 +589,7 @@ Rod diameter and pitch are 12 and 65\,mm for the fringe and top, 14 and 75\,mm f
 All zones use on-base placement, with opposite winding handedness in the left zone.
 Target-guided styling supplies the paths, and the full program computes a final trim length for each strand without imposing a trim cap.
 The separate finishing control below imposes a 30\,mm cap on both per-strand and shared-guide trims.
-\paragraph{Replaying the fit.}
-The saved program specifies the shared cuts and rod settings in millimeters.
-Its companion length map stores each sampled strand's requested material length in meters, keyed by its index within the sampled asset.
-The evaluator traces a styling axis from each source root through the registered target flow, winds the cut strand along this axis, then trims it.
-The geometry cache stores the sampled axes, pre- and post-cut lengths, requested lengths and original source IDs. These IDs identify the same donor strand across replay variants.
+The source package includes the section cuts and input hashes.
 
 \subsection{Planner implementation details}
 % Figure S4 | fig:section-parameters
@@ -613,12 +605,10 @@ After a 30\,mm capped trim, the more conservative guide still leaves 10\,mm of e
 \label{fig:section-parameters}
 \end{figure*}
 \paragraph{Volume and rods.}
-We voxelize target hair at 3\,mm, apply two iterations each of dilation and closing, and fill enclosed holes.
-From each root we trace at 2\,mm intervals up to the available material length or 360\,mm, whichever comes first. Beyond 15\,mm, two consecutive exterior samples mark a volume exit at the preceding trace point. If the trace ends first, its limiting distance supplies the reach estimate.
+We voxelize target hair at 3\,mm, dilate by two voxels, close the volume and fill holes.
 Per zone we clip median target curvature $\kappa$ to 0.7--1.4 times the head-wide median.
 We estimate absolute torsion $q$ as $\kappa$ times the head-wide median torsion-to-curvature ratio.
-The corresponding settled radius and pitch are $r'=\kappa/(\kappa^2+q^2)$ and $p'=2\pi q/(\kappa^2+q^2)$.
-Both transfers use a nominal setting fraction $a=0.85(1-e^{-t/600})$ at $t=1{,}200$ seconds. We round $2ar'$ to the nearest stock diameter (8--32\,mm), rescale $ap'$ by the selected-to-inferred diameter ratio, round to 5\,mm increments and clip to 10--100\,mm.
+From the implied settled radius $r'$ and pitch $p'$, we round $2ar'$ to the nearest stock diameter (8--32\,mm), rescale $ap'$ by the selected-to-inferred diameter ratio, round to 5\,mm increments and clip to 10--100\,mm.
 
 \paragraph{Guide families and replay.}
 The search proposes uniform, level-plane, oblique-plane, lifted-plane and stationary-point guides.
@@ -640,32 +630,6 @@ Uncapped finishing removes 65.5\,mm, leaving the requested 98.9\,mm.
 With a 30\,mm cap, the same strand retains 134.4\,mm.
 The uncapped preview's 64-point displayed arc measures 102.8\,mm after winding, projection and resampling.
 
-\paragraph{Where does finishing run out of material?}
-Let $d_i=\ell_i-g_i$ in millimeters, where $\ell_i$ is the length left by the section cuts and $g_i$ is the rod-conditioned request, already clipped to available material and trace range.
-A negative $d_i$ means the section cuts have already taken too much. If $0\leq d_i\leq30$, a finishing pass can meet the request within budget. If $d_i>30$, a capped pass leaves excess material.
-The absolute length error after that pass is $\max(-d_i,0)+\max(d_i-30,0)$.
-
-% Table S2 | tab:trim-budget
-\begin{table}[tb]
-\centering\small
-\setlength{\tabcolsep}{3.1pt}
-\begin{tabular}{@{}lrrr@{\hspace{7pt}}rr@{}}
-\toprule
-& \multicolumn{3}{c}{Strands by $d_i$ (mm)} & \multicolumn{2}{c}{MAE (mm)}\\
-\cmidrule(lr){2-4}\cmidrule(l){5-6}
-Transfer & $<0$ & $0$--$30$ & $>30$ & Cap & Free\\
-\midrule
-W to C & 67 & 2,750 & 1,279 & 14.92 & 0.41\\
-C to W & 115 & 3,800 & 181 & 4.34 & 1.64\\
-\bottomrule
-\end{tabular}
-\caption{\textbf{Material left after section cutting.} Each row partitions all 4,096 held-out source strands. MAE compares the final retained length with the request under a 30\,mm trim cap (Cap) or unrestricted trimming (Free).}
-\label{tab:trim-budget}
-\end{table}
-
-In W-to-C, the cap binds on 1,279 strands, while only 67 have already fallen short of their requests (\cref{tab:trim-budget}).
-In C-to-W, 3,800 strands can meet their material requests within budget. A short source can still match its clipped request while falling well inside the longer target silhouette.
-
 Across zones, 100\,mm of fully wound hair spans 85.9--86.5\,mm along the rod axis in the long-to-short program and 91.5--94.4\,mm in the reverse program (\cref{fig:section-parameters}A).
 The separate numerical example in panel B shows how the finishing reserve changes the guide objective and how a trim cap limits the final correction.
 
@@ -674,29 +638,21 @@ The separate numerical example in panel B shows how the finishing reserve change
 \centering
 \includegraphics[width=.87\textwidth]{figures/view_masks.pdf}
 \caption{\textbf{Silhouette agreement by view.} Overlays compare 4,096 edited source strands with 4,096 separately sampled target strands in the registered source frame.
-Blue marks target-only pixels, pale gold prediction-only pixels and off-white their intersection.
+Teal denotes target-only pixels, amber prediction-only pixels and slate their intersection.
 We use the same orthographic projections and 2\,mm grid for scoring.
 Each row is scaled for display after scoring.}
 \label{fig:viewmasks}
 \end{figure*}
 
 \section{Additional transfer controls}
-\label{sec:transfer-controls}
-\paragraph{Which strands enter the score?}
-The 8\,mm root-distance and two-vertex filters retain 145,304 curves on the long wavy wig (W) and 124,227 on the short curly wig (C).
-For each wig we draw 8,704 IDs without replacement (NumPy seed 1359), assigning the first 4,608 to design and the remaining 4,096 to the reference pool before sorting each set.
-When the wig serves as a target, design strands supply the estimated fields and volume. Only the reference strands enter the score.
-When the wig serves as a source, 512 design strands fit the section cuts (seed 7). The remaining 4,096 supply the predictions for scoring.
-Rod assignment uses the entire source design set. Each scored root receives its own target-conditioned path and trim request.
-This split therefore measures how the shared cuts perform at other roots of the same wig pair.
-For visibility, \cref{fig:supp-views} displays 3,072 curves from each scored groom (seed 21).
-
-\paragraph{Direct-transfer baselines.}
-Both baselines use the planner's registered target design set, source IDs and reference IDs.
-The local-length baseline clips each strand to the smaller of its available length and the local 95th-percentile target length (384 neighboring roots, 12\,mm smoothing).
-The rotation baseline also averages departure directions from the 32 nearest target roots, using root-to-20\,mm chords on strands longer than 30\,mm and the same scalp smoothing.
-It rotates the clipped source about its root by up to $35^\circ$, using its first 10\,mm to define its initial direction, or its entire chord if shorter.
-Both baselines preserve the original root and omit post-edit head projection.
+Both direct baselines register the target bust to the source and project its roots onto the source scalp.
+At each source root, the local-length baseline takes the 95th percentile of strand lengths among the 384 nearest projected target roots, then smooths these estimates over the source scalp at a 12\,mm scale.
+It clips the source strand to this length or its original tip, whichever comes first.
+The second baseline also estimates a departure direction.
+Among the 32 nearest target roots, it averages unit vectors from the root to the 20\,mm arc-length point for strands longer than 30\,mm, then smooths the directions over the scalp.
+For each clipped strand with a valid target direction, it rotates the whole strand about its root by up to $35^\circ$, turning its root-to-10\,mm chord toward that direction.
+Shorter strands use their root-to-tip chord.
+Both baselines omit post-edit head projection.
 
 % Figure S6 | fig:scored-temple
 \begin{figure*}[t]
@@ -718,11 +674,10 @@ The \emph{flow} rule instead aligns each segment with its corresponding path dir
 The \emph{individual} trim sets a retained length for each strand.
 The \emph{section} trim fits one length per rod zone on a 2\,mm grid, minimizing mean absolute error to the individual requests.
 Both rules cap the amount removed at 30\,mm per strand.
-We permute the 4,096 held-out source roots (seed 113), fit the zone guides on the first 1,024 and score all four configurations on the other 3,072.
-We draw 3,072 reference strands without replacement from the 4,096 held-out target strands (seed 207).
-Ties on the fitting grid select the longer guide.
+We split the previously held-out source roots, using 1,024 to fit the shared guides and 3,072 to score all four configurations.
+The scoring target comprises 3,072 independently sampled strands.
 
-% Table S3 | tab:finishing
+% Table S2 | tab:finishing
 \begin{table}[t]
 \centering\small
 \begin{tabular}{@{}llrrrr@{}}
@@ -747,44 +702,15 @@ In the same direction, sharing trim lengths across a section changed IoU by $-0.
 Retained lengths under individual and shared trims differed by 3.10\,mm on average for W-to-C and 1.44\,mm for C-to-W.
 Within these controls, changing how strands bend had a larger effect on silhouette overlap than sharing trim lengths.
 
-\subsection{Where do silhouette errors occur?}
+\subsection{Silhouette error by view}
 \label{sec:viewmasks}
-The side view gives the lowest W-to-C overlap (0.786). Separate patches of missing and excess hair remain visible in \cref{fig:viewmasks}.
-For C-to-W, the short source cannot reproduce the target's lower profile. Top-view IoU reaches 0.660, compared with 0.372 frontally and 0.391 from the side.
-\Cref{fig:scored-temple} uses the same image coordinates to compare the W-to-C temple across edits.
-For the paired strand in the main paper's winding comparison, we select a rod-assigned strand at least 60\,mm long in both replays. We choose the pair closest to the two median curvature values after scaling each coordinate by its interquartile range.
-
-\paragraph{Sensitivity to mask construction.}
-We bin the 64 sampled vertices of each strand in a fixed 1.2\,m square centered on the source scalp box, using the $xz$, $yz$ and $xy$ planes for front, side and top.
-We dilate the occupied pixels, apply binary closing with the same four-connected neighborhood, and compute intersection over union separately for each view. The reported score is their arithmetic mean.
-At 2\,mm per pixel, the standard setting takes two dilation and three closing iterations. Thin masks use one and two iterations on the same grid.
-Fine masks use 1\,mm pixels with four and six iterations, preserving the nominal physical reach of both operations.
-All settings score the same strand vertices and fitted edits.
-
-% Table S4 | tab:mask-sensitivity
-\begin{table}[t]
-\centering\small
-\begin{tabular}{@{}lrrr@{}}
-\toprule
-Replay & Standard & Thin & Fine \\
-\midrule
-\multicolumn{4}{@{}l}{\emph{Long wavy to short curly}}\\
-Without winding, uncapped & .866 & .851 & .863 \\
-Full, uncapped & .829 & .819 & .827 \\
-Full, 30\,mm cap & .783 & .777 & .781 \\
-\addlinespace
-\multicolumn{4}{@{}l}{\emph{Short curly to long wavy}}\\
-Without winding, uncapped & .490 & .481 & .486 \\
-Full, uncapped & .474 & .469 & .471 \\
-Full, 30\,mm cap & .480 & .475 & .477 \\
-\bottomrule
-\end{tabular}
-\caption{\textbf{Silhouette IoU under three rasterization settings.} Each score averages the front, side and top views of 4,096 source and 4,096 reference strands. The no-winding replay retains the full program's styling and trim requests.}
-\label{tab:mask-sensitivity}
-\end{table}
-
-All three settings favor the uncapped full replay over the capped replay for W-to-C and give the opposite ordering for C-to-W (\cref{tab:mask-sensitivity}).
-Of these three replays, omitting winding yields the highest overlap in both directions under every setting.
+\Cref{fig:scored-temple} compares the matched long-to-short replays at the temple.
+For the example strand in the main paper, we consider treated strands at least 60\,mm long in both edits, then select the pair nearest the two condition medians after scaling each curvature deviation by its interquartile range.
+\Cref{fig:viewmasks} shows the binary masks used to compute the mean three-view IoU.
+For W-to-C, overlap is lowest from the side (0.786).
+Missing target hair and excess predicted hair occur in different parts of that view, even though the two silhouettes occupy similar areas.
+For C-to-W, the target extends well below the predicted hem in both front and side views.
+The top view largely hides this vertical discrepancy and yields an IoU of 0.660.
 
 \section{Capturing the recipient head}
 \label{sec:head}
@@ -801,12 +727,19 @@ The similarity fit had a root-mean-square (RMS) residual of 7.6\,mm at these lan
 We held 6,618 scan vertices fixed and allowed 2,750 vertices to move within a 22\,mm biharmonic transition band~\cite{botsch2008linear}.
 The 95th percentile and maximum displacement within the band were 4.5 and 13.2\,mm.
 We blended the texture across a 24\,mm band.
-Across 442 seam edges, smoothing reduced the median dihedral angle from $13.3^\circ$ to $1.8^\circ$ and its 95th percentile from $158.9^\circ$ to $19.6^\circ$.
+Across 442 seam edges, smoothing reduced the median dihedral angle from $13.3^\circ$ to $1.8^\circ$, with a final 95th percentile of $19.6^\circ$.
 
-The exported head has one watertight component with consistently oriented triangles (26,646 vertices, 50,374 triangles).
-Its 14,904-vertex scalp provides the attachment surface for the donor wig.
-The capture constrains the face and ears. The fitted template supplies the covered skull and hairline and sets the scale for distances reported below.
+The exported head mesh has 26,646 vertices and 50,374 triangles.
+It passed checks for connectivity, watertightness and consistent triangle orientation.
+A separate scalp mesh has 14,904 vertices.
+The landmark residual and seam angles characterize alignment in the visible region and smoothing near the join.
+The subject's covered skull, hairline and absolute scale remain estimates.
 
+\paragraph{Recipient-specific review.}
+The workbench stores the scan, scalp prior and registered donor hair as separate assets.
+An operator can compare candidate head revisions against the original scan before accepting a fit.
+The visible head surface comes from the recipient video.
+Occluded scalp shape comes from the fitted template, and the curves used for try-on come from the donor wig.
 \section{Head registration and strand attachment}
 \label{sec:compose}
 We register the recipient head to the source bust in its native frame (metres, $+Y$ up, $+Z$ forward).
@@ -818,26 +751,27 @@ For the scanned head, \cref{tab:compose} also reports landmark offsets and stran
 All cross-head distances depend on the assumed mesh scale.
 
 \paragraph{Known-transform control.}
-We rotated and scaled a copy of the \texttt{big\_wavy1} bust about the centroid of its upper 17\,cm, with scale $1.07$ and translation $(12,-8,20)$\,mm.
-For each yaw, we ran ICP twice, first on clean vertices and then with the same Gaussian coordinate perturbations (seed 2026).
-ICP estimated the transform from the surfaces alone. For evaluation, we applied it to 5,219 clean upper-head vertices and measured RMS displacement from their known counterparts.
-All four clean trials recovered the original positions to numerical precision.
-With noisy inputs, transform error fell below 0.22\,mm while the observed surfaces retained an RMS residual near 1.49\,mm (\cref{tab:registration-control}).
-For the scanned head, the 2.4\,mm residual in \cref{tab:compose} measures agreement between surfaces from different anatomies.
+To test registration under a known transform, we rotated a copy of the \texttt{big\_wavy1} bust in yaw, scaled it by $1.07$ and translated it by $(12,-8,20)$\,mm.
+Registration used only the two surfaces.
+To score the recovered transform, we applied it to the clean moving mesh and measured RMS displacement from the corresponding 5,219 upper-head vertices of the original.
+In all four poses, registration recovered the noiseless geometry to numerical precision.
+With the same realization of Gaussian coordinate noise applied at each pose, the RMS errors were 0.062--0.216\,mm (\cref{tab:registration-control}).
+This control isolates transform recovery on a single anatomy.
 
-% Table S5 | tab:registration-control
+% Table S3 | tab:registration-control
 \begin{table}[ht]
 \centering\small
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
 Input yaw (degrees) & $-25$ & $0$ & $25$ & $45$ \\
 \midrule
-Initial displacement & 44.39 & 25.55 & 44.39 & 69.08 \\
-Transform error & 0.216 & 0.151 & 0.074 & 0.062 \\
-Surface residual & 1.497 & 1.492 & 1.489 & 1.488 \\
+Before registration (mm) & 44.39 & 25.55 & 44.39 & 69.08 \\
+After, 1\,mm noise (mm) & 0.216 & 0.151 & 0.074 & 0.062 \\
 \bottomrule
 \end{tabular}
-\caption{\textbf{Known-transform registration control.} All values are RMS distances in mm. The first two rows compare corresponding clean vertices before and after fitting. The last row compares trimmed nearest neighbors on the observed surfaces. The fits shown use Gaussian noise of 1\,mm standard deviation per moving coordinate.}
+\caption{Registration of a bust under known yaw, scale and translation.
+Gaussian noise in the moving mesh has a standard deviation of 1\,mm per coordinate.
+Both rows give RMS vertex displacement on clean geometry, so the final error measures the estimated transform.}
 \label{tab:registration-control}
 \end{table}
 
@@ -850,7 +784,7 @@ This procedure retained 145,304 of 173,205 source strands and preserved their ID
 The final check detected zero penetrating vertices among in-grid samples more than 3\,mm along a strand from its root.
 Near-root samples and intersections between consecutive vertices fall outside this test.
 
-% Table S6 | tab:compose
+% Table S4 | tab:compose
 \begin{table}[t]
 \centering\footnotesize
 \setlength{\tabcolsep}{2.5pt}
@@ -872,14 +806,13 @@ Root shifts and offsets at the nose, crown and back of the head are in mm at the
 
 \section{Restyling the registered wig on the scanned head}
 \label{sec:exp-plan}
-In the archived W-to-C experiment, we computed target-guided paths for the 145{,}304 attached strands and replayed the complete program on this asset.
-The planner selected eight section cuts and assigned 14, 12, 14, 20 and 12\,mm rods to the fringe, top, left, right and back, respectively.
-Target-guided styling and a final per-strand trim followed.
+In the archived W-to-C experiment, the planner operated on all 145{,}304 source strands retained after attachment.
+It selected eight section cuts and rods with diameters of 12--20\,mm across five zones, then previewed target-guided styling and a final per-strand trim.
 The front, side and top masks used 2\,mm pixels, two dilation steps and three closing iterations.
 In each of eight azimuth sectors, the hem and width metrics compared the 10th percentile of height and the 97th percentile of radial distance, respectively.
 Each reported error is the mean absolute difference across sectors.
 
-% Table S7 | tab:archive
+% Table S5 | tab:archive
 \begin{table}[t]
 \centering\small\setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lrrr@{}}
@@ -902,8 +835,8 @@ Below it, one comparison refits the program without styling and the other copies
 \end{table}
 
 The full program reduced width error from 29.3 to 8.4\,mm (\cref{tab:archive}).
-Refitting without styling placed the hem closer to the target (9.4 versus 16.0\,mm) but increased width error to 18.7\,mm.
-The full program reached IoUs of 0.84, 0.83 and 0.86 in front, side and top views. Its strands bent more tightly than the target, with median curvatures of approximately 45 and 29\,m$^{-1}$, respectively.
+The refit without styling yielded a smaller hem error (9.4 versus 16.0\,mm).
+Even at a mean silhouette IoU of 0.846, the full program produced tighter bends than the target, with median curvatures of approximately 45 and 29\,m$^{-1}$, respectively.
 The 0.943 IoU reference copies nearby target strands and therefore has access to their geometry.
 
 \section{Completing the registered donor wig}
@@ -942,7 +875,7 @@ The withheld curves supply 1,031,107 reference vertices.
 Each error is the Euclidean distance to the corresponding vertex of the archived fit.
 With four neighbors the median deviation falls from 3.07 to 0.34\,mm relative to the affine map alone.
 One neighbor gives a slightly smaller median but a larger 95th-percentile error (\cref{tab:completion-check}).
-% Table S8 | tab:completion-check
+% Table S6 | tab:completion-check
 \begin{table}[ht]
 \centering\small\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lrrr@{}}
@@ -962,11 +895,12 @@ All three use the same affine fit.}
 \label{tab:completion-check}
 \end{table}
 
-\paragraph{Spatial support on omitted fragments.}
-In the source frame, the 95th percentile of distance to the nearest support vertex is 0.89\,mm on the withheld curves and 15.01\,mm on the omitted fragments (\cref{fig:completion-diagnostics}).
-Over 22\% of omitted vertices are more than 5\,mm from support, compared with fewer than 0.01\% of withheld vertices.
-The 0.34\,mm median error in \cref{tab:completion-check} describes interpolation on the held-out curves. For the omitted fragments we can measure support distance, but their recipient positions and scalp attachments have no independent reference.
-
+\paragraph{Where the reference ends.}
+In the source frame, 95\% of the withheld vertices lie within 0.89\,mm of a retained neighbor.
+For the genuinely omitted fragments, the corresponding distance is 15.01\,mm.
+The 0.34\,mm median therefore describes interpolation among previously registered curves.
+\Cref{fig:completion-diagnostics} shows this difference across the full distance distributions.
+The recipient positions and scalp attachments of the omitted fragments have no independent reference.
 \section{Archived agent experiment}
 \label{sec:agent}
 The archived sessions ran Claude Code in headless mode with its built-in tools disabled.
@@ -998,11 +932,13 @@ Table~\ref{tab:agents} and the accompanying text compare sessions at a common bu
 \Cref{fig:agent-gallery} shows one capped edit.
 We analyzed 19 recorded final scores for this W-to-C transfer on the scanned head.
 Sixteen come from finalized session summaries and three from early uncapped Haiku runs transcribed in the project log.
-The unit of comparison is a recorded final program on this one transfer. The archive identifies model aliases and does not give a denominator for attempted sessions.
-With the 30\,mm cap, three of 14 final programs exceeded the deterministic baseline of 0.789 (all Opus). With unrestricted trimming, all five exceeded the corresponding baseline of 0.846 (\cref{tab:agents}).
-The rod and view conditions vary two tools together, so their scores compare the joint change.
+The records identify model aliases but omit immutable model versions and counts of unsuccessful sessions.
+Under the 30\,mm cap, three of 14 runs exceeded the deterministic planner's IoU of 0.789 (\cref{tab:agents}).
+All three were Opus runs.
+Its four capped scores were 0.803, 0.802, 0.810 and 0.785.
+The tool comparison changes both rod suggestions and access to rendered views, precluding a separate estimate for either change.
 
-% Table S9 | tab:agents
+% Table S7 | tab:agents
 \begin{table}[t]
 \centering\small
 \begin{tabular}{@{}llrrrr@{}}
@@ -1030,85 +966,60 @@ Model names are the archived aliases.}
 \label{tab:agents}
 \end{table}
 
-The highest-scoring run evaluated six alternatives for the perm stage. IoU rose from 0.873 with rods selected from the target curl to 0.917 with rods confined to the back and 0.919 with the rods removed.
-The selected program applied target-guided styling and one uncapped trim, with no section cut. It shortened 35\% of strands by about 168\,mm on average among the shortened strands.
-Thus a single trim in the operation count represented a separate length decision for each affected strand. The capped runs limit how much of the outline the final operation can produce on its own.
+The highest-scoring run reached 0.919 IoU with a single uncapped trim and no section cut or perm.
+It trimmed 35\% of the strands, removing about 168\,mm on average from those it trimmed.
+Target-guided styling could replace the source wave with the target flow, and the final trim could set each strand's length independently.
+A single recorded operation could thus encode many distinct length decisions.
+With only one transfer and one to three recorded runs per condition, the scores show how an agent can improve silhouette overlap under this objective.
+They cannot establish a model ranking across hairstyles.
 
 \section{Operator protocols}
-\label{sec:operator-protocols}
-\paragraph{Recovering a known cut.}
-We retain curves with at least two vertices and a root within 8\,mm of the scalp (145,304 wavy and 124,227 curly strands).
-Within each wig, we draw 768 fit and 3,072 test strands without replacement (seed 20261121) and reuse the split across four targets.
-All guide coordinates below are in millimeters in the working frame.
-Let $h$ be the median fit-strand height at 55\% of its arc length, rounded to the nearest millimeter ($h=420$ for W, $590$ for C).
-The uniform target keeps up to 75\,mm.
-The sectional target first cuts at the plane through $(0,0,h)$ with normal $(0.22,-0.15,1)$, then keeps up to 52\,mm in the $37^\circ$--$196^\circ$ azimuth sector.
-The stationary target uses the point $(0,-25,h+70)$ followed by a 64\,mm back cut.
-For the continuous target, the retained length is $\min(L_i,78+25\cos(2\phi_i)+10\sin(3\phi_i))$ in millimeters, with root azimuth $\phi_i$ in radians.
+\paragraph{Cut targets.}
+The 8\,mm scalp filter retains 145,304 wavy and 124,227 curly strands with at least two vertices.
+Per wig, 768 strands fit the guides and 3,072 disjoint strands test them across four targets.
+Three known programs specify a 75\,mm uniform cut, an oblique plane plus a 52\,mm azimuth-sector cut, and a stationary guide plus a 64\,mm back cut.
+The fourth target varies smoothly with root azimuth $\phi_i$ (radians), retaining $\min(L_i,78+25\cos(2\phi_i)+10\sin(3\phi_i))$ in mm.
+We fit up to five cuts.
+The uniform baseline searches a 1\,mm grid with the same asymmetric loss.
 
-We fit up to five cuts with zero finishing reserve. The one-cut baseline searches uniform lengths on a 1\,mm grid with the same asymmetric loss.
-We execute the fitted operations on the test curves and score $e_i=\ell_i^{\rm replay}-\ell_i^{\rm target}$, including strands left at their original lengths.
-For example, the sectional target shortens 50.0\% of W and 24.4\% of C test strands. The reported MAE averages $|e_i|$ over all 3,072 strands in each case, and the overcut rate counts $e_i<-2$\,mm.
+\paragraph{Straight-strand winding probe.}
+We wind straight 60, 120 and 240\,mm strands on a 20\,mm rod of 30\,mm pitch, protecting 18\,mm at the root and blending over 12\,mm.
+A straight, 64-sample preview axis uses zero lift and no head or clump displacement.
+On the 120\,mm strand the predicted axial reach is 61.95\,mm at 1, 60, 300 and 1,200\,s in the nominal helix model.
+The preview attains this reach, but radial displacement near the base increases arc length by 3.48\% at 1,200\,s (3.68\% with 256 samples) and 92.61\% at 60\,s.
+At 1\,s the implied radius exceeds 7\,m.
+The 1\,mm-edge rest-curve integrator conserves length throughout and recovers the input at zero exposure.
 
-\paragraph{A finite strand on a rod.}
-We start with straight strands of 60, 120 and 240\,mm, protect the first 18\,mm and blend winding over the next 12\,mm.
-The rod has diameter 20\,mm and pitch 30\,mm. We disable root lift, head projection and clump displacement.
-For positive exposure, the centered model divides both rod radius and pitch by the setting fraction $a$ to obtain the released helix.
-The centered model's axial factor is thus $\eta=30/\sqrt{(20\pi)^2+30^2}=0.431$ throughout the sweep.
-For a 120\,mm strand, $18+(120-18)\eta=61.95$\,mm. At short exposures, this fixed reach coincides with a large radial displacement and excess displayed arc length (\cref{tab:finite-winding}).
-Increasing the centered preview from 64 to 256 samples changes its 1,200\,s length error from 3.48\% to 3.68\%.
-
-% Table S10 | tab:finite-winding
-\begin{table}[tb]
-\centering\small
-\setlength{\tabcolsep}{3.1pt}
-\begin{tabular}{@{}rrrrr@{}}
-\toprule
-& & \multicolumn{2}{c}{Centered helix} & Local frame \\
-\cmidrule(lr){3-4}
-$t$ (s) & $r'$ (mm) & Reach (mm) & $\delta_L$ (\%) & Reach (mm) \\
-\midrule
-0 & -- & -- & -- & 120.000 \\
-1 & 7064.7 & 61.95 & 5876.16 & 119.998 \\
-60 & 123.6 & 61.95 & 92.61 & 113.757 \\
-300 & 29.9 & 61.95 & 15.95 & 48.344 \\
-1200 & 13.6 & 61.95 & 3.48 & 42.840 \\
-\bottomrule
-\end{tabular}
-\caption{\textbf{Winding a straight 120\,mm strand.}
-Reach is the tip displacement from the root projected onto the original axis.
-The centered preview uses 64 samples. Its relative arc-length error is $\delta_L=100(L_{\rm out}/120-1)$ for $L_{\rm out}$ in millimeters.
-The local-frame integrator uses 1\,mm edges and preserves arc length to numerical precision.
-The zero-time row is its untreated control.}
-\label{tab:finite-winding}
-\end{table}
-
-\paragraph{Two curl models on reconstructed wigs.}
-For each transfer, both models start from the same 4,096 source roots. We form 63 equal-length edges per strand from directions along the styling trace.
-The models share rod settings, handedness, 1,200\,s exposure and a 30\,mm trim cap, with clump displacement and radius variation disabled.
-The centered helix tracks the styling axis. The local-frame integrator blends successive frame rotations toward the rod's curvature and torsion, allowing the axis to drift.
-We measure arc length before head projection, after projection, and after capped trimming and resampling to 64 points.
-For W-to-C, the integrator's mean absolute length error at these stages is below $10^{-9}$\,mm, 0.345\,mm and 0.297\,mm, respectively.
-The first two stages use the post-cut material length as reference. The third uses the requested capped length.
+\paragraph{Arc length and silhouette under two curl models.}
+We compare a centered helix with a length-preserving integrator on 4,096 source roots per direction.
+Both use the same 63 path directions, edges of length $\ell_i/63$ after cutting, rod, handedness, 1,200\,s exposure, head projection and 30\,mm trim cap.
+We disable clump displacement and radius variation.
+The helix follows the styled axis.
+The integrator turns each local frame toward the rod's curvature and torsion and can depart from that axis.
+Before projection and trimming, the integrator preserves length to numerical precision and reproduces the styled axis at zero exposure.
+After 1\,s, median treated-tip displacement is 0.29\,mm (W-to-C) and 0.03\,mm (C-to-W).
 
 \section{Scope and physical validation}
-\label{sec:physical-validation}
-\paragraph{Appearance during replay.}
-A brush stroke adds or removes original strand roots within a sequence of spherical stamps. A selected root therefore identifies the same strand before and after cutting or winding.
-At a dye step, the editor converts the chosen swatch to linear sRGB and assigns the entire remaining strand the color $(1-\alpha)c+\alpha c_\mathrm{dye}$, where $c$ is its current color and $\alpha\in[0,1]$ is the selected strength. A subsequent dye step blends with this updated color.
-The transfer and operator experiments evaluate geometry. Physical measurements of curl and length would provide the next test of the model.
+Brush strokes select strands by the locations of their roots.
+During replay, a dye operation blends the chosen color with each selected strand's current color in linear RGB.
+Color can therefore change after cutting or winding while the geometry scored in the transfer experiments stays fixed.
+The planning experiments specify geometry targets only.
 
-\paragraph{Proposed tress measurements.}
-The setting law uses nominal parameters. To estimate its time response, we would randomly allocate initially straight tresses within each donor batch to three rod diameters and three exposure times, with replicates and untreated controls.
-We would mark the treated interval and record its initial material length, winding pitch, hydration and processing conditions.
-With the root clamped and the rod axis recorded in the fixture frame, calibrated views at a fixed interval after release and after each standardized wash would give the endpoint separation along that axis in millimeters. A complete turn also yields a released radius.
-On training batches, we would fit $a(t)=A(1-e^{-t/\tau})$ to the unwashed ratios of rod radius to released radius. Repeated washes then measure loss of set. Axial reach alone cannot identify the time constant because $a$ cancels from $\eta$.
-Holding out entire donor batches, we would report radius error for measurable turns, their frequency, and reach error for all tresses. Batch-level summaries would keep repeated observations of one tress together.
+All archived agent runs used the same scanned-head W-to-C transfer.
+We therefore compare each run with the planner on that head at the same trim budget.
+The bidirectional wig experiments use different geometry, strand samples and cut-fitting settings and have their own reference scores.
 
-\paragraph{Proposed whole-wig measurements.}
-We would freeze each computed plan before a stylist executes it and record the actual sections, retained lengths, rod positions and final trims.
-Repeated pre-edit captures at fixed views with a scale reference would establish capture variability. We would register post-edit views using the head surface and evaluate hem and width errors in millimeters and curvature error in inverse meters per wig.
-This would separate variation across independent wigs from repeat captures of the same edit. The tress and whole-wig studies remain prospective.
+\paragraph{Proposed physical validation.}
+A calibration experiment could vary three rod diameters and three treatment durations, with replicate tresses for each combination and untreated controls from each donor batch.
+It would record initial length, rod diameter and pitch, hydration, treatment protocol and measurement times.
+Measurements on marked sections would track curl radius and axial reach after release and after a standardized wash.
+Fitting the setting parameters on training tresses and reporting absolute radius and reach errors on held-out donor batches, with uncertainty across tresses, would test the time response independently of silhouette overlap.
+
+A separate whole-wig study could capture each wig before and after a stylist executes the planned edit.
+Recording the actual section boundaries, guide positions and rod placements would make departures from the plan observable.
+Repeated pre-edit captures from fixed views with a scale reference would estimate capture and registration variability.
+Comparing predicted and measured hem, width and curl for each independent wig would then quantify predictive error on physical hair.
+Both studies remain prospective.
 \fi
 % ==================== 参考文献 / References ====================
 {\small

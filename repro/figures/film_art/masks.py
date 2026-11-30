@@ -8,11 +8,8 @@ from PIL import Image
 
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent))
-from view_masks import evaluation
+from view_masks import evaluation, PALETTE
 from matplotlib.colors import to_rgb
-
-# The archived workflow plate has its own matching white-background legend.
-PALETTE = ["#ffffff", "#147e7c", "#dc8e43", "#526777"]
 
 def main(work,output):
     tag='big_wavy1_to_short_curly1'
