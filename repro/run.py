@@ -30,6 +30,7 @@ def main():
     call("registration/registration_control.py",data/"assets/big_wavy1/bust_long_tsfm.obj","--out",out/"registration.json")
     for task in ("prepare","big_wavy1","short_curly1"):
         call("transfer/evaluate.py",task,"--data",data,"--work",cache,"--output",out/"transfer")
+    call("transfer/trim_budget.py", "--work", cache, "--output", out/"transfer/trim_budget.json")
     call("transfer/figure.py","--work",cache,"--output",out/"projections.pdf")
     call("finishing/evaluate.py","--work",cache,"--output",out/"finishing.json")
     call("material/compare.py","--work",cache,"--data",data,"--transfer",out/"transfer","--out",out/"material.json")

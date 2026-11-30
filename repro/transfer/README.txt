@@ -9,8 +9,8 @@ Requirements
   asset.json, connected_strands.hair, scalp_tsfm.obj and bust_long_tsfm.obj.
   Compare SHA-256 values with inputs.json. Source assets remain external.
 
-Run from the unpacked paper root using paths to the data and pinned code:
-  export PYTHONPATH="/absolute/path/to/planner-checkout"
+Run from the unpacked paper root with the bundled planner source:
+  export PYTHONPATH="$PWD/repro/source"
   DATA="/absolute/path/to/data-root"
   WORK="/absolute/path/to/empty-work-directory"
   OUT="/absolute/path/to/experiment-results"
@@ -18,6 +18,15 @@ Run from the unpacked paper root using paths to the data and pinned code:
   python repro/transfer/evaluate.py big_wavy1 --data "$DATA" --work "$WORK" --output "$OUT"
   python repro/transfer/evaluate.py short_curly1 --data "$DATA" --work "$WORK" --output "$OUT"
   python repro/transfer/figure.py --work "$WORK" --output "$OUT/projections.pdf"
+  python repro/transfer/trim_budget.py --work "$WORK" --output "$OUT/trim_budget.json"
+
+The finishing-budget table uses the held-out cache fields keep and goal (metres).
+Convert their difference to millimetres. A negative value counts a section cut
+below the attainable request. Zero through 30 inclusive is correctable by the
+capped trim. Values above 30 leave excess material. trim_budget.json reports
+all three counts and the mean absolute retained-length errors over all 4096
+source strands in each direction. The target request is already clipped to
+the available material and trace limit before the section cut.
 
 The input is the rooted subset of each native public mannequin reconstruction.
 After filtering at 8 mm, sampling uses seed 1359 without replacement. For each

@@ -1,12 +1,20 @@
 # StrandPlan · 目标发型驱动的剪烫规划
 
-[论文正文](preview/main.pdf) · [全篇图览（图 1–12）](preview/figure-atlas.pdf) · [补充材料](preview/supplement.pdf)
+[完整论文（正文、参考文献与附录）](preview/main.pdf) · [仅正文与参考文献](preview/main-only.pdf) · [仅附录](preview/supplement.pdf) · [正文图览（图 1–12）](preview/figure-atlas.pdf)
 
 ## 修改与编译
 
 论文的标题、摘要、所有章节、图注、公式、表格数据和补充材料都在 [main.tex](main.tex)。在 Overleaf 将 **Main document** 设为 `main.tex`，即可用左侧大纲跳到要修改的章节。要改某张图或表，可以搜索源码注释，例如 `% Figure 4 |`、`% Table 1 |` 或补充材料的 `% Figure S1 |`。图注在图片下方的 `\caption` 中，表格数值直接写在对应的 `tabular` 环境里。
 
-文件顶部的 `\mainpapertrue` 默认编译正文。需要单独导出补充材料时，把这行改为 `\mainpaperfalse`，重新编译并下载 PDF。导出正文时再改回 `\mainpapertrue`。本地在仓库根目录运行 `tectonic main.tex` 或 `latexmk -pdf main.tex`，两种模式均使用同一个入口。
+默认编译完整论文。第 1–9 页是原版正文与参考文献，第 10 页起是附录 A–J，图表独立编号为 S1、S2 等。三个导出选项共用 `main.tex`，可在文件顶部切换。
+
+| 导出内容 | 文件顶部的设置 |
+| --- | --- |
+| 完整论文（默认） | `\mainpapertrue` 和 `\includeappendixtrue` |
+| 仅正文与参考文献 | `\mainpapertrue` 和 `\includeappendixfalse` |
+| 仅附录及其参考文献 | `\mainpaperfalse` |
+
+本地在仓库根目录运行 `tectonic main.tex` 或 `latexmk -pdf main.tex`。在 Overleaf 修改开关后重新编译即可。
 
 文献条目在 [main.bib](main.bib)，文中的引用在 `main.tex`。替换图片时可在 `\includegraphics` 中查看对应的文件路径。仓库已附排版用图和编译预览。
 
@@ -29,7 +37,7 @@
 
 当前四张双栏图的可编辑 SVG 分别为 `figures/modular_method.svg`、`figures/operator_context.svg`、`figures/winding_film.svg` 和 `figures/trim_diagnostic.svg`。各目录的 README 提供独立重建命令，含视频截图的目录附有可重解的帧号和裁框。
 
-图 S4 对比两种迁移方向的五区卷杠，并用一个解析算例说明预留 30 mm 对剪切损失的影响。正文中压缩的规定剪法和卷绕探针参数保存在补充材料的 Operator protocols 一节。
+补充材料中，图 S4 展示两种迁移方向的五区卷杠。表 S2 从同一批留出发丝逐根统计分区剪后的材料余量，区分已经剪短、30 mm 内可修齐和超出末剪预算三种情况。表 S3 比较造型与修剪引导，表 S4 检查轮廓 IoU 对像素大小和形态学处理的敏感性，图 S5 给出对应的三视图。表 S10 在固定发束上对照卷绕模型的轴向可达距离和弧长误差。附录最后列出了待开展的发片标定与整顶假发验证。
 
 可编辑 SVG 和供排版的 PDF 在 `figures/modular_method.*`。模块颜色、分组、箭头和字样都在 `repro/figures/architecture/draw.py` 中设置。基础数据、照片来源和独立重绘命令在同目录的 `README.md`。
 
@@ -68,13 +76,17 @@ python repro/run.py --data ./public_data --out ./rerun
 
 总入口重算上述 CPU 实验、公开资产上的两种直接基线及归档分数统计。`rerun/baselines.json` 含两种直接基线的数值，`rerun/tables/` 含两张表的数据行，`rerun/figures/` 含本次视频图版和双向迁移数据图。输入哈希、种子、运行时版本、原始分数和说明在各实验子目录。`repro/source/` 收录实验用到的项目源码与两份资产描述，复现计算无需访问私有代码仓库。与原作者重建的对比及全密度头模移植案例来自此前的项目记录，本次复现入口从现成的发丝几何开始。
 
-实验重算后，可将 `rerun/tables/{main_rows,ablation_rows}.tex` 和 `rerun/agent/table_rows.tex` 中生成的数据行复制到 `main.tex` 对应表格，分别是正文表 1、表 2 和补充表 S7。
+实验重算后，可将 `rerun/tables/{main_rows,ablation_rows}.tex` 和 `rerun/agent/table_rows.tex` 中生成的数据行复制到 `main.tex` 对应表格，分别是正文表 1、表 2 和补充表 S9。表 S2 的计数和长度误差保存在 [trim_budget.json](repro/transfer/trim_budget.json)。已有几何缓存时，可单独运行下列命令重算。
+
+```sh
+python repro/transfer/trim_budget.py --work rerun/geometry --output rerun/transfer/trim_budget.json
+```
 
 ## 数据、代码与投稿
 
 - 规划代码对应提交 `f176ccbb435a6845f9b78901d035aa7b8a0d278d`，头部扫描记录核对使用 `5f5d604f56917013a822cb82a2b4c15588262737`。供体片段补全和新增实验对应 `d9be034468b7050477772d6ad2530c310c3205c8`。[项目仓库](https://github.com/Snowflake-Pink/monohair-repro)
 - 数据为原作者示例的项目组重建。下载程序锁定公开资产版本，校验 SHA-256。[公开假发资产与数据说明](https://huggingface.co/PincoLi/monohair-repro) · [MonoHair 项目页](https://keyuwu-cs.github.io/MonoHair/)
-- 本稿保留原文的 CVPR 2027 审稿模板。正文和补充 PDF 均采用匿名版式。作者工作包内的来源链接和代码提交能识别项目组。双盲投稿时分别提交论文 PDF，并按所选会议规定另行准备匿名代码材料。[模板来源](https://github.com/cvpr-org/author-kit)
+- 本稿保留原文的 CVPR 2027 审稿模板。完整版及两个单独导出版本均采用匿名版式。作者工作包内的来源链接和代码提交能识别项目组。[模板来源](https://github.com/cvpr-org/author-kit)
 - 目前最大的实证缺口是独立发型对和真实剪烫前后测量。若要主张对现实剪烫的预测精度，应在留出的发片或假发上完成标定和验证。每根发丝和同一发型的重复运行均不能充当独立受试样本。
 
 图 10 的六个掩膜 IoU 和两种末剪结果来自同一留出缓存。图 9 的数字来自两个迁移方向的评分。头模补全实验使用独立入口，见 `repro/completion/README.md`。

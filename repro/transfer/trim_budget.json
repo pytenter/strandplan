@@ -1,0 +1,21 @@
+{
+  "cap_mm": 30,
+  "directions": {
+    "big_wavy1_to_short_curly1": {
+      "n_strands": 4096,
+      "below_goal": 67,
+      "within_budget": 2750,
+      "above_budget": 1279,
+      "uncapped_mae_mm": 0.4057190507704424,
+      "capped_mae_mm": 14.922071906780053
+    },
+    "short_curly1_to_big_wavy1": {
+      "n_strands": 4096,
+      "below_goal": 115,
+      "within_budget": 3800,
+      "above_budget": 181,
+      "uncapped_mae_mm": 1.6376779393922358,
+      "capped_mae_mm": 4.344280198833847
+    }
+  }
+}
