@@ -81,10 +81,10 @@ Eight section cuts and five rod zones recover the short outline (three-view silh
 % Abstract
 \begin{abstract}
 Cutting and winding can raise a fringe to the same height while retaining different amounts of hair.
-We present \methodname{}, a geometric planner that maps two 3D strand reconstructions to executable section cuts and perm rod settings.
-From each source root we trace a path through the target hair flow, convert axial reach into the material length required after winding, and fit shared cutting guides with an asymmetric penalty against irreversible overcutting.
-On a long wavy wig edited toward a short curly target, \methodname{} improves mean three-view silhouette IoU from 0.752 (direct length transfer) to 0.829 and reduces lower-profile hem error from 28.7 to 18.2\,mm, revealing a trade-off between helical winding (lowest hem error) and flow-only replay (0.866 IoU).
-In the reverse short-to-long transfer, our length-bounded formulation explicitly diagnoses geometric infeasibility, identifying 7.7\% of target tips beyond the reach of every sampled source strand and bounding the achievable lower-profile error at 118--120\,mm.
+We present \methodname{}, a geometric planner that maps two 3D strand reconstructions to section cuts and rod settings.
+From each source root we trace the target hair flow, estimate the material required after winding, and fit shared guides with an asymmetric penalty against overcutting.
+On a long wavy wig edited to a short curly target, \methodname{} raises three-view silhouette IoU from 0.752 (direct length transfer) to 0.829 and cuts hem error from 28.7 to 18.2\,mm, highlighting the trade-off between winding (lowest hem error) and flow-only replay (0.866 IoU).
+In reverse, our length-bounded planner diagnoses infeasibility, flagging 7.7\% of target tips beyond every source strand's reach (118--120\,mm hem error).
 \end{abstract}
 \section{Introduction}
 \label{sec:intro}
