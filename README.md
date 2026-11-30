@@ -2,7 +2,13 @@
 
 [论文正文](preview/main.pdf) · [全篇图览（图 1–12）](preview/figure-atlas.pdf) · [补充材料](preview/supplement.pdf)
 
-这是一份作者工作包。`main.tex` 是英文匿名正文，`supplement.tex` 是独立补充材料，`preview/` 提供正文、补充材料和独立图览。上传整个 ZIP 到 Overleaf 后，将 **Main document** 选为 `main.tex`。需要生成补充材料时，切换到 `supplement.tex`。本地可用 `tectonic main.tex` 和 `tectonic supplement.tex`，或在 TeX Live 下用 `latexmk -pdf main.tex`、`latexmk -pdf supplement.tex`。本版已在 Tectonic 下编译并渲染检查。图表随包提供，编译论文无需运行 Python。
+## 修改与编译
+
+论文的标题、摘要、所有章节、图注、公式、表格数据和补充材料都在 [main.tex](main.tex)。在 Overleaf 将 **Main document** 设为 `main.tex`，即可用左侧大纲跳到要修改的章节。要改某张图或表，可以搜索源码注释，例如 `% Figure 4 |`、`% Table 1 |` 或补充材料的 `% Figure S1 |`。图注在图片下方的 `\caption` 中，表格数值直接写在对应的 `tabular` 环境里。
+
+文件顶部的 `\mainpapertrue` 默认编译正文。需要单独导出补充材料时，把这行改为 `\mainpaperfalse`，重新编译并下载 PDF。导出正文时再改回 `\mainpapertrue`。本地在仓库根目录运行 `tectonic main.tex` 或 `latexmk -pdf main.tex`，两种模式均使用同一个入口。
+
+文献条目在 [main.bib](main.bib)，文中的引用在 `main.tex`。替换图片时可在 `\includegraphics` 中查看对应的文件路径。仓库已附排版用图和编译预览。
 
 ## 论文与图表
 
@@ -61,6 +67,8 @@ python repro/run.py --data ./public_data --out ./rerun
 ```
 
 总入口重算上述 CPU 实验、公开资产上的两种直接基线及归档分数统计。`rerun/baselines.json` 含两种直接基线的数值，`rerun/tables/` 含两张表的数据行，`rerun/figures/` 含本次视频图版和双向迁移数据图。输入哈希、种子、运行时版本、原始分数和说明在各实验子目录。`repro/source/` 收录实验用到的项目源码与两份资产描述，复现计算无需访问私有代码仓库。与原作者重建的对比及全密度头模移植案例来自此前的项目记录，本次复现入口从现成的发丝几何开始。
+
+实验重算后，可将 `rerun/tables/{main_rows,ablation_rows}.tex` 和 `rerun/agent/table_rows.tex` 中生成的数据行复制到 `main.tex` 对应表格，分别是正文表 1、表 2 和补充表 S7。
 
 ## 数据、代码与投稿
 

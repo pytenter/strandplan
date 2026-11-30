@@ -2,9 +2,11 @@ Archived agent scores for one composed-head transfer
 ===================================================
 Run from the paper directory with standard-library Python 3:
 
-    python repro/agent/summarize_runs.py
+    python repro/agent/summarize_runs.py --output rerun/agent
 
-This rebuilds table_rows.tex, directly included by the manuscript, and summary.json from archived_runs.json. summary.json contains every IoU, the group range, count above its within-cap reference, and arithmetic group means. The input has one record per finalized session. IoUs were archived to three decimal places. The means in the paper are calculated from those values and rounded half-up. Aggregating over sessions on the same transfer does not generate independent hairstyle test cases.
+This writes summary.json and table_rows.tex in rerun/agent using archived_runs.json. To update the archived-agent table in main.tex, copy the rows inside the generated \archivedagentrows definition into the table labeled tab:agents. The manuscript compiles directly from its embedded rows.
+
+summary.json contains every IoU, the group range, count above its within-cap reference, and arithmetic group means. The input has one record per finalized session. IoUs were archived to three decimal places. The means in the paper are calculated from those values and rounded half-up. Aggregating over sessions on the same transfer does not generate independent hairstyle test cases.
 
 Provenance
 ----------
