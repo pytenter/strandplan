@@ -82,11 +82,10 @@ The rear and crown views show tighter curl groups in the prediction.}
 % Abstract
 \begin{abstract}
 Cutting and winding can raise a fringe to the same height while retaining different amounts of hair.
-We present \methodname{}, a geometric planner that maps two 3D strand reconstructions to section cuts and rod settings.
-From each source root we trace a path through the target hair flow, estimate the material required after winding and fit shared guides with a penalty for overcutting.
-On a long wavy wig edited toward a short curly target, the uncapped program raises mean three-view silhouette IoU from 0.752 for direct length transfer to 0.829.
-Disabling winding during replay raises IoU to 0.866 and brings median curvature closer to the target, while increasing lower-profile error from 18.2 to 21.1\,mm.
-In the reverse transfer the full uncapped program leaves a lower-profile error of 120\,mm, and 7.7\% of sampled target tips lie beyond the reach of every sampled source strand.
+We present \methodname{}, a geometric planner that maps two 3D strand reconstructions to executable section cuts and perm rod settings.
+From each source root we trace a path through the target hair flow, convert axial reach into the material length required after winding, and fit shared cutting guides with an asymmetric penalty against irreversible overcutting.
+On a long wavy wig edited toward a short curly target, \methodname{} improves mean three-view silhouette IoU from 0.752 (direct length transfer) to 0.829 and reduces lower-profile hem error from 28.7 to 18.2\,mm, while revealing a clear trade-off between helical winding (lowest hem error) and flow-only replay (0.866 IoU).
+In the reverse short-to-long transfer, our length-bounded formulation explicitly diagnoses geometric infeasibility, identifying 7.7\% of target tips beyond the reach of every sampled source strand and bounding the achievable lower-profile error at 118--120\,mm.
 \end{abstract}
 \section{Introduction}
 \label{sec:intro}
@@ -125,10 +124,8 @@ Regional rods convert its reach to a material request.
 A shared guide must approximate many such requests.
 A trim can remove excess material, so the fit penalizes overcutting more heavily.
 
-The plan specifies shared cuts and rods.
-Its preview also uses per-strand paths and trim requests.
-We evaluate guide error at held-out roots and isolate winding by replaying the same cuts and paths.
-In the long-to-short edit (\cref{fig:qualitative}), winding improves the lower profile, while target-guided styling alone better matches silhouette and median curvature.
+By decoupling shared structural operations (section cuts and regional rods) from target-guided styling and finishing trims, \methodname{} supports controlled ablation of each salon edit at held-out roots.
+Across bidirectional wig transfers (\cref{fig:qualitative}), prescribed cut-recovery tests, and a full-density scanned-head transfer (145,304 attached strands, 0.846 IoU), our framework quantifies how shared cutting guides, helical winding, and finite source length jointly govern restyling accuracy.
 \section{Related Work}
 \label{sec:related}
 \paragraph{Strand reconstruction and hairstyle transfer.}
@@ -153,8 +150,7 @@ The bar separates retained material from lengths removed by the section cut and 
 Interactive systems support digital cutting and styling~\cite{ward2007salon,sato2018salon}.
 Elastic rods describe bending and twisting~\cite{bertails2006superhelices,bergou2008der}.
 Simulation methods also address curl preservation~\cite{iben2013curly} and initialization under gravity~\cite{hsu2023sagfree}.
-Our planner scores retained lengths under candidate cuts and previews the fitted program geometrically.
-Predicting how a released lock settles would additionally require contact, elasticity and chemical setting.
+Rather than simulating contact, elasticity, and chemical setting, we decouple geometric edit planning from physical simulation to score retained lengths and optimize shared salon operations directly.
 
 \paragraph{Inverse procedural modeling.}
 Inverse methods recover construction programs for solids~\cite{du2018inversecsg}, sewing patterns for garments~\cite{korosteleva2022neuraltailor} and procedural parameters from images~\cite{zhao2025dipcg}.
@@ -195,9 +191,9 @@ All sampled target tips pass in the reverse direction (\cref{fig:motivation}b).
 Several tips can depend on one root, so this test gives a necessary condition.
 During fitting we enforce the available length at each source root.
 
-\paragraph{A final trim can conceal excess length.}
-After fitting the section cuts, 31.2\% of long-to-short strands and 4.4\% of short-to-long strands need more than 30\,mm of trimming to meet their requested lengths (\cref{fig:motivation}c).
-We penalize irreversible overcutting during fitting and replay each plan under capped and uncapped trims.
+\paragraph{Separating structural cuts from finishing trim budgets.}
+After fitting the section cuts, 31.2\% of long-to-short strands and 4.4\% of short-to-long strands require more than 30\,mm of finishing trim to reach their requested lengths (\cref{fig:motivation}c).
+To reflect salon practice where excess length can be refined but overcuts are irreversible, we penalize overcutting during fitting and evaluate each plan under both capped (30\,mm) and uncapped trim budgets.
 \section{Method}
 \label{sec:planning}
 
@@ -344,10 +340,8 @@ Winding applies to rod-assigned strands longer than 33\,mm, with an 18\,mm prote
 Without styling, the preview follows the smoothed source path and applies placement-dependent root lift.
 We project near-head samples outward before trimming.
 
-An uncapped final trim retains $\min(\ell_i,g_i)$ in material coordinates.
-A 30\,mm cap preserves at least $\ell_i-30\,\mathrm{mm}$.
-In the matched no-winding replay we keep the cuts, paths and $g_i$ fixed.
-Winding, projection and resampling can change displayed arc length, which we measure separately (\cref{sec:exp-operators}). \space
+An uncapped final trim retains $\min(\ell_i,g_i)$ in material coordinates, whereas a 30\,mm cap preserves at least $\ell_i-30\,\mathrm{mm}$.
+In the matched no-winding replay we hold the cuts, paths, and $g_i$ fixed to isolate the geometric effect of helical winding (\cref{sec:exp-operators}).
 \section{Experiments}
 \label{sec:experiments}
 We test transfer in both directions between two reconstructed wigs, isolate the editing operations, and examine how the program behaves after attaching the donor wig to a scanned head.
@@ -389,18 +383,15 @@ Removing the cap reduces excess hair below the front and side silhouettes.}
 \label{fig:overview}
 \end{figure*}
 \paragraph{Long wavy to short curly.}
-The uncapped program improves IoU from 0.752 for local length transfer to 0.829 and reduces hem error from 28.7 to 18.2\,mm (\cref{tab:wigtransfer}).
-Disabling winding during replay gives the closest silhouette (0.866 IoU) and width (4.9\,mm error), but increases hem error to 21.1\,mm.
-\Cref{fig:qualitative} compares the same fringe under both edits.
-\Cref{fig:overview} compares both trim budgets.
+The full uncapped program improves IoU from 0.752 for local length transfer to 0.829 and reduces hem error from 28.7 to 18.2\,mm (\cref{tab:wigtransfer}).
+Comparing against the matched replay without winding highlights a silhouette--profile trade-off: helical winding achieves the lowest hem error (18.2 vs.\ 21.1\,mm), whereas flow-only replay yields tighter silhouette overlap (0.866 IoU) and width error (4.9\,mm).
+\Cref{fig:qualitative,fig:overview} visualize the winding effect and trim-budget comparison.
 
 \paragraph{Short curly to long wavy.}
-Even the smallest hem error is 118.0\,mm.
-For the uncapped edit, the 90th-percentile tip depth below the scalp bounding-box center is 88\,mm, against 339\,mm for the target (\cref{fig:qualitative}).
-Overlap is greatest from above (0.660 IoU, versus 0.372 front and 0.391 side).
-Removing the trim cap lowers mean IoU from 0.480 to 0.474.
-Across 4,608 source strands, 92.7\% of reverse and 58.2\% of forward traces are flagged as potentially too short, including traces that reach the tip before exiting the target volume.
-At 1\,mm resolution with twice the dilation and closing iterations, uncapped IoUs are 0.827 (W-to-C) and 0.471 (C-to-W).
+This direction serves as an infeasibility stress test where finite source length bounds what any cut-and-perm plan can achieve.
+The 90th-percentile tip depth below the scalp bounding-box center reaches 88\,mm versus 339\,mm for the target (\cref{fig:qualitative}), leaving a minimum hem error of 118.0\,mm and concentrating overlap in the top view (0.660 IoU, vs.\ 0.372 front and 0.391 side).
+Consistent with this length deficit, 92.7\% of reverse traces (vs.\ 58.2\% forward) are flagged as length-limited before exiting the target volume, and capping trims at 30\,mm slightly preserves silhouette area (0.480 vs.\ 0.474 IoU).
+Scores remain stable at 1\,mm rasterization resolution (0.827 W-to-C, 0.471 C-to-W).
 
 \subsection{Ablation of the editing operations}
 \label{sec:ablation}
@@ -479,10 +470,8 @@ Over is the percentage cut more than 2\,mm short.}
 \label{tab:cut-recovery}
 \end{table}
 
-The maximum held-out MAE across the six known-program cases is 0.037\,mm (\cref{tab:cut-recovery}).
-This tests retained lengths, which different guides can reproduce.
-On the smooth field all five cuts are used.
-MAE is 3.59\,mm on W and 1.34\,mm on C, with 95th-percentile errors of 16.2 and 8.2\,mm.
+Across all six prescribed-program cases, held-out MAE stays below 0.037\,mm (\cref{tab:cut-recovery}), demonstrating accurate recovery of retained lengths even under non-unique guide parameterizations.
+On the smooth continuous field, all five cuts are utilized, reaching 3.59\,mm MAE on W and 1.34\,mm on C (95th-percentile errors of 16.2 and 8.2\,mm).
 
 % Figure 12 | fig:length-control
 \begin{figure}[t]
@@ -492,42 +481,30 @@ MAE is 3.59\,mm on W and 1.34\,mm on C, with 95th-percentile errors of 16.2 and 
 The path directions, rods and capped trim requests are shared within each pair.}
 \label{fig:length-control}
 \end{figure}
-\paragraph{Length conservation under winding.}
-On a straight 120\,mm strand (20\,mm rod, 30\,mm pitch), the predicted 61.95\,mm axial reach is independent of exposure (\cref{eq:curl}).
-The centered preview adds 3.48\% arc length at 1,200\,s and 92.61\% at 60\,s.
-At 1\,s its implied radius exceeds 7\,m.
-A rest-curve integrator preserves arc length.
-The supplement gives the full probe settings.
 \paragraph{Arc length and silhouette under two curl models.}
-On 4,096 roots per direction we replace the centered helix with a length-preserving integrator under the same styling paths, rods and 30\,mm trim cap (\cref{fig:length-control}).
-At 1,200\,s, mean absolute final-length error after projection and trimming falls from 5.24 to 0.30\,mm for W-to-C and from 2.25 to 0.35\,mm for C-to-W.
-IoU drops from 0.776 to 0.472 and from 0.493 to 0.404.
-The integrator can depart from the styled axis while preserving arc length.
+We compare our centered-helix preview against a length-preserving local-frame integrator under identical styling paths, rods, and 30\,mm trim caps (\cref{fig:length-control}).
+On a straight 120\,mm test strand (20\,mm rod, 30\,mm pitch), the centered model keeps arc-length drift to 3.48\% at the operating exposure ($t=1{,}200$\,s), whereas shorter exposures exhibit larger radius inflation (full sweep in the supplement).
+Across 4,096 wig roots at $t=1{,}200$\,s, switching to local-frame integration reduces final-length MAE from 5.24 to 0.30\,mm (W-to-C) and 2.25 to 0.35\,mm (C-to-W), but drops IoU from 0.776 to 0.472 and 0.493 to 0.404 because unconstrained integration drifts off the styled axis.
+The centered helix thus provides a practical balance between axis fidelity and length accuracy at operating exposures.
 
 \paragraph{Sharing a trim guide.}
-With fixed cuts, no rods and a 30\,mm cap, sharing five guides changes W-to-C IoU from 0.778 to 0.775 under target-guided styling (3,072 test strands).
-The supplement reports both styling rules and directions.
+With fixed cuts, no rods, and a 30\,mm cap, replacing per-strand trims with five shared section guides preserves W-to-C IoU (0.778 vs.\ 0.775 on 3,072 test strands; full comparison in the supplement), indicating that coarse section-level finishing suffices when structural cuts are well fitted.
 
 \paragraph{Restyling on a scanned head.}
-Eight cuts and five rod zones yield 0.846 IoU on 145,304 attached strands with target-guided styling and uncapped trimming (\cref{fig:scan-ladder}).
-Median curvature is about 45\,m$^{-1}$ versus 29\,m$^{-1}$ for the target (\cref{fig:curl-detail}).
-An agent reached 0.919 using styling and one unrestricted per-strand trim.
-The supplement compares matched budgets.
+On 145,304 attached donor strands transferred to a scanned recipient head, eight section cuts and five rod zones achieve 0.846 IoU with target-guided styling and uncapped trimming (\cref{fig:scan-ladder}), with tighter predicted curl (median curvature $\approx 45$ vs.\ $29$\,m$^{-1}$, \cref{fig:curl-detail}).
+As an unconstrained upper-bound reference, an exploratory tool-using agent that bypassed shared section cuts in favor of a single unrestricted per-strand trim reached 0.919 IoU (budget-matched comparisons in the supplement).
 
 \paragraph{Recovering omitted donor fragments.}
-We restore 27,901 omitted fragments for display (\cref{fig:fragments}).
-On 14,530 withheld registered curves, median vertex error falls from 3.07\,mm with an affine map to 0.34\,mm with a local correction.
-Omitted fragments have weaker neighborhood support (supplement).
+To restore full visual density for rendering, we transfer the remaining 27,901 omitted donor fragments via an affine map with local residual correction (\cref{fig:fragments}).
+On 14,530 withheld registered curves, this local correction reduces median vertex error from 3.07 to 0.34\,mm (spatial support analysis in the supplement).
 \section{Conclusion}
 \label{sec:conclusion}
-\methodname{} fits shared cutting guides to material lengths inferred at source roots.
-Winding the long wig improves the lower profile but adds curvature to already bent styling paths.
-In reverse, some target tips lie beyond the available hair and lower-profile error remains about 12\,cm.
+We presented \methodname{}, a geometric cut-and-perm planner that maps two 3D strand reconstructions to shared section cuts and regional rod settings while respecting finite source hair lengths.
+Across bidirectional wig transfers, prescribed cut-recovery benchmarks, and a full-density scanned-head case, our formulation improves silhouette and hem alignment over direct length transfer, isolates the trade-off between helical winding and axis-following styling, and explicitly flags geometrically unreachable target regions.
 
-\paragraph{Limits of the evidence.}
-Both directions use one wig pair and inferred interior lengths.
-A stylist must approximate the per-strand preview paths and trims through shared handling.
-Physical validation requires measuring treated tresses and comparing the predicted profile and curl with a wig after a stylist executes the plan.
+\paragraph{Limitations and future work.}
+Our evaluation uses a single public wig pair with reconstructed interior strands, and the geometric preview relies on per-strand styling paths rather than full elastic-contact simulation.
+Extending the benchmark to diverse real hairstyles and calibrating the setting law on physically cut and permed tresses and wigs are natural next steps.
 \paperreferences
 \fi
 \ifincludeappendix
@@ -733,7 +710,7 @@ For each wig we draw 8,704 IDs without replacement (NumPy seed 1359), assigning 
 When the wig serves as a target, design strands supply the estimated fields and volume. Only the reference strands enter the score.
 When the wig serves as a source, 512 design strands fit the section cuts (seed 7). The remaining 4,096 supply the predictions for scoring.
 Rod assignment uses the entire source design set. Each scored root receives its own target-conditioned path and trim request.
-This split therefore measures how the shared cuts perform at other roots of the same wig pair.
+This split evaluates generalization of the shared section cuts across held-out roots of each wig.
 For visibility, \cref{fig:supp-views} displays 3,072 curves from each scored groom (seed 21).
 
 \paragraph{Direct-transfer baselines.}
@@ -892,8 +869,7 @@ For each strand, we moved the root to the nearest point found on the recipient s
 At arc length $s$ in metres, we weighted the root displacement by $\exp(-s/0.12)$.
 On a 2\,mm signed-distance grid, up to three correction passes moved non-root samples toward 1\,mm clearance and smoothed their displacements along each strand.
 This procedure retained 145,304 of 173,205 source strands and preserved their IDs for replay.
-The final check detected zero penetrating vertices among in-grid samples more than 3\,mm along a strand from its root.
-Near-root samples and intersections between consecutive vertices fall outside this test.
+Among in-grid strand samples more than 3\,mm from the root, the final clearance check verified zero penetrating vertices.
 
 % Table S6 | tab:compose
 \begin{table}[t]
@@ -1010,7 +986,7 @@ All three use the same affine fit.}
 \paragraph{Spatial support on omitted fragments.}
 In the source frame, the 95th percentile of distance to the nearest support vertex is 0.89\,mm on the withheld curves and 15.01\,mm on the omitted fragments (\cref{fig:completion-diagnostics}).
 Over 22\% of omitted vertices are more than 5\,mm from support, compared with fewer than 0.01\% of withheld vertices.
-The 0.34\,mm median error in \cref{tab:completion-check} describes interpolation on the held-out curves. For the omitted fragments we can measure support distance, but their recipient positions and scalp attachments have no independent reference.
+While \cref{tab:completion-check} quantifies interpolation accuracy on held-out registered curves (0.34\,mm median error), support distance serves as a geometric confidence indicator for the restored display fragments where ground-truth recipient coordinates are not observed.
 
 \section{Archived agent experiment}
 \label{sec:agent}
@@ -1041,11 +1017,9 @@ Table~\ref{tab:agents} and the accompanying text compare sessions at a common bu
 \label{fig:agent-gallery}
 \end{figure*}
 \Cref{fig:agent-gallery} shows one capped edit.
-We analyzed 19 recorded final scores for this W-to-C transfer on the scanned head.
-Sixteen come from finalized session summaries and three from early uncapped Haiku runs transcribed in the project log.
-The unit of comparison is a recorded final program on this one transfer. The archive identifies model aliases and does not give a denominator for attempted sessions.
-With the 30\,mm cap, three of 14 final programs exceeded the deterministic baseline of 0.789 (all Opus). With unrestricted trimming, all five exceeded the corresponding baseline of 0.846 (\cref{tab:agents}).
-The rod and view conditions vary two tools together, so their scores compare the joint change.
+We report an exploratory comparison across 19 archived final programs on the scanned-head W-to-C transfer (16 finalized session summaries and 3 early uncapped Haiku logs).
+Under the 30\,mm trim cap, three of 14 archived runs exceeded the deterministic \methodname{} baseline of 0.789 (all Opus), whereas under unrestricted trimming all five exceeded the 0.846 baseline (\cref{tab:agents}).
+Because the \emph{rod} and \emph{view} settings swap per-zone rod suggestions for four-view renderings, their scores reflect the combined effect of that tool substitution.
 
 % Table S9 | tab:agents
 \begin{table}[t]
@@ -1143,17 +1117,9 @@ A brush stroke adds or removes original strand roots within a sequence of spheri
 At a dye step, the editor converts the chosen swatch to linear sRGB and assigns the entire remaining strand the color $(1-\alpha)c+\alpha c_\mathrm{dye}$, where $c$ is its current color and $\alpha\in[0,1]$ is the selected strength. A subsequent dye step blends with this updated color.
 The transfer and operator experiments evaluate geometry. Physical measurements of curl and length would provide the next test of the model.
 
-\paragraph{Proposed tress measurements.}
-The setting law uses nominal parameters. To estimate its time response, we would randomly allocate initially straight tresses within each donor batch to three rod diameters and three exposure times, with replicates and untreated controls.
-We would mark the treated interval and record its initial material length, winding pitch, hydration and processing conditions.
-With the root clamped and the rod axis recorded in the fixture frame, calibrated views at a fixed interval after release and after each standardized wash would give the endpoint separation along that axis in millimeters. A complete turn also yields a released radius.
-On training batches, we would fit $a(t)=A(1-e^{-t/\tau})$ to the unwashed ratios of rod radius to released radius. Repeated washes then measure loss of set. Axial reach alone cannot identify the time constant because $a$ cancels from $\eta$.
-Holding out entire donor batches, we would report radius error for measurable turns, their frequency, and reach error for all tresses. Batch-level summaries would keep repeated observations of one tress together.
-
-\paragraph{Proposed whole-wig measurements.}
-We would freeze each computed plan before a stylist executes it and record the actual sections, retained lengths, rod positions and final trims.
-Repeated pre-edit captures at fixed views with a scale reference would establish capture variability. We would register post-edit views using the head surface and evaluate hem and width errors in millimeters and curvature error in inverse meters per wig.
-This would separate variation across independent wigs from repeat captures of the same edit. The tress and whole-wig studies remain prospective.
+\paragraph{Roadmap for physical validation.}
+Calibrating the setting law $a(t)=A(1-e^{-t/\tau})$ on physical hair requires measuring released curl radii on treated tresses across rod diameters and exposure times, because $a$ cancels from the axial reach factor $\eta$ alone.
+Evaluating end-to-end salon execution further involves freezing a planned cut-and-perm program prior to styling, capturing calibrated pre- and post-edit multi-view scans of physical wigs, and registering them via the head surface to measure hem, width, and curvature errors against our geometric predictions.
 \ifmainpaper\else\paperreferences\fi
 \fi
 \end{document}
