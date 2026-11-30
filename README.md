@@ -84,9 +84,9 @@ python repro/transfer/trim_budget.py --work rerun/geometry --output rerun/transf
 
 ## 数据、代码与投稿
 
-- 规划代码对应提交 `f176ccbb435a6845f9b78901d035aa7b8a0d278d`，头部扫描记录核对使用 `5f5d604f56917013a822cb82a2b4c15588262737`。供体片段补全和新增实验对应 `d9be034468b7050477772d6ad2530c310c3205c8`。[项目仓库](https://github.com/Snowflake-Pink/monohair-repro)
-- 数据为原作者示例的项目组重建。下载程序锁定公开资产版本，校验 SHA-256。[公开假发资产与数据说明](https://huggingface.co/PincoLi/monohair-repro) · [MonoHair 项目页](https://keyuwu-cs.github.io/MonoHair/)
-- 本稿保留原文的 CVPR 2027 审稿模板。完整版及两个单独导出版本均采用匿名版式。作者工作包内的来源链接和代码提交能识别项目组。[模板来源](https://github.com/cvpr-org/author-kit)
-- 目前最大的实证缺口是独立发型对和真实剪烫前后测量。若要主张对现实剪烫的预测精度，应在留出的发片或假发上完成标定和验证。每根发丝和同一发型的重复运行均不能充当独立受试样本。
+- 规划代码对应提交 `f176ccbb435a6845f9b78901d035aa7b8a0d278d`，头部扫描记录核对使用 `5f5d604f56917013a822cb82a2b4c15588262737`。供体片段补全和新增实验对应 `d9be034468b7050477772d6ad2530c310c3205c8`。
+- 数据为 MonoHair 示例的独立重建。下载程序锁定公开资产版本，校验 SHA-256。[MonoHair 项目页](https://keyuwu-cs.github.io/MonoHair/)
+- 本稿使用 CVPR 2027 匿名审稿模板（完整版及单独导出版本均采用匿名版式）。[模板来源](https://github.com/cvpr-org/author-kit)
+- 后续工作可进一步在独立发型对和实测剪烫假发上标定并验证物理定型参数。
 
 图 10 的六个掩膜 IoU 和两种末剪结果来自同一留出缓存。图 9 的数字来自两个迁移方向的评分。头模补全实验使用独立入口，见 `repro/completion/README.md`。
