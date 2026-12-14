@@ -1,89 +1,87 @@
-"""Draw the effect of a final-trim limit on one material strand and on silhouette IoU."""
+"""Figure 10. Fixed-view film example and matched final-trim experiment."""
 import argparse
 import json
 from pathlib import Path
+import sys
 
-import matplotlib
-matplotlib.use('Agg')
-import matplotlib.pyplot as plt
-from matplotlib.colors import to_rgb
-from matplotlib.patches import Rectangle
 import numpy as np
 from PIL import Image
+from matplotlib.colors import to_rgb
 
 HERE = Path(__file__).resolve().parent
-INK, MUTED, TRIM = '#20363D', '#52666D', '#976027'
-RULE = '#C3D0D0'
-BACKGROUND, TARGET, PREDICTED, OVERLAP = '#20282f', '#6db3eb', '#f4cd70', '#efeeeb'
-W, H = 510, 186
-VIEWS = ('front', 'side', 'top')
+sys.path.insert(0, str(HERE.parent))
+from film_revision.draw import Plate, WHITE, GRAY, CORAL, AQUA
+
+W, H = 510, 196
+RULE = "#3d4f64"
+PALETTE = ("#070a13", "#78bdf0", "#f4d778", "#efefed")
+VIEWS = ("front", "side", "top")
+
+
+def demonstration(p):
+    p.wide(6, 10, 179, "A    Trimming to the envelope", CORAL)
+    for i, (name, label) in enumerate([
+            ("trim_start", "Original tips"), ("trim_selected", "Mark excess"),
+            ("trim_fall", "Cut ends fall"), ("trim_end", "After trimming")]):
+        x = 6 + 91*(i%2)
+        y = 20 + 87*(i//2)
+        p.tile(name, x, y, 88, 73, fit=True)
+        p.text(x+44, y+79, label, 7.75, WHITE, True)
+
+
+def masks(p, scored, data):
+    p.wide(198, 10, 305, "B    Final-trim limit on the held-out wig", AQUA)
+    palette = np.rint(255*np.array([to_rgb(c) for c in PALETTE])).astype("uint8")
+    centers = (308, 384, 460)
+    for x, view in zip(centers, VIEWS):
+        p.text(x, 28, view.capitalize(), 8.15, WHITE, True)
+    for i, (mode, title, hue) in enumerate([("capped", "30 mm cap", CORAL),
+                                            ("uncapped", "Uncapped", AQUA)]):
+        rec = data["conditions"][mode]
+        y = 35 + 66*i
+        p.text(198, y+10, title, 8.5, hue, True, "left")
+        p.text(198, y+28, f"{rec['iou']['mean']:.3f}", 13.8, WHITE, True, "left")
+        p.text(198, y+42, "Mean IoU", 7.45, GRAY, False, "left")
+        for x, view in zip(centers, VIEWS):
+            with Image.open(scored/f"{mode}_{view}.png") as im:
+                mask = np.asarray(im)
+            score = (mask == 3).sum() / (mask != 0).sum()
+            assert np.isclose(score, rec["iou"][view])
+            height = 68*mask.shape[0]/mask.shape[1]
+            p.ax.imshow(palette[mask], extent=(x-34, x+34, y+height, y),
+                        interpolation="nearest", zorder=3)
+            p.text(x, y+56, f"{score:.3f}", 8, hue, True)
+        if i == 0:
+            p.line(198, y+62, 503, y+62, RULE)
+    for x, color, label in [(198, PALETTE[2], "Prediction only"),
+                            (309, PALETTE[1], "Target only"),
+                            (415, PALETTE[3], "Overlap")]:
+        p.box(x, 166, 9, 6.5, color)
+        p.text(x+13, 169, label, 7.7, GRAY, False, "left")
 
 
 def draw(scored, output):
-    d = json.loads((scored / 'measurements.json').read_text())
-    palette = np.rint(255*np.array([to_rgb(c) for c in (BACKGROUND,TARGET,PREDICTED,OVERLAP)])).astype('uint8')
-    plt.rcParams.update({'font.family':'DejaVu Sans','pdf.fonttype':42,'svg.fonttype':'none',
-                         'image.composite_image':False})
-    fig = plt.figure(figsize=(W/72,H/72),facecolor='white')
-    ax = fig.add_axes([0,0,1,1],xlim=(0,W),ylim=(H,0),aspect='equal')
-    ax.set_axis_off()
-
-    def text(x,y,label,size=8.0,color=INK,bold=False,align='left'):
-        ax.text(x,y,label,fontsize=size,fontweight='bold' if bold else 'normal',
-                color=color,ha=align,va='center')
-
-    def line(x1,y1,x2,y2,color=RULE,lw=.7):
-        ax.plot([x1,x2],[y1,y2],color=color,lw=lw,solid_capstyle='butt')
-
-    text(3,7,'Final trim on one strand',10.4,bold=True)
-    text(190,7,'Silhouette overlap on the held-out wig',10.4,bold=True)
-    line(3,18,179,18,TRIM,1.0)
-    line(190,18,507,18,INK,1.0)
-    text(3,29,f'{d["before_trim_mm"]:.1f} mm before the final trim',7.8,MUTED)
-    x0,step,mask_w = 198,105,69
-    positions = [x0+j*step for j in range(3)]
-    for x,view in zip(positions,VIEWS):
-        text(x+mask_w/2,29,view.capitalize(),8.6,bold=True,align='center')
-    for i,(mode,setting,style) in enumerate((('capped','30 mm cap',(0,(2.4,1.4))),('uncapped','Uncapped','-'))):
-        y = 36 + 64*i
-        rec = d['conditions'][mode]
-        text(3,y+12,setting,9.3,TRIM,bold=True)
-        text(3,y+28,f'{rec["retained_mm"]:.1f} mm retained',8.1,INK,bold=True)
-        text(3,y+41,f'{rec["removed_mm"]:.1f} mm removed',7.55,MUTED)
-        # Identical origin, physical scale and oblique camera in both rows.
-        points = np.asarray(rec['root_to_tip_mm'])
-        x,ycurve = points.T * .64
-        x += 135
-        ycurve += y+8
-        ax.plot(x,ycurve,ls=style,lw=1.55,color=TRIM)
-        ax.plot(x[0],ycurve[0],'o',ms=3.2,mfc='white',mec=INK,mew=.8)
-        ax.plot(x[-1],ycurve[-1],'o',ms=2.8,mfc=TRIM,mec=TRIM,mew=.5)
-        for x,view in zip(positions,VIEWS):
-            with Image.open(scored/f'{mode}_{view}.png') as im:
-                encoded = np.array(im)
-            h,w = encoded.shape
-            mask_h = mask_w * h / w
-            ax.imshow(palette[encoded],extent=(x,x+mask_w,y+mask_h,y),interpolation='nearest')
-            text(x+mask_w/2,y+mask_h+5.8,f'IoU {rec["iou"][view]:.3f}',7.65,bold=True,align='center')
-    line(3,98,507,98)
-    line(184,24,184,159)
-    line(3,164,507,164)
-    # The two endpoints are the same data points as the open and filled symbols in each row.
-    for x,fill,label in [(5,'white','Root'),(52,TRIM,'Trimmed tip')]:
-        ax.plot(x+1,176,'o',ms=3.8,mfc=fill,mec=INK if fill=='white' else TRIM,mew=.85)
-        text(x+9,176,label,7.5,MUTED)
-    for x,col,label in [(190,TARGET,'Target only'),(288,PREDICTED,'Prediction only'),(410,OVERLAP,'Overlap')]:
-        ax.add_patch(Rectangle((x,171.6),9,8.4,edgecolor=BACKGROUND,facecolor=col,linewidth=.6))
-        text(x+14,176,label,7.6,MUTED)
-    output.parent.mkdir(parents=True,exist_ok=True)
-    for ext in ('pdf','svg','png'):
-        fig.savefig(output.with_suffix('.'+ext),dpi=300)
-    plt.close(fig)
+    data = json.loads((scored/"measurements.json").read_text())
+    p = Plate(W, H)
+    p.paper(W, H)
+    demonstration(p)
+    p.line(191.5, 7, 191.5, 190, RULE, .6)
+    masks(p, scored, data)
+    p.line(198, 177, 503, 177, RULE)
+    capped, free = (data["conditions"][key] for key in ("capped","uncapped"))
+    for rec in (capped, free):
+        assert np.isclose(rec["retained_mm"]+rec["removed_mm"], data["before_trim_mm"])
+    p.text(198, 187, "One strand", 7.5, GRAY, True, "left")
+    p.text(252, 187, f"{data['before_trim_mm']:.1f} mm pre-trim", 7.35, WHITE, False, "left")
+    p.text(334, 187, f"{capped['retained_mm']:.1f} mm capped", 7.35, CORAL, True, "left")
+    p.text(503, 187, f"{free['retained_mm']:.1f} mm uncapped", 7.35, AQUA, True, "right")
+    output.parent.mkdir(exist_ok=True, parents=True)
+    p.save(output.parent, output.stem, editable=True)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--scored',type=Path,default=HERE/'scored')
-    parser.add_argument('--output',required=True,type=Path)
-    args=parser.parse_args()
-    draw(args.scored,args.output)
+    parser.add_argument("--scored", type=Path, default=HERE/"scored")
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    draw(args.scored, args.output)

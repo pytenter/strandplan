@@ -39,17 +39,28 @@ def draw(output, data, records):
         text(x,6,letter,9.0,hue,True)
         text(x+13,6,title,9.3,INK,True)
 
-    text(0,20,"Film schematic  ·  fixed camera",7.7,MUTED)
-    for index,(key, label) in enumerate([("surplus","Surplus marked"),("detached","Tips removed")]):
-        x = 100*index
-        with Image.open(HERE/"crops"/(key+".png")) as image:
-            width=96; height=width*image.height/image.width
-            ax.imshow(image, extent=(x,x+width,29+height,29), interpolation="lanczos")
-        text(x+width/2,161,label,8.1,ha="center")
-    line(1,179,10,179,"#ad905e",1.5)
-    text(13,179,"Target envelope",7.5,MUTED)
-    line(99,179,108,179,"#ca7167",2.2)
-    text(111,179,"Excess length",7.5,MUTED)
+    text(0,20,"From the root to the first sustained exit",7.7,MUTED)
+    for i,(key,lab) in enumerate([("trace","Flow"), ("envelope","Path"),
+                                   ("boundary","Exit"), ("surplus","Excess"),
+                                   ("detached","Trim")]):
+        x=40*i
+        with Image.open(HERE.parent/"film_revision"/"crops"/(key+".png")) as im:
+            height=39*im.height/im.width
+            ax.imshow(im,extent=(x,x+39,33+height,33),interpolation="lanczos")
+        text(x+19.5,91,lab,7.55,ha="center")
+    # Conceptual path lengths, independent of the held-out root plot.
+    line(1,102,199,102,LINE,.7)
+    text(1,113,"Path schematic",8.25,INK,True)
+    text(1,129,"Root",7.35,MUTED)
+    text(112,129,"Exit",7.35,MUTED,ha="center")
+    text(198,129,"Original tip",7.35,MUTED,ha="right")
+    line(4,139,112,139,FLOW,1.7)
+    line(112,139,194,139,"#ca7167",1.7)
+    ax.scatter([4,112,194],[139]*3,s=14,c=[FLOW,"#ad905e","#ca7167"],zorder=5)
+    line(112,133,112,145,"#ad905e",1)
+    text(55,151,"Axial reach",7.6,FLOW,ha="center")
+    text(154,151,"Excess",7.6,"#a7493f",ha="center")
+    text(1,174,"18 mm at the root remain unwound",7.65,MUTED)
 
     report=json.loads((records/"big_wavy1_to_short_curly1.json").read_text())
     rod=next(item for item in report["plan"]["operations"] if item.get("id")=="perm_fringe")

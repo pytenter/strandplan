@@ -1,119 +1,91 @@
-"""Draw matched source, edit and target grooms plus the two winding diagnostics."""
+"""Figure 9. Film sequence, then controlled wig measurements in a separate band."""
 import argparse
 import json
 from pathlib import Path
+import sys
 
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-from matplotlib.patches import Rectangle
 import numpy as np
-from PIL import Image
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from film_revision.draw import Plate, WHITE, GRAY, VIOLET, AQUA, SUN
+
 WIDTH, HEIGHT = 508, 247
-INK, MUTED = "#20363D", "#52666D"
-TEAL, VIOLET, SLATE = "#16736F", "#71508A", "#607682"
-RULE = "#D2DCDC"
-FRONT_FRINGE = (311, 180, 450, 261)
-COLUMNS = (
-    ("source", "Source", INK, 44),
-    ("off", "Without winding", TEAL, 138),
-    ("on", "With winding", VIOLET, 233),
-    ("target", "Target", SLATE, 326),
-)
-DIAGNOSTIC_X = 381
+FRINGE = (266, 146, 476, 268)
+RULE = "#3d4f64"
+CONDITIONS = (("off", "No rods", AQUA), ("on", "With rods", VIOLET),
+              ("target", "Target", SUN))
+
+
+def release(p):
+    p.wide(7, 11, 494, "A    Winding and release", VIOLET)
+    p.text(501, 11, "Film sequence   /   Nominal setting time 20 min", 8, GRAY, False, "right")
+    frames = [("coiled", "Wind the tips"), ("heated", "Set the curl"),
+              ("withdraw", "Withdraw the rod"), ("freeCoil", "Springback"),
+              ("helix", "Released curl")]
+    for i, (key, label) in enumerate(frames):
+        x = 7 + 99.5*i
+        p.tile(key, x, 22, 96, 91)
+        if i < 4:
+            p.line(x+48, 118, x+147.5, 118, "#736486", .8)
+        p.ax.scatter(x+48, 118, c=VIOLET, s=11, linewidths=0, zorder=8)
+        p.text(x+48, 128, label, 8.2, WHITE, True)
+
+
+def forward(p, scored, metrics):
+    p.wide(7, 149, 344, "B    Long waves to curls", AQUA)
+    p.text(351, 149, "Matched fringe and strand", 7.55, GRAY, False, "right")
+    for i, (key, name, color) in enumerate(CONDITIONS):
+        x = 7 + 86*i
+        p.text(x+40.5, 165, name, 8.2, color, True)
+        p.tile("forward_"+key, x, 173, 81, 47.2, root=scored, window=FRINGE)
+        p.line(x, 220.4, x+81, 220.4, color, 1)
+        if key == "target":
+            p.text(x+40.5, 232, "Reference fringe", 7.5, GRAY)
+        else:
+            rec = metrics[key]
+            p.text(x+40.5, 228, f"IoU  {rec['iou']:.3f}", 7.65, color, True)
+            p.text(x+40.5, 239, f"Hem  {rec['hem_mm']:.1f} mm", 7.3, GRAY)
+
+    # Both traces start at the same root. The stored projection is y-up.
+    curves = np.asarray(metrics["paired_strands_mm"])
+    assert np.allclose(curves[:, 0], 0)
+    p.text(310, 165, "Same root", 7.9, WHITE, True)
+    for curve, (_, _, color), style in zip(curves, CONDITIONS, ("--", "-")):
+        x, y = curve.T * .94
+        p.ax.plot(305+x, 174-y, color=color, lw=1.55, ls=style, zorder=4)
+        p.ax.scatter(305+x[-1], 174-y[-1], s=10, c=color, zorder=5)
+    p.ax.scatter(305, 174, edgecolors=WHITE, c="#0d131e", s=12, zorder=5)
+
+
+def reverse(p, metrics):
+    p.wide(365, 149, 136, "C    Short curls to waves", SUN)
+    p.text(365, 165, "90th-percentile tip depth", 7.7, GRAY, False, "left")
+    for i, (key, label, color) in enumerate(CONDITIONS):
+        v = metrics[key]["p90_depth_mm"]
+        y = 179 + 23*i
+        p.text(365, y, label, 7.8, color, False, "left")
+        p.text(501, y, f"{v:.0f} mm", 8.0, WHITE, True, "right")
+        p.box(365, y+6, 136, 4.4, RULE)
+        p.box(365, y+6, 136*v/350, 4.4, color)
 
 
 def draw(scored, output):
-    measure = json.loads((scored / "measurements.json").read_text())
-    plt.rcParams.update({"font.family": "DejaVu Sans", "svg.fonttype": "none",
-                         "pdf.fonttype": 42, "image.composite_image": False})
-    fig = plt.figure(figsize=(WIDTH / 72, HEIGHT / 72), facecolor="white")
-    ax = fig.add_axes((0, 0, 1, 1), xlim=(0, WIDTH), ylim=(HEIGHT, 0), aspect="equal")
-    ax.set_axis_off()
-
-    def label(x, y, text, size=8, color=INK, bold=False, align="left"):
-        ax.text(x, y, text, ha=align, va="center", fontsize=size, color=color,
-                weight="bold" if bold else "normal", zorder=5)
-
-    def tile(img, cx, y, scale):
-        width, height = img.width * scale, img.height * scale
-        left = cx - width / 2
-        ax.imshow(img, extent=(left, left + width, y + height, y),
-                  interpolation="lanczos", zorder=1)
-        return left, width, height
-
-    def rule(x1, y1, x2, y2):
-        ax.plot((x1, x2), (y1, y2), color=RULE, lw=.6, zorder=4)
-
-    for group, title, header, image_y in (
-        ("forward", "Long wavy to short curly", 7, 28),
-        ("reverse", "Short curly to long wavy", 145, 163),
-    ):
-        label(3, header, title, 10, bold=True)
-        for key, name, color, cx in COLUMNS:
-            label(cx, header + 13, name, 8.0, color, bold=True, align="center")
-            with Image.open(scored / f"{group}_{key}.png") as img:
-                # Crop empty canvas below the short forward portraits to make room for
-                # the detail strip. All four portraits in a row share the same scale
-                # and vertical origin, including the much longer forward source.
-                base = (165, 0, 775, 900 if group == "reverse" or key == "source" else 510)
-                scale = .117 if group == "forward" else .092
-                left, _, _ = tile(img.crop(base), cx, image_y, scale)
-                if group == "forward" and key != "source":
-                    x1, y1, x2, y2 = FRONT_FRINGE
-                    ax.add_patch(Rectangle(
-                        (left + (x1 - base[0]) * scale, image_y + y1 * scale),
-                        (x2 - x1) * scale, (y2 - y1) * scale, fill=False,
-                        edgecolor=color, lw=.72, zorder=3))
-                    zoom_left, w, h = tile(img.crop(FRONT_FRINGE), cx, 89, .343)
-                    ax.add_patch(Rectangle((zoom_left, 89), w, h, fill=False,
-                                           edgecolor=color, lw=.65, zorder=3))
-                    if key in ("off", "on"):
-                        values = measure[group][key]
-                        label(cx, 125, f"IoU {values['iou']:.3f} · hem {values['hem_mm']:.1f} mm",
-                              7.1, color, align="center")
-
-    rule(0, 136, WIDTH, 136)
-    rule(371, 17, 371, 130)
-    rule(371, 154, 371, 245)
-    label(DIAGNOSTIC_X, 20, "One source strand", 8.5, bold=True)
-    paired = np.array(measure["forward"]["paired_strands_mm"])
-    curves = fig.add_axes([403 / WIDTH, 1 - 99 / HEIGHT, 75 / WIDTH, 69 / HEIGHT])
-    for strand, color, style in zip(paired, (TEAL, VIOLET), ("--", "-")):
-        curves.plot(*strand.T, color=color, ls=style, lw=1.6)
-        curves.plot(*strand[-1], marker="o", color=color, ms=2.6)
-    curves.plot(0, 0, marker="o", mfc="white", mec=INK, mew=1, ms=3.5)
-    curves.set_aspect("equal")
-    curves.set_axis_off()
-    for y, color, style, text in ((108, TEAL, "--", "Without winding"),
-                                  (122, VIOLET, "-", "With winding")):
-        ax.plot((DIAGNOSTIC_X, DIAGNOSTIC_X + 15), (y, y), ls=style, lw=1.6, color=color)
-        label(DIAGNOSTIC_X + 19, y, text, 7.3, color)
-
-    label(DIAGNOSTIC_X, 158, "90th-percentile tip depth", 8.3, bold=True)
-    x, w = DIAGNOSTIC_X, 118
-    for (key, name, color, _), y in zip(COLUMNS[1:], (177, 201, 225)):
-        value = measure["reverse"][key]["p90_depth_mm"]
-        label(x, y - 4, name, 7.4, color)
-        label(x + w, y - 4, f"{value:.0f} mm", 7.6, color, bold=True, align="right")
-        ax.add_patch(Rectangle((x, y + 2), w, 4.2, lw=0, facecolor="#E8ECEC"))
-        ax.add_patch(Rectangle((x, y + 2), w * value / 350, 4.2, lw=0, facecolor=color))
-    rule(x, 237, x + w, 237)
-    for px, number in ((x, "0"), (x + w, "350")):
-        rule(px, 236, px, 239)
-        label(px, 243, number, 7, MUTED, align="center")
-
+    metrics = json.loads((scored/"measurements.json").read_text())
+    p = Plate(WIDTH, HEIGHT)
+    p.paper(WIDTH, HEIGHT)
+    release(p)
+    p.line(7, 138, 501, 138, RULE, .7)
+    forward(p, scored, metrics["forward"])
+    p.line(358, 146, 358, 242, RULE)
+    reverse(p, metrics["reverse"])
     output.parent.mkdir(exist_ok=True, parents=True)
-    for extension in (".pdf", ".svg", ".png"):
-        fig.savefig(output.with_suffix(extension), dpi=320, facecolor="white")
-    plt.close(fig)
+    p.save(output.parent, output.stem, editable=True)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--scored", type=Path, default=HERE/"scored")
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--scored", type=Path, default=HERE / "scored")
     args = parser.parse_args()
     draw(args.scored, args.output)

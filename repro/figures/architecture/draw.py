@@ -1,4 +1,4 @@
-"""Typeset the modular StrandPlan diagram at the paper's double-column width."""
+"""StrandPlan overview. Build with the bundled measured example and film crops."""
 import argparse
 import json
 from pathlib import Path
@@ -6,196 +6,270 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch
+from matplotlib.colors import LinearSegmentedColormap, Normalize
+from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch, Polygon, Ellipse
 import numpy as np
-from PIL import Image
 
 HERE = Path(__file__).resolve().parent
-W, H = 510, 304
-INK, MUTED, WIRE = "#20363D", "#52666D", "#607682"
-# Type colors recur at the producers, in the interface, and at the consumers.
-PATH, ROD, LENGTH, GUIDE = "#16736F", "#71508A", "#976027", "#365E89"
+BASE = HERE.parent
+SCANS = BASE/"winding_film"/"scored"
+FILM = BASE/"film_revision"/"crops"
+ROOTS = BASE/"operator_context"/"scored_roots.npz"
+REPORT = BASE.parent/"transfer"/"big_wavy1_to_short_curly1.json"
+INK, GREY, WIRE = "#17293a", "#465b6b", "#516877"
+TEAL, PURPLE, GOLD, BLUE = "#047774", "#754697", "#a25116", "#305f97"
+LIGHT = "#bac8ce"
+WIDTH, HEIGHT = 510,304
 
 
 class Diagram:
     def __init__(self):
-        self.fig = plt.figure(figsize=(W/72, H/72), facecolor="white")
-        self.ax = self.fig.add_axes([0, 0, 1, 1], xlim=(0, W), ylim=(H, 0))
-        self.ax.set_aspect("equal")
-        self.ax.set_axis_off()
+        self.fig=plt.figure(figsize=(WIDTH/72,HEIGHT/72),facecolor="white")
+        self.ax=self.fig.add_axes((0,0,1,1),xlim=(0,WIDTH),ylim=(HEIGHT,0))
+        self.ax.axis("off")
 
-    def text(self, x, y, words, size=7.8, color=INK, *, bold=False, ha="left"):
-        self.ax.text(x, y, words, ha=ha, va="center", fontsize=size,
-                     color=color, weight="bold" if bold else "normal", zorder=9)
+    def label(self,x,y,s,sz=8,color=INK,bold=False,align="center",**kw):
+        return self.ax.text(x,y,s,ha=align,va="center",fontsize=sz,color=color,
+                            weight="bold" if bold else "normal",zorder=15,**kw)
 
-    def box(self, x, y, w, h, face, edge, radius=3.7, lw=.7, z=1):
-        box = FancyBboxPatch((x,y), w,h, boxstyle=f"round,pad=0,rounding_size={radius}",
-                             linewidth=lw, edgecolor=edge, facecolor=face, zorder=z)
-        self.ax.add_patch(box)
+    def line(self,X,Y,c=WIRE,w=.9,ls="-",z=6):
+        self.ax.plot(X,Y,color=c,lw=w,ls=ls,zorder=z,solid_capstyle="round",
+                     solid_joinstyle="round")
 
-    def line(self, xs, ys, color=WIRE, lw=1, ls="-", z=5):
-        self.ax.plot(xs,ys,color=color,lw=lw,ls=ls,solid_capstyle="round",zorder=z)
+    def panel(self,x,y,w,h,fc,ec="none",r=5,lw=.65,z=1):
+        patch=FancyBboxPatch((x,y),w,h,boxstyle=f"round,pad=0,rounding_size={r}",
+                             facecolor=fc,edgecolor=ec,lw=lw,zorder=z)
+        self.ax.add_patch(patch)
+        return patch
 
-    def arrow(self, x1,y1,x2,y2, color=WIRE, size=6.3, lw=1.05):
-        self.ax.add_patch(FancyArrowPatch((x1,y1),(x2,y2),arrowstyle="-|>",
-                          shrinkA=0,shrinkB=0,mutation_scale=size,
-                          linewidth=lw,facecolor=color,edgecolor=color,zorder=7))
+    def arrow(self,x,y,u,v,color=WIRE,size=8,lw=1):
+        self.ax.add_patch(FancyArrowPatch((x,y),(u,v),arrowstyle="-|>",mutation_scale=size,
+                          lw=lw,shrinkA=0,shrinkB=0,color=color,zorder=9))
 
-    def dot(self,x,y,r,color,edge=None):
-        self.ax.add_patch(Circle((x,y),r,facecolor=color,edgecolor=edge or color,lw=.65,zorder=7))
+    def dot(self,x,y,r,c,edge=None,lw=.7):
+        self.ax.add_patch(Circle((x,y),r,fc=c,ec=edge or c,lw=lw,zorder=11))
 
-    def image(self,im,x,y,w,h,tight=False):
-        if tight: im=im.crop(im.getbbox())
-        r=min(w/im.width,h/im.height)
-        dx,dy=r*im.width,r*im.height
-        x+=(w-dx)/2; y+=(h-dy)/2
-        self.ax.imshow(np.asarray(im),extent=(x,x+dx,y+dy,y),interpolation="lanczos",
-                       aspect="equal",zorder=4)
+    def image(self,name,x,y,w,h,folder=FILM,box=None,fit=False):
+        img=plt.imread(folder/(name+".png"))
+        if box:
+            l,t,r,b=box
+            img=img[t:b,l:r]
+        ih,iw=img.shape[:2]
+        scale=(min if fit else max)(w/iw,h/ih)
+        dx,dy=iw*scale,ih*scale
+        a,b=x+(w-dx)/2,y+(h-dy)/2
+        art=self.ax.imshow(img,extent=(a,a+dx,b+dy,b),interpolation="lanczos",zorder=4)
+        if not fit:
+            art.set_clip_path(self.panel(x,y,w,h,"none",r=2.7))
+        return art
 
-    def render(self,out):
-        out.parent.mkdir(exist_ok=True,parents=True)
+    def save(self,out):
+        out.parent.mkdir(parents=True,exist_ok=True)
         for ext in (".pdf",".svg",".png"):
-            self.fig.savefig(out.with_suffix(ext),dpi=330,facecolor="white")
+            dest=out.with_suffix(ext)
+            self.fig.savefig(dest,dpi=360,facecolor="white")
+            if ext==".svg":
+                dest.write_text("\n".join(t.rstrip() for t in dest.read_text().splitlines())+"\n")
         plt.close(self.fig)
 
 
-def draw_strand(d,x,y,stage,data):
-    # Rotate the stored projection so the root-to-tip extent reads horizontally.
-    # Preserve the aspect ratio, with separate magnification for each stage.
-    if stage=="Section cut":
-        pair=[(data["source"],"#a4aeb2","--"),(data["post_cut"],GUIDE,"-")]
-    elif stage=="Style and wind":
-        axis=data["path"][:data["exit_sample"]+1]
-        pair=[(axis,PATH,"--"),(data["wound"],ROD,"-")]
+def entry(d,portraits):
+    d.label(1,7,"(a)  Inverse planning",10.6,INK,True,"left")
+    d.line([132,361],[7,7],LIGHT,.65)
+    d.label(509,7,"From aligned grooms to a program",7.7,GREY,False,"right")
+    d.image("forward_source",3,19,52,50,portraits,(165,30,780,898),True)
+    d.label(29,76,"Source",8.3,INK,True)
+    d.image("forward_target",3,86,52,44,portraits,(207,7,700,493),True)
+    d.label(29,137,"Target",8.3,INK,True)
+    d.line([54,60,60,54],[45,45,111,111],WIRE,1.05)
+    d.dot(60,78,1.55,WIRE)
+    d.arrow(60,45,75,45)
+    d.arrow(60,111,75,111)
+
+
+def fields(d,ex,curves):
+    # In the upper branch, project the measured path without changing its aspect.
+    d.panel(76,17,153,59,"#eaf7f5","#93c9c2")
+    d.label(83,26,"Trace target flow",8.75,TEAL,True,"left")
+    d.image("flow",82,34,37,37)
+    d.arrow(121,52,130,52,TEAL,6.5)
+    d.image("exit",132,34,37,37)
+    i=curves["exit_sample"]
+    a=np.array(curves["path"][:i+3])
+    pts=np.c_[a[:,1],-a[:,0]]
+    pts=(pts-(pts.min(0)+pts.max(0))/2)*.77+[198,46]
+    d.line(*pts[:i+1].T,TEAL,1.7)
+    d.dot(*pts[0],1.75,"white",TEAL,1)
+    d.dot(*pts[i],2.1,GOLD)
+    d.label(198,65,rf"$s_i={ex['exit_mm']:.0f}$ mm",7.65,TEAL,True)
+    d.label(221,26,"Path exit",7.4,TEAL,False,"right")
+    d.panel(76,83,153,60,"#f5effa","#c8adda")
+    d.label(83,92,"Select rods",8.55,PURPLE,True,"left")
+    d.image("zones",82,100,37,37)
+    d.arrow(121,118,130,118,PURPLE,6.5)
+    d.image("trimRod",132,100,37,37)
+    # Projected rod with alternating front and occluded turns.
+    d.panel(176,110,45,10,"#e4d9ef","#9a7bb5",3,.65)
+    d.ax.add_patch(Ellipse((219.5,115),3.1,9.4,fc="#b8a0d2",ec="#9370ac",lw=.6,zorder=3))
+    t=np.linspace(0,6*np.pi,151)
+    x=182+t/(6*np.pi)*31
+    y=115-7.1*np.cos(t)
+    for j in range(6):
+        k=slice(j*25,j*25+26)
+        d.line(x[k],y[k],PURPLE if j%2==0 else "#ad91c3",1.3 if j%2==0 else .9,
+               "-" if j%2==0 else (0,(1.5,1.6)))
+    d.label(198,132,rf"$\eta_i={ex['eta']:.3f}$",7.75,PURPLE)
+    d.label(221,92,"Reach ratio",7.05,PURPLE,False,"right")
+    d.arrow(230,46,248,64,TEAL,7.4,1.25)
+    d.arrow(230,113,248,94,PURPLE,7.4,1.25)
+
+
+def length_map(d,ex,roots):
+    d.panel(249,17,103,126,"#fff6e6","#eac587")
+    d.label(300.5,26,"Length per root",8.8,GOLD,True)
+    with np.load(roots,allow_pickle=False) as arr:
+        xyz,g=arr["roots_mm"],arr["goal_mm"]
+    row=ex["scored_row_zero_based"]
+    assert len(g)==ex["test_sample_size"]==4096
+    assert np.isclose(g[row],ex["bounded_goal_mm"])
+    # Positive y points towards the back in this top view.
+    scale=min(60/np.ptp(xyz[:,0]),61/np.ptp(xyz[:,1]))
+    xy=(xyz[:,:2]-(xyz[:,:2].min(0)+xyz[:,:2].max(0))/2)*scale+[292,66]
+    order=np.argsort(xyz[:,2])
+    cmap=LinearSegmentedColormap.from_list("request",["#fee5a4","#f2a447","#c45225","#702240"])
+    d.ax.scatter(*xy[order].T,s=1.22,c=g[order],cmap=cmap,norm=Normalize(0,200),
+                 linewidths=0,rasterized=True,zorder=4)
+    d.ax.imshow(np.linspace(0,200,200)[:,None],extent=(326,330,93,39),
+                cmap=cmap,origin="lower",interpolation="nearest",zorder=3)
+    d.label(332,40,"200+",6.6,GREY,False,"left")
+    d.label(332,92,"0",6.7,GREY,False,"left")
+    d.label(338,66,"mm",6.65,GREY)
+    d.dot(*xy[row],2.3,INK,"white",.75)
+    d.line([xy[row,0],xy[row,0],300.5],[xy[row,1]+3,99,103],GOLD,.8)
+    d.label(300.5,130,rf"$g_i={ex['bounded_goal_mm']:.1f}$ mm",8.5,GOLD,True)
+    d.line([256,345],[119,119],"#dfbb7d",.6)
+    base,reach=ex["protected_base_mm"],ex["exit_mm"]
+    d.label(300.5,110,r"$%d+(%d-%d)/\eta_i$" % (base,reach,base),8.3,GOLD)
+    d.arrow(353,79,369,79,GOLD,8.2,1.25)
+
+
+
+def guides(d,ex,report):
+    d.panel(370,17,139,126,"#eef4fc","#9eb9d7")
+    d.label(439.5,26,"Fit shared guides",8.9,BLUE,True)
+    d.image("guide",376,36,55,42)
+    # A translated bank of lifted rays intersects the same guide plane.
+    root_x=np.linspace(440,456,6)
+    root_y=44+.021*(root_x-447)**2
+    d.ax.add_patch(Polygon([(454,72),(489,49),(504,54),(469,77)],closed=True,
+                           facecolor="#f8dbb2",edgecolor="#c77d37",lw=.7,zorder=2))
+    for j,(x,y) in enumerate(zip(root_x,root_y)):
+        a,b=461.5+7*j,74.5-4.6*j
+        d.line([x,a],[y,b],BLUE,.9)
+        d.line([a,a+.22*(a-x)],[b,b+.22*(b-y)],"#899aab",.75,"--")
+        d.dot(x,y,1.1,"white",BLUE)
+        d.dot(a,b,1.25,GOLD)
+    d.label(439.5,88,"30 mm trim reserve",7.85,BLUE,True)
+    d.label(439.5,101,"25× penalty for overcutting",7.55,INK)
+    d.line([377,502],[111,111],"#b9cce2",.65)
+    d.label(439.5,122,f"{report['n_source_fit']} fitting roots",7.4,GREY)
+    d.label(439.5,134,f"{len(ex['section_cut_sequence'])} cuts  ·  5 rod zones",8.0,BLUE,True)
+
+
+def trace(d,cx,cy,j,c,curves):
+    """Matched 2D projections. Apply one isotropic scale to each before/after pair."""
+    if j==0:
+        a,b=curves['source'],curves['post_cut']
+    elif j==1:
+        a,b=curves['path'][:curves['exit_sample']+1],curves['wound']
     else:
-        pair=[(data["wound"],"#a4aeb2","--"),(data["uncapped"],LENGTH,"-")]
-    curves=[np.column_stack((np.asarray(a)[:,1],-np.asarray(a)[:,0])) for a,_,_ in pair]
-    merged=np.concatenate(curves); lo=merged.min(0); hi=merged.max(0)
-    scale=min(85/max(hi[0]-lo[0],.1),26/max(hi[1]-lo[1],.1))
-    for points,(_,color,style) in zip(curves,pair):
-        pts=(points-(hi+lo)/2)*scale+np.array([x,y])
-        d.line(pts[:,0],pts[:,1],color,1.05 if style=="-" else .8,style)
-    d.dot(*pts[0],.95,"white",INK)
-    d.dot(*pts[-1],.8,pair[-1][1])
+        a,b=curves['wound'],curves['uncapped']
+    pair=[np.column_stack((np.asarray(k)[:,1],-np.asarray(k)[:,0])) for k in (a,b)]
+    both=np.concatenate(pair)
+    scale=min(100/np.ptp(both[:,0]),25/np.ptp(both[:,1]))
+    middle=(both.max(0)+both.min(0))/2
+    u,v=[(k-middle)*scale+[cx,cy] for k in pair]
+    d.line(*u.T,"#899aa5",1.1,(0,(2.5,2.2)))
+    d.line(*v.T,c,1.55)
+    d.dot(*v[0],1.7,"white",INK,.8)
+    d.dot(*v[-1],1.6,c)
 
 
-def film(d, key, x, y, w, h):
-    with Image.open(HERE / "film" / "crops" / f"{key}.png") as im:
-        d.image(im, x, y, w, h)
+def replay(d,ex,curves,portraits):
+    d.label(1,158,"(b)  Forward replay",10.6,INK,True,"left")
+    d.arrow(440,144,440,150,BLUE,7.2,1.05)
+    d.panel(370,151,139,15,BLUE,r=3)
+    d.label(439.5,158.5,"Cut-and-perm program",8.2,"white",True)
+    d.line([369,64],[170,170],WIRE,.85)
+    d.line([369,369,370],[170,158.5,158.5],WIRE,.85)
+    d.dot(135,157.5,1.7,"white",INK,.85)
+    d.label(141,158,"Root",7.45,GREY,False,"left")
+    d.line([174,188],[158,158],"#899aa5",1,(0,(2,1.8)))
+    d.label(192,158,"Prior shape or path",7.4,GREY,False,"left")
+    d.line([284,298],[158,158],TEAL,1.45)
+    d.label(302,158,"Edited strand",7.4,GREY,False,"left")
+    stages=[
+        ("Section cut",TEAL,"#e2f4f1",["lift","cut"],
+         f"{ex['source_length_mm']:.1f} → {ex['post_cut_material_mm']:.1f} mm"),
+        ("Style and wind",PURPLE,"#f1e9fa",["lockSet","curl"],
+         f"{ex['rod_diameter_mm']:g} mm rod  ·  {ex['rod_pitch_mm']:g} mm pitch"),
+        ("Final trim",GOLD,"#fff0da",["mark","after"],
+         f"{ex['post_cut_material_mm']:.1f} → {ex['final_material_mm']:.1f} mm")]
+    for i,(name,c,fc,names,number) in enumerate(stages):
+        x=1+138*i
+        cx=x+63
+        d.arrow(cx,170,cx,177,c,7.4,.95)
+        if i:d.dot(cx,170,1.25,WIRE)
+        d.panel(x,178,126,97,fc,r=4)
+        d.label(cx,186,name,8.6,c,True)
+        for j,k in enumerate(names):
+            d.image(k,x+4+60*j,194,58,37)
+        trace(d,cx,247,i,c,curves)
+        d.label(cx,268,number,7.55,c,True)
+        d.arrow(x+127,213,x+137,213,INK,7.5,1.0)
+    d.label(463,186,"Edited groom",8.6,INK,True)
+    d.image("forward_on",416,194,93,80,portraits,(199,0,700,500),True)
+    d.line([1,509],[280,280],LIGHT,.6)
+    d.label(2,292,"Material budget (mm)",8.4,INK,True,"left")
+    start=117
+    for label,key,c in [("Kept","final_material_mm",BLUE),("Trim","final_trim_removed_mm",GOLD),
+                        ("Section cut","section_removed_mm",TEAL)]:
+        value=ex[key]
+        w=392*value/ex["source_length_mm"]
+        d.panel(start,285,w-1,15,c,r=1.5)
+        d.label(start+w/2,292.5,f"{label}  {value:.1f}",7.65,"white",True)
+        start+=w
+    assert np.isclose(start,509)
 
 
-def picture_pair(d, x, width, images, labels):
-    slot = (width - 10) / 2
-    for j, (key, label) in enumerate(zip(images, labels)):
-        left = x + 4 + j * (slot + 2)
-        film(d, key, left, 17.5, slot, 37)
-        d.text(left + slot/2, 60.1, label, 7.0, ha="center")
-
-
-def planning(d):
-    blocks = [
-        (1, 96, "A", "Align grooms", WIRE, "#f3f6f7"),
-        (106, 121, "B", "Trace target flow", PATH, "#edf7f3"),
-        (237, 129, "C", "Infer rods and length", ROD, "#f5f0f9"),
-        (376, 133, "D", "Fit section guides", GUIDE, "#eef4fa")
-    ]
-    for x,w,letter,title,color,bg in blocks:
-        d.box(x,1,w,78,bg,color,3.2,.65)
-        d.box(x+4,4.5,9.5,9,color,color,1.7,0)
-        d.text(x+8.75,9,letter,7,"white",bold=True,ha="center")
-        d.text(x+16,9,title,8.2,color,bold=True)
-        d.line([x+4,x+w-4],[66.2,66.2],color,.45)
-        if x+w < 508: d.arrow(x+w+.7,41,x+w+8.2,41,size=5.6)
-    picture_pair(d,1,96,["source","target"],["Source","Target"])
-    picture_pair(d,106,121,["flow","exit"],["Trace path","Find exit"])
-    picture_pair(d,237,129,["zones","rods_in"],["Scalp zones","Rod settings"])
-    film(d,"guide",382,17.5,48,37)
-    d.text(406,60.1,"Guide plane",7.0,ha="center")
-    d.text(463,26.5,"30 mm",8.6,LENGTH,bold=True,ha="center")
-    d.text(463,36.4,"trim reserve",7.05,MUTED,ha="center")
-    d.text(463,50.6,"25× overcut cost",7.25,LENGTH,bold=True,ha="center")
-    for x, label, color in [(49,"Align to source frame",WIRE),(166.5,"Path + axial reach",PATH),
-                            (301.5,"Rod + reach → length",ROD),(442.5,"Section cut program",GUIDE)]:
-        d.text(x,72.7,label,7.15,color,bold=True,ha="center")
-
-
-def replay(d, curves, example):
-    # Each row is internally chronological. Separate film demonstrations illustrate
-    # the three operators; the right column follows one controlled evaluation strand.
-    left, split = 1, 380
-    d.text(3,89,"Forward replay",10,bold=True)
-    d.text(131,89,"Input",8.4,bold=True,ha="center")
-    d.text(230,89,"Operation",8.4,bold=True,ha="center")
-    d.text(329,89,"Output",8.4,bold=True,ha="center")
-    d.text(445,89,"One scored strand",8.7,INK,bold=True,ha="center")
-
-    rows = [
-        ("Section cut","Crown demo", GUIDE,"#f2f6fb",
-         ["cut_input","cut_action","cut_output"],["Lifted crown section","Cut at the guide","Released section"],
-         "Section cut", f'{example["source_length_mm"]:.1f} → {example["post_cut_material_mm"]:.1f} mm'),
-        ("Rod winding","Lock demo",ROD,"#f7f3fa",
-         ["rod_input","rod_action","rod_output"],["Straight tips at rod","Wound turns on rod","Released curl"],
-         "Style and wind",f'{example["rod_diameter_mm"]:.0f} mm rod · {example["rod_pitch_mm"]:.0f} mm pitch'),
-        ("Final trim","Groom replay",LENGTH,"#fcf7ee",
-         ["trim_input","trim_mark","trim_output"],["Curls before trim","Mark excess in red","After final trim"],
-         "Final trim",f'{example["post_cut_material_mm"]:.1f} → {example["final_material_mm"]:.1f} mm'),
-    ]
-    for i,(title,kind,color,bg,keys,labels,stage,number) in enumerate(rows):
-        y=96+i*54
-        d.box(left,y,508,52,bg,"#c2cdce",3.0,.52)
-        d.line([split,split],[y+4,y+48],"#adbfbe",.65)
-        d.line([6,6],[y+9,y+43],color,1.9)
-        d.text(11,y+13,title,8.85,color,bold=True)
-        control = ("Shared guide", "Path + rod", "Target length")[i]
-        d.text(11,y+27,control,7.5)
-        d.text(11,y+41,kind,7.05,MUTED)
-        for j,(key,label) in enumerate(zip(keys,labels)):
-            cx=131+99*j
-            film(d,key,cx-43,y+2,86,38.7)
-            d.text(cx,y+46.2,label,7.6,ha="center")
-            if j<2: d.arrow(cx+40,y+22,cx+53,y+22,color= "#78898e",size=5.7,lw=.9)
-        draw_strand(d,444,y+21,stage,curves)
-        d.text(444,y+45.5,number,7.8,color,bold=True,ha="center")
-
-
-def material_budget(d, example):
-    length = example["source_length_mm"]
-    cut = example["section_removed_mm"]
-    trim = example["final_trim_removed_mm"]
-    kept = example["final_material_mm"]
-    assert np.isclose(length, kept + cut + trim)
-    d.line([1,509],[262,262], "#afbec3", .65)
-    d.text(4,271, "Material budget", 8.8, bold=True)
-    d.text(4,283, f'Original length {length:.1f} mm', 7.7)
-    d.text(4,295, "Long wavy to short curly", 7.15, MUTED)
-    x, width = 123, 253
-    for value, color, label in ((kept, INK, "Kept"), (trim, LENGTH, "Trim"), (cut, GUIDE, "Cut")):
-        dx = width * value / length
-        d.box(x,272,dx,6.5,color,"white",0,.6)
-        d.text(x+dx/2,289, f'{label} {value:.1f}', 7.55, color, bold=True, ha="center")
-        x += dx
-    d.line([385,385],[267,299],"#c2cccf",.55)
-    for y, label, style in ((275, "Current shape","-"), (290, "Prior shape or axis","--")):
-        d.line([394,408],[y,y], WIRE, 1.1, style)
-        d.text(412,y,label,7.35,MUTED)
-
-
-def build(out, example_path, curves_path):
-    plt.rcParams.update({"font.family":"DejaVu Sans","pdf.fonttype":42,"svg.fonttype":"none",
+def build(out,example_path=HERE/"strand_example.json",curves_path=HERE/"strand_curves.json",
+          roots=ROOTS,report_path=REPORT,portraits=SCANS):
+    ex=json.loads(example_path.read_text())
+    curves=json.loads(curves_path.read_text())
+    report=json.loads(report_path.read_text())
+    assert curves["source_id"]==ex["scored_wig_id_zero_based"]
+    assert report["source_id_sha256"]==ex["source_id_sha256"]
+    assert np.isclose(ex["exit_mm"],curves["exit_sample"]*curves["path_step_mm"])
+    s0=ex["protected_base_mm"]
+    assert np.isclose(s0+(ex["exit_mm"]-s0)/ex["eta"],ex["bounded_goal_mm"])
+    plt.rcParams.update({"font.family":"DejaVu Sans","svg.fonttype":"none","pdf.fonttype":42,
                          "mathtext.fontset":"dejavusans","image.composite_image":False})
     d=Diagram()
-    example=json.loads(example_path.read_text()); curves=json.loads(curves_path.read_text())
-    assert curves["source_id"] == example["scored_wig_id_zero_based"]
-    planning(d)
-    replay(d,curves,example)
-    material_budget(d, example)
-    d.render(out)
+    entry(d,portraits)
+    fields(d,ex,curves)
+    length_map(d,ex,roots)
+    guides(d,ex,report)
+    replay(d,ex,curves,portraits)
+    d.save(out)
 
 
 if __name__=="__main__":
-    parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output",type=Path,required=True,help="File stem for PDF, SVG and PNG")
-    parser.add_argument("--example",type=Path,default=HERE/"strand_example.json")
-    parser.add_argument("--curves",type=Path,default=HERE/"strand_curves.json")
-    args=parser.parse_args()
-    build(args.output,args.example,args.curves)
+    ap=argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--output",type=Path,required=True)
+    ap.add_argument("--example",type=Path,default=HERE/"strand_example.json")
+    ap.add_argument("--curves",type=Path,default=HERE/"strand_curves.json")
+    ap.add_argument("--data",type=Path,default=ROOTS)
+    ap.add_argument("--report",type=Path,default=REPORT)
+    ap.add_argument("--portraits",type=Path,default=SCANS)
+    args=ap.parse_args()
+    build(args.output,args.example,args.curves,args.data,args.report,args.portraits)

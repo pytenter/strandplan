@@ -72,9 +72,9 @@
 \centering
 \includegraphics[width=\textwidth]{figures/teaser_film.pdf}
 \captionsetup{hypcap=false}
-\captionof{figure}{\textbf{From long waves to a short curly style.} Film stills show the reconstructed donor at left and the edited groom and target on the same scanned head at right.
-Each column uses a matched view.
-Eight section cuts and five rod zones recover the short outline (three-view silhouette IoU 0.846 with uncapped trimming).}
+\captionof{figure}{\textbf{From long waves to a short curly style.} Given the current and desired grooms, where should we cut, how should we curl the hair, and which tips should we trim?
+Below, each pair compares our replay with the target on the same scanned head.
+Eight cuts and five rod zones yield a three-view silhouette IoU of 0.846 with uncapped trimming.}
 \label{fig:teaser}
 \captionsetup{hypcap=true}
 \end{strip}
@@ -94,10 +94,10 @@ In the reverse direction the source is too short: 7.7\% of target tips lie beyon
 % Figure 2 | fig:film-inputs
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{figures/strand_input.pdf}
-\caption{\textbf{From image evidence to an editable strand.} Across views, image orientations constrain the exterior direction.
-MonoHair infers the interior field and grows strands through it~\cite{wu2024monohair}.
-The highlighted curve gives the length path and the ring illustrates local curvature.}
+\includegraphics[width=\textwidth]{figures/head_and_strands.pdf}
+\caption{\textbf{Reconstructing the recipient head and the donor hair separately.}
+\textbf{(a)} Three video passes capture the face and ears. We fit a head template to complete the occluded scalp.
+\textbf{(b)} On the wig, MonoHair estimates exterior orientations across views, infers the interior field and grows strands~\cite{wu2024monohair}. We attach these strands to the scanned head for the transfer in \cref{fig:fragments}.}
 \label{fig:film-inputs}
 \end{figure*}
 % Figure 3 | fig:motivation
@@ -119,7 +119,7 @@ A cut is a length measured from a root along one hair, and a perm changes how th
 Image-space hairstyle transfer~\cite{khwanmuang2023salon} has no lengths at all.
 A volume or an outer surface records where hair is, not which hair it is: it has no roots and nothing to measure a cut along.
 Strand reconstructions~\cite{sklyarova2023neuralhaircut,wu2024monohair} provide roots, arc lengths and curves along which to measure curl, and taken together they give the outline we score against.
-We use MonoHair~\cite{wu2024monohair} because it needs only a monocular video and infers the occluded interior from the visible exterior (\cref{fig:film-inputs}).
+We use MonoHair~\cite{wu2024monohair} because it needs only a monocular video and infers the occluded interior from the visible exterior (\cref{fig:film-inputs}b).
 
 With strands on both sides, the obvious plan is to read each hair's length and curl off the target and cut to it.
 Two things get in the way.
@@ -152,10 +152,8 @@ We start from two such reconstructions and edit only the hair that grows at the 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/modular_method.pdf}
-\caption{\textbf{From two grooms to a cut-and-perm program.} The upper row traces target flow, converts reach to material length and fits shared guides.
-The three film rows follow a crown cut, a rod sliding out of a wound lock, and a scanned-head trim with excess tips marked in red.
-The curves at right follow one held-out wig strand through the three edits.
-The bar separates retained material from lengths removed by the section cut and final trim.}
+\caption{\textbf{StrandPlan overview.} (a) We leave the first 18\,mm unwound and use the rod's reach ratio $\eta_i$ to convert the remaining path into material length. We fit shared guides to the requests $g_i$ on 512 roots. The map shows 4,096 held-out roots.
+(b) Film stills illustrate the operations. The curves and length budget follow the marked strand through replay without a trim cap.}
 \label{fig:architecture}
 \end{figure*}
 \paragraph{Hair editing and simulation.}
@@ -222,7 +220,7 @@ The styling path comes first, because it fixes where each hair should end.
 The rods come next, because the curl decides how much material that path consumes.
 Only then do we know the length to keep at each root (\cref{sec:method-target}) and can fit shared cuts to those lengths (\cref{sec:method-cuts}).
 \Cref{sec:method-preview} replays the program.
-For a separate recipient head, we plan on the attached donor strands and restore omitted fragments for display (\cref{fig:fragments}).
+For the scanned head (\cref{fig:film-inputs}a), we attach the donor strands before planning and restore omitted fragments for display (\cref{fig:fragments}).
 
 % Figure 7 | fig:fragments
 \begin{figure}[tb]
@@ -340,11 +338,9 @@ We leave $s_0=18\mm$ unwound and convert the remaining reach to material using $
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/winding_film.pdf}
-\caption{\textbf{Effect of winding on two wig transfers.} Each row uses one camera and scale, with 4,096 source and 4,096 independent target strands.
-Both edits share cuts, styling and uncapped trim requests.
-Above, matched fringe crops and two curves from one root show where winding changes shape.
-Hem denotes lower-profile error.
-Below, both edits fall short of the target tip depth measured from the scalp center.}
+\caption{\textbf{Effect of winding.} (A) A lock relaxes as the rod slides out.
+(B) Matched fringe crops and one strand show how winding (solid vs.\ dashed) changes the same styled hair at fixed cuts and trim requests.
+(C) In reverse, both edits fall short of the target's 90th-percentile tip depth.}
 \label{fig:qualitative}
 \end{figure*}
 \subsection{Fitting section cuts to the length requests}
@@ -420,11 +416,8 @@ The full program adds styling, winding and a per-strand trim, either uncapped or
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/trim_diagnostic.pdf}
-\caption{\textbf{How much does a 30\,mm trim cap change the long-to-short edit?} Both replays share the cuts, styling paths and rods.
-The left column follows the strand from \cref{fig:architecture} at a common scale.
-Lengths measure retained and removed material along the strand.
-At right, each view compares 4,096 edited source strands with 4,096 independent target strands.
-Removing the cap reduces excess hair below the front and side silhouettes.}
+\caption{\textbf{Effect of the final trim.} (A) The film marks excess tips in red before they fall.
+(B) Lifting the 30\,mm trim cap raises mean IoU from 0.783 to 0.829 with cuts, styling and rods fixed. Each view uses 4,096 edited and 4,096 target strands. Lengths track the strand in \cref{fig:architecture}.}
 \label{fig:overview}
 \end{figure*}
 \paragraph{Long wavy to short curly.}
@@ -1084,8 +1077,8 @@ Each serves as the reference for its budget in \cref{tab:agents}.
 \begin{figure*}[t]
 \centering
 \includegraphics[width=.94\textwidth]{figures/agent_views.pdf}
-\caption{\textbf{Tool use and edit outcomes on the scanned head.} The three film frames illustrate the preview, commit and evaluate tools.
-Below, fixed cameras show the target, the deterministic program with unrestricted final trimming, and an archived Opus edit with a 30\,mm trim cap.
+\caption{\textbf{Tool use and edit outcomes on the scanned head.} The film illustrates the available tools and a sequence of calls.
+Each column below uses a fixed view to compare the target, the deterministic program with unrestricted trimming and an archived Opus edit with a 30\,mm trim cap.
 Both edits leave distinct curls at the crown.
 Table~\ref{tab:agents} and the accompanying text compare sessions at a common budget.}
 \label{fig:agent-gallery}
