@@ -12,6 +12,11 @@
 % 共享设置 / Shared preamble
 \usepackage[review]{cvpr}
 \usepackage{iftex}
+% Keep pdfLaTeX's last references on the conclusion page. Enable optical
+% margins and font expansion only for the final sections of the main paper.
+\ifPDFTeX
+  \usepackage{microtype}
+\fi
 \ifXeTeX
   \usepackage{fontspec}
   \IfFontExistsTF{TeX Gyre Termes}{\setmainfont{TeX Gyre Termes}}{
@@ -62,6 +67,7 @@
 \fi
 
 \begin{document}
+\ifPDFTeX\microtypesetup{activate=false}\fi
 \raggedbottom
 
 \ifmainpaper
@@ -383,6 +389,8 @@ The final trim retains $\min(\ell_i,g_i)$ of material, or at least $\ell_i-30\,\
 Unrestricted, it gives each strand its own length: it is the per-strand correction that the section cuts could not provide, and the cap bounds that correction.
 \Cref{sec:exp-operators} replaces it with shared trim guides.
 The no-winding replay keeps the cuts, paths and $g_i$ and drops only the rods (\cref{sec:ablation}).
+
+\ifPDFTeX\microtypesetup{activate=true}\fi
 \section{Experiments}
 \label{sec:experiments}
 We transfer in both directions between two reconstructed wigs, switch the editing operations off one at a time, and test the individual operators, including a transfer after the donor wig is attached to a scanned head.
@@ -572,6 +580,7 @@ We plan to parameterize styling by zone, choose rods for the residual curvature,
 \ifincludeappendix
 % ==================== 补充材料 / Supplementary material ====================
 \clearpage
+\ifPDFTeX\microtypesetup{activate=false}\fi
 \appendix
 \setcounter{figure}{0}
 \setcounter{table}{0}
